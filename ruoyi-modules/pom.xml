@@ -16,7 +16,6 @@
     <description>ruoyi-modules 业务模块</description>
 
     <modules>
-        <module>ruoyi-demo</module>
         <module>ruoyi-generator</module>
         <module>ruoyi-job</module>
         <module>ruoyi-system</module>
