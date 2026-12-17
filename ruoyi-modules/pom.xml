@@ -18,6 +18,7 @@
     <modules>
         <module>ruoyi-generator</module>
         <module>ruoyi-job</module>
+        <module>ruoyi-study</module>
         <module>ruoyi-system</module>
     </modules>
 </project>

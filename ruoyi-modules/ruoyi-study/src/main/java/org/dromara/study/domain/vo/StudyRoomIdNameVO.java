@@ -1,0 +1,23 @@
+package org.dromara.study.domain.vo;
+
+import org.dromara.study.model.dto.client.StudyRoomIdNameClientRespDTO;
+import io.github.linpeilie.annotations.AutoMapper;
+import lombok.Data;
+
+/**
+ * 通用「ID + 名称」选项
+ */
+@Data
+@AutoMapper(target = StudyRoomIdNameClientRespDTO.class)
+public class StudyRoomIdNameVO {
+
+    /**
+     * ID
+     */
+    private Long id;
+
+    /**
+     * 名称
+     */
+    private String name;
+}

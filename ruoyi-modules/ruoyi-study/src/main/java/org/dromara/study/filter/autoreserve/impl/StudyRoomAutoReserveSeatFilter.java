@@ -1,0 +1,95 @@
+package org.dromara.study.filter.autoreserve.impl;
+
+import org.dromara.common.core.exception.ServiceException;
+import cn.hutool.core.collection.CollUtil;
+import org.dromara.study.enums.StudyRoomAutoReserveFilterOrderEnum;
+import org.dromara.study.enums.StudyRoomSeatStatusEnum;
+import org.dromara.study.filter.FilterResultDTO;
+import org.dromara.study.filter.autoreserve.StudyRoomAutoReserveFilter;
+import org.dromara.study.model.context.StudyRoomAutoReserveContext;
+import org.dromara.study.model.dto.StudyRoomAutoReserveTaskInfoDTO;
+import org.dromara.study.model.dto.client.StudyRoomSeatAreaClientRespDTO;
+import org.dromara.study.model.dto.client.StudyRoomSeatClientRespDTO;
+import org.dromara.study.model.dto.client.StudyRoomSeatMapClientRespDTO;
+import org.dromara.study.model.dto.client.StudyRoomSeatQueryClientReqDTO;
+import org.dromara.study.model.dto.client.StudyRoomSeatValidTimeClientRespDTO;
+import org.dromara.study.service.client.StudyRoomReserveV2ClientService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
+
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.Objects;
+
+/**
+ * 查座位图选座，优先级：指定座位 → 偏好区域首个可约座位；都不可约则返回空，由调用方报错。
+ */
+@Component
+@RequiredArgsConstructor
+public class StudyRoomAutoReserveSeatFilter implements StudyRoomAutoReserveFilter {
+
+    private final StudyRoomReserveV2ClientService reserveV2ClientService;
+
+    @Override
+    public int getOrder() {
+        return StudyRoomAutoReserveFilterOrderEnum.SEAT.getValue();
+    }
+
+    @Override
+    public FilterResultDTO<?> doFilter(StudyRoomAutoReserveContext context) {
+        StudyRoomAutoReserveTaskInfoDTO taskInfoDTO = context.getTaskInfoDTO();
+        LocalDate targetDate = context.getTargetDate();
+
+        StudyRoomSeatQueryClientReqDTO seatQueryClientReq = new StudyRoomSeatQueryClientReqDTO();
+        seatQueryClientReq.setVenueId(taskInfoDTO.getVenueId());
+        seatQueryClientReq.setReserveDateStr(targetDate);
+        seatQueryClientReq.setReserveStartTimeStr(taskInfoDTO.getReserveStartTime());
+        seatQueryClientReq.setReserveEndTimeStr(taskInfoDTO.getReserveEndTime());
+        seatQueryClientReq.setReserveAnotherFlag(0);
+        StudyRoomSeatMapClientRespDTO seatMapClientRespDTO = reserveV2ClientService.reserveV2SeatList(taskInfoDTO.getSysUserId(), seatQueryClientReq);
+        if (seatMapClientRespDTO == null) { throw new ServiceException("座位图返回为空"); }
+
+        StudyRoomSeatClientRespDTO seatClientRespDTO = this.selectSeat(context, seatMapClientRespDTO);
+        context.setSeatClientRespDTO(seatClientRespDTO);
+        if (Objects.isNull(seatClientRespDTO)) {
+            return FilterResultDTO.fail("期望时段无可预约座位");
+        }
+        return FilterResultDTO.success(seatClientRespDTO);
+    }
+
+    private StudyRoomSeatClientRespDTO selectSeat(StudyRoomAutoReserveContext context,
+                                                  StudyRoomSeatMapClientRespDTO seatMapClientRespDTO) {
+        StudyRoomAutoReserveTaskInfoDTO taskInfoDTO = context.getTaskInfoDTO();
+        StudyRoomSeatClientRespDTO areaSeatClientRespDTO = null;
+
+        for (StudyRoomSeatAreaClientRespDTO seatAreaClientRespDTO : CollUtil.emptyIfNull(seatMapClientRespDTO.getVenueAreaList())) {
+            boolean isPreferredArea = Objects.equals(seatAreaClientRespDTO.getId(), taskInfoDTO.getAreaId());
+            for (StudyRoomSeatClientRespDTO seatClientRespDTO : CollUtil.emptyIfNull(seatAreaClientRespDTO.getVenueAreaSeatList())) {
+                boolean seatAvailable = this.isSeatAvailable(seatClientRespDTO, taskInfoDTO.getReserveStartTime(), taskInfoDTO.getReserveEndTime());
+                if (!seatAvailable) {
+                    continue;
+                }
+                if (Objects.equals(seatClientRespDTO.getId(), taskInfoDTO.getSeatId())) {
+                    return seatClientRespDTO;
+                }
+                if (Objects.isNull(areaSeatClientRespDTO) && isPreferredArea) {
+                    areaSeatClientRespDTO = seatClientRespDTO;
+                }
+            }
+        }
+        return areaSeatClientRespDTO;
+    }
+
+    private boolean isSeatAvailable(StudyRoomSeatClientRespDTO seatClientRespDTO, LocalTime startTime,
+                                    LocalTime endTime) {
+        if (!StudyRoomSeatStatusEnum.isCanReserve(seatClientRespDTO.getSeatReserveState())) {
+            return false;
+        }
+        for (StudyRoomSeatValidTimeClientRespDTO validTime : CollUtil.emptyIfNull(seatClientRespDTO.getValidTimeStrList())) {
+            if (!startTime.isBefore(validTime.getValidStartTimeStr()) && !endTime.isAfter(validTime.getValidEndTimeStr())) {
+                return true;
+            }
+        }
+        return false;
+    }
+}

@@ -1,0 +1,20 @@
+package org.dromara.study.domain.vo;
+
+import org.dromara.study.model.dto.client.StudyRoomCabinetLeaseOrderListClientRespDTO;
+import io.github.linpeilie.annotations.AutoMapper;
+import lombok.Data;
+
+import java.util.List;
+
+/**
+ * 储物柜租赁订单列表（/mp/cabinetGrip/v2/lease/order/list）
+ */
+@Data
+@AutoMapper(target = StudyRoomCabinetLeaseOrderListClientRespDTO.class)
+public class StudyRoomCabinetLeaseOrderListVO {
+
+    /**
+     * 订单列表
+     */
+    private List<StudyRoomCabinetLeaseOrderVO> list;
+}

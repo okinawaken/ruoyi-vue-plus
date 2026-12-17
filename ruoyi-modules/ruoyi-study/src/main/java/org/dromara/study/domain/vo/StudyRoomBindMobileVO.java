@@ -1,0 +1,33 @@
+package org.dromara.study.domain.vo;
+
+import org.dromara.study.model.dto.client.StudyRoomBindMobileClientRespDTO;
+import io.github.linpeilie.annotations.AutoMapper;
+import lombok.Data;
+
+/**
+ * 手机号绑定结果。
+ */
+@Data
+@AutoMapper(target = StudyRoomBindMobileClientRespDTO.class)
+public class StudyRoomBindMobileVO {
+
+    /**
+     * 绑定成功后重新签发的小程序 token（JWT）
+     */
+    private String token;
+
+    /**
+     * 用户角色
+     */
+    private String role;
+
+    /**
+     * 真实姓名
+     */
+    private String trueName;
+
+    /**
+     * 手机号
+     */
+    private String mobile;
+}
