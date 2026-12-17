@@ -4,6 +4,7 @@ import cn.hutool.core.util.ObjectUtil;
 import jakarta.servlet.*;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import lombok.AllArgsConstructor;
 import org.dromara.common.core.constant.HttpStatus;
 import org.dromara.common.core.exception.ServiceException;
 import org.dromara.common.core.utils.SpringUtils;
@@ -24,12 +25,9 @@ import java.io.IOException;
  *
  * @author wdhcr
  */
+@AllArgsConstructor
 public class CryptoFilter implements Filter {
     private final ApiDecryptProperties properties;
-
-    public CryptoFilter(ApiDecryptProperties properties) {
-        this.properties = properties;
-    }
 
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {

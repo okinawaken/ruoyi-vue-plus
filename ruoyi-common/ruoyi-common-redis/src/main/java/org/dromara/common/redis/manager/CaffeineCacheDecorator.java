@@ -1,5 +1,7 @@
 package org.dromara.common.redis.manager;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
 import org.dromara.common.core.utils.SpringUtils;
 import org.springframework.cache.Cache;
 
@@ -10,23 +12,15 @@ import java.util.concurrent.Callable;
  *
  * @author LionLi
  */
+@AllArgsConstructor
 public class CaffeineCacheDecorator implements Cache {
 
     private static final com.github.benmanes.caffeine.cache.Cache<Object, Object>
         CAFFEINE = SpringUtils.getBean("caffeine");
 
+    @Getter
     private final String name;
     private final Cache cache;
-
-    public CaffeineCacheDecorator(String name, Cache cache) {
-        this.name = name;
-        this.cache = cache;
-    }
-
-    @Override
-    public String getName() {
-        return name;
-    }
 
     @Override
     public Object getNativeCache() {

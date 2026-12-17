@@ -1,8 +1,8 @@
 package org.dromara.common.sse.utils;
 
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.dromara.common.core.utils.SpringUtils;
 import org.dromara.common.sse.core.SseEmitterManager;
 import org.dromara.common.sse.dto.SseMessageDto;
@@ -12,11 +12,11 @@ import org.dromara.common.sse.dto.SseMessageDto;
  *
  * @author Lion Li
  */
-@Slf4j
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class SseMessageUtils {
 
-    private final static Boolean SSE_ENABLE = SpringUtils.getProperty("sse.enabled", Boolean.class, true);
+    @Getter
+    private static final boolean enable = Boolean.TRUE.equals(SpringUtils.getProperty("sse.enabled", Boolean.class, true));
     private static SseEmitterManager MANAGER;
 
     static {
@@ -72,13 +72,6 @@ public class SseMessageUtils {
             return;
         }
         MANAGER.publishAll(message);
-    }
-
-    /**
-     * 是否开启
-     */
-    public static Boolean isEnable() {
-        return SSE_ENABLE;
     }
 
 }

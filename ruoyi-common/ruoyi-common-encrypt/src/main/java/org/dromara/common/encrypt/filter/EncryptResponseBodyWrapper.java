@@ -5,6 +5,7 @@ import jakarta.servlet.ServletOutputStream;
 import jakarta.servlet.WriteListener;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpServletResponseWrapper;
+import lombok.Getter;
 import org.dromara.common.encrypt.utils.EncryptUtils;
 
 import java.io.*;
@@ -19,18 +20,14 @@ public class EncryptResponseBodyWrapper extends HttpServletResponseWrapper {
 
     private final ByteArrayOutputStream byteArrayOutputStream;
     private final ServletOutputStream servletOutputStream;
-    private final PrintWriter printWriter;
+    @Getter
+    private final PrintWriter writer;
 
     public EncryptResponseBodyWrapper(HttpServletResponse response) throws IOException {
         super(response);
         this.byteArrayOutputStream = new ByteArrayOutputStream();
         this.servletOutputStream = this.getOutputStream();
-        this.printWriter = new PrintWriter(new OutputStreamWriter(byteArrayOutputStream));
-    }
-
-    @Override
-    public PrintWriter getWriter() {
-        return printWriter;
+        this.writer = new PrintWriter(new OutputStreamWriter(byteArrayOutputStream));
     }
 
     @Override
@@ -38,8 +35,8 @@ public class EncryptResponseBodyWrapper extends HttpServletResponseWrapper {
         if (servletOutputStream != null) {
             servletOutputStream.flush();
         }
-        if (printWriter != null) {
-            printWriter.flush();
+        if (writer != null) {
+            writer.flush();
         }
     }
 

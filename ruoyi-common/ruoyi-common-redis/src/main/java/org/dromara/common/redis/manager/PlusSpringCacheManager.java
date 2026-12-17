@@ -15,6 +15,8 @@
  */
 package org.dromara.common.redis.manager;
 
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import org.dromara.common.redis.utils.RedisUtils;
 import org.redisson.api.RMap;
 import org.redisson.api.RMapCache;
@@ -43,46 +45,19 @@ import java.util.concurrent.ConcurrentMap;
  *
  */
 @SuppressWarnings(value = "unchecked")
+@NoArgsConstructor
 public class PlusSpringCacheManager implements CacheManager {
 
     private boolean dynamic = true;
 
+    @Setter
     private boolean allowNullValues = true;
 
+    @Setter
     private boolean transactionAware = true;
 
     Map<String, CacheConfig> configMap = new ConcurrentHashMap<>();
     ConcurrentMap<String, Cache> instanceMap = new ConcurrentHashMap<>();
-
-    /**
-     * Creates CacheManager supplied by Redisson instance
-     */
-    public PlusSpringCacheManager() {
-    }
-
-
-    /**
-     * Defines possibility of storing {@code null} values.
-     * <p>
-     * Default is <code>true</code>
-     *
-     * @param allowNullValues stores if <code>true</code>
-     */
-    public void setAllowNullValues(boolean allowNullValues) {
-        this.allowNullValues = allowNullValues;
-    }
-
-    /**
-     * Defines if cache aware of Spring-managed transactions.
-     * If {@code true} put/evict operations are executed only for successful transaction in after-commit phase.
-     * <p>
-     * Default is <code>false</code>
-     *
-     * @param transactionAware cache is transaction aware if <code>true</code>
-     */
-    public void setTransactionAware(boolean transactionAware) {
-        this.transactionAware = transactionAware;
-    }
 
     /**
      * Defines 'fixed' cache names.

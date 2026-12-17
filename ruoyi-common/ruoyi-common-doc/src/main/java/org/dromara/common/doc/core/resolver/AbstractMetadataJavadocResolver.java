@@ -3,6 +3,8 @@ package org.dromara.common.doc.core.resolver;
 import cn.hutool.core.annotation.AnnotationUtil;
 import cn.hutool.core.util.ClassLoaderUtil;
 import io.swagger.v3.oas.models.Operation;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
 import org.springframework.web.method.HandlerMethod;
 
 import java.lang.annotation.Annotation;
@@ -16,6 +18,7 @@ import java.util.function.Supplier;
  * @param <M> 元数据类型
  * @author 秋辞未寒
  */
+@AllArgsConstructor
 public abstract class AbstractMetadataJavadocResolver<M> implements JavadocResolver {
 
     public static final int HIGHEST_PRECEDENCE = Integer.MIN_VALUE;
@@ -23,20 +26,11 @@ public abstract class AbstractMetadataJavadocResolver<M> implements JavadocResol
 
     private final Supplier<M> metadataProvider;
 
+    @Getter
     private final int order;
 
     public AbstractMetadataJavadocResolver(Supplier<M> metadataProvider) {
         this(metadataProvider, LOWEST_PRECEDENCE);
-    }
-
-    public AbstractMetadataJavadocResolver(Supplier<M> metadataProvider, int order) {
-        this.metadataProvider = metadataProvider;
-        this.order = order;
-    }
-
-    @Override
-    public int getOrder() {
-        return order;
     }
 
     @Override

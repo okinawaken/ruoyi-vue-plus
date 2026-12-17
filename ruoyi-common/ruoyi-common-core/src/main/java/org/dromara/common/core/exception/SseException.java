@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
+import lombok.experimental.Accessors;
 
 import java.io.Serial;
 
@@ -13,6 +14,7 @@ import java.io.Serial;
  * @author LionLi
  */
 @Data
+@Accessors(chain = true)
 @EqualsAndHashCode(callSuper = true)
 @NoArgsConstructor
 @AllArgsConstructor
@@ -43,20 +45,5 @@ public final class SseException extends RuntimeException {
     public SseException(String message, Integer code) {
         this.message = message;
         this.code = code;
-    }
-
-    @Override
-    public String getMessage() {
-        return message;
-    }
-
-    public SseException setMessage(String message) {
-        this.message = message;
-        return this;
-    }
-
-    public SseException setDetailMessage(String detailMessage) {
-        this.detailMessage = detailMessage;
-        return this;
     }
 }

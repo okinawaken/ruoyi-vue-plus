@@ -10,6 +10,7 @@ import org.dromara.common.core.utils.ValidatorUtils;
 import org.dromara.common.json.utils.JsonUtils;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -39,6 +40,7 @@ public class DefaultExcelListener<T> extends AnalysisEventListener<T> implements
     /**
      * 导入回执
      */
+    @Getter
     private ExcelResult<T> excelResult;
 
     public DefaultExcelListener(boolean isValidate) {
@@ -94,11 +96,6 @@ public class DefaultExcelListener<T> extends AnalysisEventListener<T> implements
     @Override
     public void doAfterAllAnalysed(AnalysisContext context) {
         log.debug("所有数据解析完成！");
-    }
-
-    @Override
-    public ExcelResult<T> getExcelResult() {
-        return excelResult;
     }
 
 }

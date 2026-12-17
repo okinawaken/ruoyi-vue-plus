@@ -18,6 +18,7 @@ import java.util.stream.Collectors;
  */
 @Data
 @NoArgsConstructor
+@AllArgsConstructor
 public class TaskAssigneeDTO implements Serializable {
 
     @Serial
@@ -32,11 +33,6 @@ public class TaskAssigneeDTO implements Serializable {
      *
      */
     private List<TaskHandler> list;
-
-    public TaskAssigneeDTO(Long total, List<TaskHandler> list) {
-        this.total = total;
-        this.list = list;
-    }
 
     /**
      * 将源列表转换为 TaskHandler 列表

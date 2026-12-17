@@ -1,7 +1,9 @@
 package org.dromara.common.excel.core;
 
 import cn.hutool.core.util.StrUtil;
-import lombok.Setter;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,43 +14,24 @@ import java.util.List;
  * @author Yjoioooo
  * @author Lion Li
  */
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class DefaultExcelResult<T> implements ExcelResult<T> {
 
     /**
      * 数据对象list
      */
-    @Setter
-    private List<T> list;
+    private List<T> list = new ArrayList<>();
 
     /**
      * 错误信息列表
      */
-    @Setter
-    private List<String> errorList;
-
-    public DefaultExcelResult() {
-        this.list = new ArrayList<>();
-        this.errorList = new ArrayList<>();
-    }
-
-    public DefaultExcelResult(List<T> list, List<String> errorList) {
-        this.list = list;
-        this.errorList = errorList;
-    }
+    private List<String> errorList = new ArrayList<>();
 
     public DefaultExcelResult(ExcelResult<T> excelResult) {
         this.list = excelResult.getList();
         this.errorList = excelResult.getErrorList();
-    }
-
-    @Override
-    public List<T> getList() {
-        return list;
-    }
-
-    @Override
-    public List<String> getErrorList() {
-        return errorList;
     }
 
     /**

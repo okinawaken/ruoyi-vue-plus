@@ -11,6 +11,8 @@ import org.dromara.common.core.utils.StringUtils;
 import org.dromara.common.core.utils.reflect.ReflectUtils;
 import org.dromara.common.translation.annotation.Translation;
 import org.dromara.common.translation.core.TranslationInterface;
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 import java.io.IOException;
@@ -24,6 +26,8 @@ import java.util.concurrent.ConcurrentHashMap;
  * @author Lion Li
  */
 @Slf4j
+@NoArgsConstructor
+@AllArgsConstructor
 public class TranslationHandler extends JsonSerializer<Object> implements ContextualSerializer {
 
     /**
@@ -31,18 +35,7 @@ public class TranslationHandler extends JsonSerializer<Object> implements Contex
      */
     public static final Map<String, TranslationInterface<?>> TRANSLATION_MAPPER = new ConcurrentHashMap<>();
 
-    private final Translation translation;
-
-    /**
-     * 提供给 jackson 创建上下文序列化器时使用 不然会报错
-     */
-    public TranslationHandler() {
-        this.translation = null;
-    }
-
-    public TranslationHandler(Translation translation) {
-        this.translation = translation;
-    }
+    private Translation translation;
 
     @Override
     public void serialize(Object value, JsonGenerator gen, SerializerProvider serializers) throws IOException {

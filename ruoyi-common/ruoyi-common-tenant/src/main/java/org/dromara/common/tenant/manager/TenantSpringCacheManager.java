@@ -1,6 +1,7 @@
 package org.dromara.common.tenant.manager;
 
 import com.baomidou.mybatisplus.core.plugins.InterceptorIgnoreHelper;
+import lombok.NoArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.dromara.common.core.constant.GlobalConstants;
 import org.dromara.common.core.utils.StringUtils;
@@ -14,10 +15,8 @@ import org.springframework.cache.Cache;
  * @author Lion Li
  */
 @Slf4j
+@NoArgsConstructor
 public class TenantSpringCacheManager extends PlusSpringCacheManager {
-
-    public TenantSpringCacheManager() {
-    }
 
     @Override
     public Cache getCache(String name) {

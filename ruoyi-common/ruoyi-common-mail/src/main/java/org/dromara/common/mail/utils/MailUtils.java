@@ -11,6 +11,7 @@ import cn.hutool.extra.mail.MailAccount;
 import jakarta.mail.Authenticator;
 import jakarta.mail.Session;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 import org.dromara.common.core.utils.SpringUtils;
 import org.dromara.common.core.utils.StringUtils;
@@ -28,14 +29,8 @@ import java.util.Map.Entry;
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class MailUtils {
 
-    private static final MailAccount ACCOUNT = SpringUtils.getBean(MailAccount.class);
-
-    /**
-     * 获取邮件发送实例
-     */
-    public static MailAccount getMailAccount() {
-        return ACCOUNT;
-    }
+    @Getter
+    private static final MailAccount mailAccount = SpringUtils.getBean(MailAccount.class);
 
     /**
      * 获取邮件发送实例 (自定义发送人以及授权码)
@@ -43,11 +38,11 @@ public class MailUtils {
      * @param user 发送人
      * @param pass 授权码
      */
-    public static MailAccount getMailAccount(String from, String user, String pass) {
-        ACCOUNT.setFrom(StringUtils.blankToDefault(from, ACCOUNT.getFrom()));
-        ACCOUNT.setUser(StringUtils.blankToDefault(user, ACCOUNT.getUser()));
-        ACCOUNT.setPass(StringUtils.blankToDefault(pass, ACCOUNT.getPass()));
-        return ACCOUNT;
+    public static MailAccount getMailAccountWithAuth(String from, String user, String pass) {
+        mailAccount.setFrom(StringUtils.blankToDefault(from, mailAccount.getFrom()));
+        mailAccount.setUser(StringUtils.blankToDefault(user, mailAccount.getUser()));
+        mailAccount.setPass(StringUtils.blankToDefault(pass, mailAccount.getPass()));
+        return mailAccount;
     }
 
     /**

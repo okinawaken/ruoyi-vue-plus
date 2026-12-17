@@ -6,7 +6,7 @@ import cn.idev.excel.write.handler.SheetWriteHandler;
 import cn.idev.excel.write.merge.AbstractMergeStrategy;
 import cn.idev.excel.write.metadata.holder.WriteSheetHolder;
 import cn.idev.excel.write.metadata.holder.WriteWorkbookHolder;
-import lombok.extern.slf4j.Slf4j;
+import lombok.AllArgsConstructor;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.util.CellRangeAddress;
@@ -18,14 +18,10 @@ import java.util.List;
  *
  * @author Lion Li
  */
-@Slf4j
+@AllArgsConstructor
 public class CellMergeStrategy extends AbstractMergeStrategy implements SheetWriteHandler {
 
     private final List<CellRangeAddress> cellList;
-
-    public CellMergeStrategy(List<CellRangeAddress> cellList) {
-        this.cellList = cellList;
-    }
 
     public CellMergeStrategy(List<?> list, boolean hasTitle) {
         this.cellList = CellMergeHandler.of(hasTitle).handle(list);

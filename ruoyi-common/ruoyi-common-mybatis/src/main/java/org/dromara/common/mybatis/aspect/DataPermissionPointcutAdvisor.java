@@ -1,5 +1,7 @@
 package org.dromara.common.mybatis.aspect;
 
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 import org.aopalliance.aop.Advice;
 import org.springframework.aop.Pointcut;
 import org.springframework.aop.support.AbstractPointcutAdvisor;
@@ -9,25 +11,12 @@ import org.springframework.aop.support.AbstractPointcutAdvisor;
  *
  * @author 秋辞未寒
  */
+@Getter
+@NoArgsConstructor
 @SuppressWarnings(value = "all")
 public class DataPermissionPointcutAdvisor extends AbstractPointcutAdvisor {
 
-    private final Advice advice;
-    private final Pointcut pointcut;
-
-    public DataPermissionPointcutAdvisor() {
-        this.advice = new DataPermissionAdvice();
-        this.pointcut =  new DataPermissionPointcut();
-    }
-
-    @Override
-    public Pointcut getPointcut() {
-        return this.pointcut;
-    }
-
-    @Override
-    public Advice getAdvice() {
-        return this.advice;
-    }
+    private final Advice advice = new DataPermissionAdvice();
+    private final Pointcut pointcut = new DataPermissionPointcut();
 
 }

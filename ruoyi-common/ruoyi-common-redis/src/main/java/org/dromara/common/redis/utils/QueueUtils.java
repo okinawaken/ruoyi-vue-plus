@@ -1,6 +1,7 @@
 package org.dromara.common.redis.utils;
 
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 import org.dromara.common.core.utils.SpringUtils;
 import org.redisson.api.*;
@@ -22,15 +23,8 @@ import java.util.function.Function;
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class QueueUtils {
 
-    private static final RedissonClient CLIENT = SpringUtils.getBean(RedissonClient.class);
-
-
-    /**
-     * 获取客户端实例
-     */
-    public static RedissonClient getClient() {
-        return CLIENT;
-    }
+    @Getter
+    private static final RedissonClient client = SpringUtils.getBean(RedissonClient.class);
 
     /**
      * 添加普通队列数据
@@ -39,7 +33,7 @@ public class QueueUtils {
      * @param data      数据
      */
     public static <T> boolean addQueueObject(String queueName, T data) {
-        RBlockingQueue<T> queue = CLIENT.getBlockingQueue(queueName);
+        RBlockingQueue<T> queue = client.getBlockingQueue(queueName);
         return queue.offer(data);
     }
 
@@ -49,7 +43,7 @@ public class QueueUtils {
      * @param queueName 队列名
      */
     public static <T> T getQueueObject(String queueName) {
-        RBlockingQueue<T> queue = CLIENT.getBlockingQueue(queueName);
+        RBlockingQueue<T> queue = client.getBlockingQueue(queueName);
         return queue.poll();
     }
 
@@ -57,7 +51,7 @@ public class QueueUtils {
      * 通用删除队列数据(不支持延迟队列)
      */
     public static <T> boolean removeQueueObject(String queueName, T data) {
-        RBlockingQueue<T> queue = CLIENT.getBlockingQueue(queueName);
+        RBlockingQueue<T> queue = client.getBlockingQueue(queueName);
         return queue.remove(data);
     }
 
@@ -65,7 +59,7 @@ public class QueueUtils {
      * 通用销毁队列 所有阻塞监听 报错(不支持延迟队列)
      */
     public static <T> boolean destroyQueue(String queueName) {
-        RBlockingQueue<T> queue = CLIENT.getBlockingQueue(queueName);
+        RBlockingQueue<T> queue = client.getBlockingQueue(queueName);
         return queue.delete();
     }
 
@@ -89,8 +83,8 @@ public class QueueUtils {
      * @param timeUnit  单位
      */
     public static <T> void addDelayedQueueObject(String queueName, T data, long time, TimeUnit timeUnit) {
-        RBlockingQueue<T> queue = CLIENT.getBlockingQueue(queueName);
-        RDelayedQueue<T> delayedQueue = CLIENT.getDelayedQueue(queue);
+        RBlockingQueue<T> queue = client.getBlockingQueue(queueName);
+        RDelayedQueue<T> delayedQueue = client.getDelayedQueue(queue);
         delayedQueue.offer(data, time, timeUnit);
     }
 
@@ -100,8 +94,8 @@ public class QueueUtils {
      * @param queueName 队列名
      */
     public static <T> T getDelayedQueueObject(String queueName) {
-        RBlockingQueue<T> queue = CLIENT.getBlockingQueue(queueName);
-        RDelayedQueue<T> delayedQueue = CLIENT.getDelayedQueue(queue);
+        RBlockingQueue<T> queue = client.getBlockingQueue(queueName);
+        RDelayedQueue<T> delayedQueue = client.getDelayedQueue(queue);
         return delayedQueue.poll();
     }
 
@@ -109,8 +103,8 @@ public class QueueUtils {
      * 删除延迟队列数据
      */
     public static <T> boolean removeDelayedQueueObject(String queueName, T data) {
-        RBlockingQueue<T> queue = CLIENT.getBlockingQueue(queueName);
-        RDelayedQueue<T> delayedQueue = CLIENT.getDelayedQueue(queue);
+        RBlockingQueue<T> queue = client.getBlockingQueue(queueName);
+        RDelayedQueue<T> delayedQueue = client.getDelayedQueue(queue);
         return delayedQueue.remove(data);
     }
 
@@ -118,8 +112,8 @@ public class QueueUtils {
      * 销毁延迟队列 所有阻塞监听 报错
      */
     public static <T> void destroyDelayedQueue(String queueName) {
-        RBlockingQueue<T> queue = CLIENT.getBlockingQueue(queueName);
-        RDelayedQueue<T> delayedQueue = CLIENT.getDelayedQueue(queue);
+        RBlockingQueue<T> queue = client.getBlockingQueue(queueName);
+        RDelayedQueue<T> delayedQueue = client.getDelayedQueue(queue);
         delayedQueue.destroy();
     }
 
@@ -130,7 +124,7 @@ public class QueueUtils {
      * @param data      数据
      */
     public static <T> boolean addPriorityQueueObject(String queueName, T data) {
-        RPriorityBlockingQueue<T> priorityBlockingQueue = CLIENT.getPriorityBlockingQueue(queueName);
+        RPriorityBlockingQueue<T> priorityBlockingQueue = client.getPriorityBlockingQueue(queueName);
         return priorityBlockingQueue.offer(data);
     }
 
@@ -140,7 +134,7 @@ public class QueueUtils {
      * @param queueName 队列名
      */
     public static <T> T getPriorityQueueObject(String queueName) {
-        RPriorityBlockingQueue<T> queue = CLIENT.getPriorityBlockingQueue(queueName);
+        RPriorityBlockingQueue<T> queue = client.getPriorityBlockingQueue(queueName);
         return queue.poll();
     }
 
@@ -148,7 +142,7 @@ public class QueueUtils {
      * 优先队列删除队列数据(不支持延迟队列)
      */
     public static <T> boolean removePriorityQueueObject(String queueName, T data) {
-        RPriorityBlockingQueue<T> queue = CLIENT.getPriorityBlockingQueue(queueName);
+        RPriorityBlockingQueue<T> queue = client.getPriorityBlockingQueue(queueName);
         return queue.remove(data);
     }
 
@@ -156,7 +150,7 @@ public class QueueUtils {
      * 优先队列销毁队列 所有阻塞监听 报错(不支持延迟队列)
      */
     public static <T> boolean destroyPriorityQueue(String queueName) {
-        RPriorityBlockingQueue<T> queue = CLIENT.getPriorityBlockingQueue(queueName);
+        RPriorityBlockingQueue<T> queue = client.getPriorityBlockingQueue(queueName);
         return queue.delete();
     }
 
@@ -167,7 +161,7 @@ public class QueueUtils {
      * @param capacity  容量
      */
     public static <T> boolean trySetBoundedQueueCapacity(String queueName, int capacity) {
-        RBoundedBlockingQueue<T> boundedBlockingQueue = CLIENT.getBoundedBlockingQueue(queueName);
+        RBoundedBlockingQueue<T> boundedBlockingQueue = client.getBoundedBlockingQueue(queueName);
         return boundedBlockingQueue.trySetCapacity(capacity);
     }
 
@@ -179,7 +173,7 @@ public class QueueUtils {
      * @param destroy   是否销毁
      */
     public static <T> boolean trySetBoundedQueueCapacity(String queueName, int capacity, boolean destroy) {
-        RBoundedBlockingQueue<T> boundedBlockingQueue = CLIENT.getBoundedBlockingQueue(queueName);
+        RBoundedBlockingQueue<T> boundedBlockingQueue = client.getBoundedBlockingQueue(queueName);
         if (destroy) {
             boundedBlockingQueue.delete();
         }
@@ -194,7 +188,7 @@ public class QueueUtils {
      * @return 添加成功 true 已达到界限 false
      */
     public static <T> boolean addBoundedQueueObject(String queueName, T data) {
-        RBoundedBlockingQueue<T> boundedBlockingQueue = CLIENT.getBoundedBlockingQueue(queueName);
+        RBoundedBlockingQueue<T> boundedBlockingQueue = client.getBoundedBlockingQueue(queueName);
         return boundedBlockingQueue.offer(data);
     }
 
@@ -204,7 +198,7 @@ public class QueueUtils {
      * @param queueName 队列名
      */
     public static <T> T getBoundedQueueObject(String queueName) {
-        RBoundedBlockingQueue<T> queue = CLIENT.getBoundedBlockingQueue(queueName);
+        RBoundedBlockingQueue<T> queue = client.getBoundedBlockingQueue(queueName);
         return queue.poll();
     }
 
@@ -212,7 +206,7 @@ public class QueueUtils {
      * 有界队列删除队列数据(不支持延迟队列)
      */
     public static <T> boolean removeBoundedQueueObject(String queueName, T data) {
-        RBoundedBlockingQueue<T> queue = CLIENT.getBoundedBlockingQueue(queueName);
+        RBoundedBlockingQueue<T> queue = client.getBoundedBlockingQueue(queueName);
         return queue.remove(data);
     }
 
@@ -220,7 +214,7 @@ public class QueueUtils {
      * 有界队列销毁队列 所有阻塞监听 报错(不支持延迟队列)
      */
     public static <T> boolean destroyBoundedQueue(String queueName) {
-        RBoundedBlockingQueue<T> queue = CLIENT.getBoundedBlockingQueue(queueName);
+        RBoundedBlockingQueue<T> queue = client.getBoundedBlockingQueue(queueName);
         return queue.delete();
     }
 
@@ -228,10 +222,10 @@ public class QueueUtils {
      * 订阅阻塞队列(可订阅所有实现类 例如: 延迟 优先 有界 等)
      */
     public static <T> void subscribeBlockingQueue(String queueName, Function<T, CompletionStage<Void>> consumer, boolean isDelayed) {
-        RBlockingQueue<T> queue = CLIENT.getBlockingQueue(queueName);
+        RBlockingQueue<T> queue = client.getBlockingQueue(queueName);
         if (isDelayed) {
             // 订阅延迟队列
-            CLIENT.getDelayedQueue(queue);
+            client.getDelayedQueue(queue);
         }
         queue.subscribeOnElements(consumer);
     }
