@@ -33,7 +33,7 @@ import java.util.List;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/system/menu")
+@RequestMapping(value = "/system/menu")
 public class SysMenuController extends BaseController {
 
     private final ISysMenuService menuService;
@@ -43,7 +43,7 @@ public class SysMenuController extends BaseController {
      *
      * @return 路由信息
      */
-    @GetMapping("/getRouters")
+    @GetMapping(value = "/getRouters")
     public R<List<RouterVo>> getRouters() {
         List<SysMenu> menus = menuService.selectMenuTreeByUserId(LoginHelper.getUserId());
         return R.ok(menuService.buildMenus(menus));
@@ -56,8 +56,8 @@ public class SysMenuController extends BaseController {
         TenantConstants.SUPER_ADMIN_ROLE_KEY,
         TenantConstants.TENANT_ADMIN_ROLE_KEY
     }, mode = SaMode.OR)
-    @SaCheckPermission("system:menu:list")
-    @GetMapping("/list")
+    @SaCheckPermission(value = "system:menu:list")
+    @GetMapping(value = "/list")
     public R<List<SysMenuVo>> list(SysMenuBo menu) {
         List<SysMenuVo> menus = menuService.selectMenuList(menu, LoginHelper.getUserId());
         return R.ok(menus);
@@ -72,7 +72,7 @@ public class SysMenuController extends BaseController {
         TenantConstants.SUPER_ADMIN_ROLE_KEY,
         TenantConstants.TENANT_ADMIN_ROLE_KEY
     }, mode = SaMode.OR)
-    @SaCheckPermission("system:menu:query")
+    @SaCheckPermission(value = "system:menu:query")
     @GetMapping(value = "/{menuId}")
     public R<SysMenuVo> getInfo(@PathVariable Long menuId) {
         return R.ok(menuService.selectMenuById(menuId));
@@ -81,8 +81,8 @@ public class SysMenuController extends BaseController {
     /**
      * 获取菜单下拉树列表
      */
-    @SaCheckPermission("system:menu:query")
-    @GetMapping("/treeselect")
+    @SaCheckPermission(value = "system:menu:query")
+    @GetMapping(value = "/treeselect")
     public R<List<Tree<Long>>> treeselect(SysMenuBo menu) {
         List<SysMenuVo> menus = menuService.selectMenuList(menu, LoginHelper.getUserId());
         return R.ok(menuService.buildMenuTreeSelect(menus));
@@ -93,9 +93,9 @@ public class SysMenuController extends BaseController {
      *
      * @param roleId 角色ID
      */
-    @SaCheckPermission("system:menu:query")
+    @SaCheckPermission(value = "system:menu:query")
     @GetMapping(value = "/roleMenuTreeselect/{roleId}")
-    public R<MenuTreeSelectVo> roleMenuTreeselect(@PathVariable("roleId") Long roleId) {
+    public R<MenuTreeSelectVo> roleMenuTreeselect(@PathVariable(value = "roleId") Long roleId) {
         List<SysMenuVo> menus = menuService.selectMenuList(LoginHelper.getUserId());
         MenuTreeSelectVo selectVo = new MenuTreeSelectVo(
             menuService.selectMenuListByRoleId(roleId),
@@ -108,10 +108,10 @@ public class SysMenuController extends BaseController {
      *
      * @param packageId 租户套餐ID
      */
-    @SaCheckRole(TenantConstants.SUPER_ADMIN_ROLE_KEY)
-    @SaCheckPermission("system:menu:query")
+    @SaCheckRole(value = TenantConstants.SUPER_ADMIN_ROLE_KEY)
+    @SaCheckPermission(value = "system:menu:query")
     @GetMapping(value = "/tenantPackageMenuTreeselect/{packageId}")
-    public R<MenuTreeSelectVo> tenantPackageMenuTreeselect(@PathVariable("packageId") Long packageId) {
+    public R<MenuTreeSelectVo> tenantPackageMenuTreeselect(@PathVariable(value = "packageId") Long packageId) {
         List<SysMenuVo> menus = menuService.selectMenuList(LoginHelper.getUserId());
         List<Tree<Long>> list = menuService.buildMenuTreeSelect(menus);
         // 删除租户管理菜单
@@ -127,8 +127,8 @@ public class SysMenuController extends BaseController {
     /**
      * 新增菜单
      */
-    @SaCheckRole(TenantConstants.SUPER_ADMIN_ROLE_KEY)
-    @SaCheckPermission("system:menu:add")
+    @SaCheckRole(value = TenantConstants.SUPER_ADMIN_ROLE_KEY)
+    @SaCheckPermission(value = "system:menu:add")
     @Log(title = "菜单管理", businessType = BusinessType.INSERT)
     @RepeatSubmit()
     @PostMapping
@@ -146,8 +146,8 @@ public class SysMenuController extends BaseController {
     /**
      * 修改菜单
      */
-    @SaCheckRole(TenantConstants.SUPER_ADMIN_ROLE_KEY)
-    @SaCheckPermission("system:menu:edit")
+    @SaCheckRole(value = TenantConstants.SUPER_ADMIN_ROLE_KEY)
+    @SaCheckPermission(value = "system:menu:edit")
     @Log(title = "菜单管理", businessType = BusinessType.UPDATE)
     @RepeatSubmit()
     @PutMapping
@@ -169,11 +169,11 @@ public class SysMenuController extends BaseController {
      *
      * @param menuId 菜单ID
      */
-    @SaCheckRole(TenantConstants.SUPER_ADMIN_ROLE_KEY)
-    @SaCheckPermission("system:menu:remove")
+    @SaCheckRole(value = TenantConstants.SUPER_ADMIN_ROLE_KEY)
+    @SaCheckPermission(value = "system:menu:remove")
     @Log(title = "菜单管理", businessType = BusinessType.DELETE)
-    @DeleteMapping("/{menuId}")
-    public R<Void> remove(@PathVariable("menuId") Long menuId) {
+    @DeleteMapping(value = "/{menuId}")
+    public R<Void> remove(@PathVariable(value = "menuId") Long menuId) {
         if (menuService.hasChildByMenuId(menuId)) {
             return R.warn("存在子菜单,不允许删除");
         }
@@ -197,11 +197,11 @@ public class SysMenuController extends BaseController {
      *
      * @param menuIds 菜单ID串
      */
-    @SaCheckRole(TenantConstants.SUPER_ADMIN_ROLE_KEY)
-    @SaCheckPermission("system:menu:remove")
+    @SaCheckRole(value = TenantConstants.SUPER_ADMIN_ROLE_KEY)
+    @SaCheckPermission(value = "system:menu:remove")
     @Log(title = "菜单管理", businessType = BusinessType.DELETE)
-    @DeleteMapping("/cascade/{menuIds}")
-    public R<Void> remove(@PathVariable("menuIds") Long[] menuIds) {
+    @DeleteMapping(value = "/cascade/{menuIds}")
+    public R<Void> remove(@PathVariable(value = "menuIds") Long[] menuIds) {
         List<Long> menuIdList = List.of(menuIds);
         if (menuService.hasChildByMenuId(menuIdList)) {
             return R.warn("存在子菜单,不允许删除");

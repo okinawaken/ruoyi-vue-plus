@@ -32,7 +32,7 @@ import java.util.stream.Collectors;
  */
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/monitor/online")
+@RequestMapping(value = "/monitor/online")
 public class SysUserOnlineController extends BaseController {
 
     /**
@@ -41,8 +41,8 @@ public class SysUserOnlineController extends BaseController {
      * @param ipaddr   IP地址
      * @param userName 用户名
      */
-    @SaCheckPermission("monitor:online:list")
-    @GetMapping("/list")
+    @SaCheckPermission(value = "monitor:online:list")
+    @GetMapping(value = "/list")
     public TableDataInfo<SysUserOnline> list(String ipaddr, String userName) {
         // 获取所有未过期的 token
         Collection<String> keys = RedisUtils.keys(CacheConstants.ONLINE_TOKEN_KEY + "*");
@@ -80,10 +80,10 @@ public class SysUserOnlineController extends BaseController {
      *
      * @param tokenId token值
      */
-    @SaCheckPermission("monitor:online:forceLogout")
+    @SaCheckPermission(value = "monitor:online:forceLogout")
     @Log(title = "在线用户", businessType = BusinessType.FORCE)
     @RepeatSubmit()
-    @DeleteMapping("/{tokenId}")
+    @DeleteMapping(value = "/{tokenId}")
     public R<Void> forceLogout(@PathVariable String tokenId) {
         try {
             StpUtil.kickoutByTokenValue(tokenId);
@@ -117,8 +117,8 @@ public class SysUserOnlineController extends BaseController {
      */
     @Log(title = "在线设备", businessType = BusinessType.FORCE)
     @RepeatSubmit()
-    @DeleteMapping("/myself/{tokenId}")
-    public R<Void> remove(@PathVariable("tokenId") String tokenId) {
+    @DeleteMapping(value = "/myself/{tokenId}")
+    public R<Void> remove(@PathVariable(value = "tokenId") String tokenId) {
         try {
             // 获取指定账号 id 的 token 集合
             List<String> keys = StpUtil.getTokenValueListByLoginId(StpUtil.getLoginIdAsString());

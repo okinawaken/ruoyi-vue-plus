@@ -14,7 +14,7 @@ import org.dromara.common.mybatis.core.domain.BaseEntity;
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
-@TableName("sys_tenant_package")
+@TableName(value = "sys_tenant_package")
 public class SysTenantPackage extends BaseEntity {
 
     @Serial

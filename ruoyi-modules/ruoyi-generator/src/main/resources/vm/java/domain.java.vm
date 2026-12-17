@@ -32,7 +32,7 @@ import java.io.Serial;
 #end
 @Data
 @EqualsAndHashCode(callSuper = true)
-@TableName("${tableName}")
+@TableName(value = "${tableName}")
 public class ${ClassName} extends ${Entity} {
 
     @Serial

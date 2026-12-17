@@ -15,7 +15,7 @@ import org.springframework.context.annotation.Bean;
  */
 @AutoConfiguration
 @ConditionalOnProperty(value = "sse.enabled", havingValue = "true")
-@EnableConfigurationProperties(SseProperties.class)
+@EnableConfigurationProperties(value = SseProperties.class)
 public class SseAutoConfiguration {
 
     @Bean

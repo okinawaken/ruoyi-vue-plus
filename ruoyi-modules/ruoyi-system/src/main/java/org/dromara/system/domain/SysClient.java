@@ -15,7 +15,7 @@ import java.io.Serial;
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
-@TableName("sys_client")
+@TableName(value = "sys_client")
 public class SysClient extends BaseEntity {
 
     @Serial

@@ -63,7 +63,7 @@ public class BaseEntity implements Serializable {
     /**
      * 请求参数
      */
-    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY)
     @TableField(exist = false)
     private Map<String, Object> params = new HashMap<>();
 

@@ -22,7 +22,7 @@ import java.util.List;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/system/social")
+@RequestMapping(value = "/system/social")
 public class SysSocialController extends BaseController {
 
     private final ISysSocialService socialUserService;
@@ -30,7 +30,7 @@ public class SysSocialController extends BaseController {
     /**
      * 查询社会化关系列表
      */
-    @GetMapping("/list")
+    @GetMapping(value = "/list")
     public R<List<SysSocialVo>> list() {
         return R.ok(socialUserService.queryListByUserId(LoginHelper.getUserId()));
     }

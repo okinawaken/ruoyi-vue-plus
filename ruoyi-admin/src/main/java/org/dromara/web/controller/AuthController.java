@@ -64,7 +64,7 @@ import java.util.concurrent.TimeUnit;
 @SaIgnore
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/auth")
+@RequestMapping(value = "/auth")
 public class AuthController {
 
     private final SocialProperties socialProperties;
@@ -84,7 +84,7 @@ public class AuthController {
      * @return 结果
      */
     @ApiEncrypt
-    @PostMapping("/login")
+    @PostMapping(value = "/login")
     public R<LoginVo> login(@RequestBody String body) {
         LoginBody loginBody = JsonUtils.parseObject(body, LoginBody.class);
         ValidatorUtils.validate(loginBody);
@@ -120,8 +120,8 @@ public class AuthController {
      * @param source 登录来源
      * @return 结果
      */
-    @GetMapping("/binding/{source}")
-    public R<String> authBinding(@PathVariable("source") String source,
+    @GetMapping(value = "/binding/{source}")
+    public R<String> authBinding(@PathVariable(value = "source") String source,
                                  @RequestParam String tenantId, @RequestParam String domain) {
         SocialLoginConfigProperties obj = socialProperties.getType().get(source);
         if (ObjectUtil.isNull(obj)) {
@@ -142,7 +142,7 @@ public class AuthController {
      * @param loginBody 请求体
      * @return 结果
      */
-    @PostMapping("/social/callback")
+    @PostMapping(value = "/social/callback")
     public R<Void> socialCallback(@RequestBody SocialLoginBody loginBody) {
         // 校验token
         StpUtil.checkLogin();
@@ -177,7 +177,7 @@ public class AuthController {
     /**
      * 退出登录
      */
-    @PostMapping("/logout")
+    @PostMapping(value = "/logout")
     public R<Void> logout() {
         loginService.logout();
         return R.ok("退出成功");
@@ -187,7 +187,7 @@ public class AuthController {
      * 用户注册
      */
     @ApiEncrypt
-    @PostMapping("/register")
+    @PostMapping(value = "/register")
     public R<Void> register(@Validated @RequestBody RegisterBody user) {
         if (!configService.selectRegisterEnabled(user.getTenantId())) {
             return R.fail("当前系统没有开启注册功能！");
@@ -202,7 +202,7 @@ public class AuthController {
      * @return 租户列表
      */
     @RateLimiter(time = 60, count = 20, limitType = LimitType.IP)
-    @GetMapping("/tenant/list")
+    @GetMapping(value = "/tenant/list")
     public R<LoginTenantVo> tenantList(HttpServletRequest request) throws Exception {
         // 返回对象
         LoginTenantVo result = new LoginTenantVo();

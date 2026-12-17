@@ -20,7 +20,7 @@ import java.util.List;
 
 @Data
 @EqualsAndHashCode(callSuper = true)
-@TableName("sys_dept")
+@TableName(value = "sys_dept")
 public class SysDept extends TenantEntity {
 
     @Serial

@@ -25,7 +25,7 @@ import org.springframework.web.bind.annotation.*;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/system/notice")
+@RequestMapping(value = "/system/notice")
 public class SysNoticeController extends BaseController {
 
     private final ISysNoticeService noticeService;
@@ -34,8 +34,8 @@ public class SysNoticeController extends BaseController {
     /**
      * 获取通知公告列表
      */
-    @SaCheckPermission("system:notice:list")
-    @GetMapping("/list")
+    @SaCheckPermission(value = "system:notice:list")
+    @GetMapping(value = "/list")
     public TableDataInfo<SysNoticeVo> list(SysNoticeBo notice, PageQuery pageQuery) {
         return noticeService.selectPageNoticeList(notice, pageQuery);
     }
@@ -45,7 +45,7 @@ public class SysNoticeController extends BaseController {
      *
      * @param noticeId 公告ID
      */
-    @SaCheckPermission("system:notice:query")
+    @SaCheckPermission(value = "system:notice:query")
     @GetMapping(value = "/{noticeId}")
     public R<SysNoticeVo> getInfo(@PathVariable Long noticeId) {
         return R.ok(noticeService.selectNoticeById(noticeId));
@@ -54,7 +54,7 @@ public class SysNoticeController extends BaseController {
     /**
      * 新增通知公告
      */
-    @SaCheckPermission("system:notice:add")
+    @SaCheckPermission(value = "system:notice:add")
     @Log(title = "通知公告", businessType = BusinessType.INSERT)
     @RepeatSubmit()
     @PostMapping
@@ -71,7 +71,7 @@ public class SysNoticeController extends BaseController {
     /**
      * 修改通知公告
      */
-    @SaCheckPermission("system:notice:edit")
+    @SaCheckPermission(value = "system:notice:edit")
     @Log(title = "通知公告", businessType = BusinessType.UPDATE)
     @RepeatSubmit()
     @PutMapping
@@ -84,9 +84,9 @@ public class SysNoticeController extends BaseController {
      *
      * @param noticeIds 公告ID串
      */
-    @SaCheckPermission("system:notice:remove")
+    @SaCheckPermission(value = "system:notice:remove")
     @Log(title = "通知公告", businessType = BusinessType.DELETE)
-    @DeleteMapping("/{noticeIds}")
+    @DeleteMapping(value = "/{noticeIds}")
     public R<Void> remove(@PathVariable Long[] noticeIds) {
         return toAjax(noticeService.deleteNoticeByIds(noticeIds));
     }

@@ -20,7 +20,7 @@ import org.springframework.context.annotation.Bean;
  * @version 4.6.0
  */
 @AutoConfiguration(after = MybatisPlusAutoConfiguration.class)
-@EnableConfigurationProperties(EncryptorProperties.class)
+@EnableConfigurationProperties(value = EncryptorProperties.class)
 @ConditionalOnProperty(value = "mybatis-encryptor.enable", havingValue = "true")
 @Slf4j
 public class EncryptorAutoConfiguration {

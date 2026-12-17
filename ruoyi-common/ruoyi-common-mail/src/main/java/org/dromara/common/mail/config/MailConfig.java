@@ -13,7 +13,7 @@ import org.springframework.context.annotation.Bean;
  * @author Michelle.Chung
  */
 @AutoConfiguration
-@EnableConfigurationProperties(MailProperties.class)
+@EnableConfigurationProperties(value = MailProperties.class)
 public class MailConfig {
 
     @Bean

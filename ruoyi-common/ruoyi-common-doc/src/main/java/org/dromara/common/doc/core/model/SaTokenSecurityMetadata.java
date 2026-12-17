@@ -15,7 +15,7 @@ import java.util.stream.Collectors;
  * @author AprilWind
  */
 @Data
-@JsonInclude(Include.NON_EMPTY)
+@JsonInclude(value = Include.NON_EMPTY)
 public class SaTokenSecurityMetadata {
 
     /**
@@ -132,7 +132,7 @@ public class SaTokenSecurityMetadata {
      * 认证信息
      */
     @Data
-    @JsonInclude(Include.NON_EMPTY)
+    @JsonInclude(value = Include.NON_EMPTY)
     public static class AuthInfo {
 
         /**

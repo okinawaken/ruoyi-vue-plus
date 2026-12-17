@@ -43,7 +43,7 @@ public class CaffeineCacheDecorator implements Cache {
         return (ValueWrapper) o;
     }
 
-    @SuppressWarnings("unchecked")
+    @SuppressWarnings(value = "unchecked")
     @Override
     public <T> T get(Object key, Class<T> type) {
         Object o = CAFFEINE.get(getUniqueKey(key), k -> cache.get(key, type));
@@ -87,7 +87,7 @@ public class CaffeineCacheDecorator implements Cache {
         return cache.invalidate();
     }
 
-    @SuppressWarnings("unchecked")
+    @SuppressWarnings(value = "unchecked")
     @Override
     public <T> T get(Object key, Callable<T> valueLoader) {
         Object o = CAFFEINE.get(getUniqueKey(key), k -> cache.get(key, valueLoader));

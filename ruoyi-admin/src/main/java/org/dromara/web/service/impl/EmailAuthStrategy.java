@@ -36,7 +36,7 @@ import org.springframework.stereotype.Service;
  * @author Michelle.Chung
  */
 @Slf4j
-@Service("email" + IAuthStrategy.BASE_NAME)
+@Service(value = "email" + IAuthStrategy.BASE_NAME)
 @RequiredArgsConstructor
 public class EmailAuthStrategy implements IAuthStrategy {
 

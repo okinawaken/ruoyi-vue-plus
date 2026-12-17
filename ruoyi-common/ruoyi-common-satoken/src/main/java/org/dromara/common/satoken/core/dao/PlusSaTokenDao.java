@@ -113,7 +113,7 @@ public class PlusSaTokenDao implements SaTokenDaoBySessionFollowObject {
      * @param key 键名称
      * @return object
      */
-    @SuppressWarnings("unchecked")
+    @SuppressWarnings(value = "unchecked")
     @Override
     public <T> T getObject(String key, Class<T> classType) {
         Object o = CAFFEINE.get(key, k -> RedisUtils.getCacheObject(key));
@@ -179,7 +179,7 @@ public class PlusSaTokenDao implements SaTokenDaoBySessionFollowObject {
     /**
      * 搜索数据
      */
-    @SuppressWarnings("unchecked")
+    @SuppressWarnings(value = "unchecked")
     @Override
     public List<String> searchData(String prefix, String keyword, int start, int size, boolean sortType) {
         String keyStr = prefix + "*" + keyword + "*";

@@ -24,7 +24,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 @EnableSnailJob
 public class SnailJobConfig {
 
-    @EventListener(SnailClientStartingEvent.class)
+    @EventListener(value = SnailClientStartingEvent.class)
     public void onStarting(SnailClientStartingEvent event) {
         LoggerContext lc = (LoggerContext) LoggerFactory.getILoggerFactory();
         SnailLogbackAppender<ILoggingEvent> ca = new SnailLogbackAppender<>();

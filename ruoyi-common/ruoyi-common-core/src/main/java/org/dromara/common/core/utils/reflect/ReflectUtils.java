@@ -12,7 +12,7 @@ import java.lang.reflect.Method;
  *
  * @author Lion Li
  */
-@SuppressWarnings("rawtypes")
+@SuppressWarnings(value = "rawtypes")
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class ReflectUtils extends ReflectUtil {
 
@@ -24,7 +24,7 @@ public class ReflectUtils extends ReflectUtil {
      * 调用Getter方法.
      * 支持多级，如：对象名.对象名.方法
      */
-    @SuppressWarnings("unchecked")
+    @SuppressWarnings(value = "unchecked")
     public static <E> E invokeGetter(Object obj, String propertyName) {
         Object object = obj;
         for (String name : StringUtils.split(propertyName, ".")) {

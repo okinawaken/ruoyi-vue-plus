@@ -34,7 +34,7 @@ import java.util.List;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/system/tenant/package")
+@RequestMapping(value = "/system/tenant/package")
 @ConditionalOnProperty(value = "tenant.enable", havingValue = "true")
 public class SysTenantPackageController extends BaseController {
 
@@ -43,9 +43,9 @@ public class SysTenantPackageController extends BaseController {
     /**
      * 查询租户套餐列表
      */
-    @SaCheckRole(TenantConstants.SUPER_ADMIN_ROLE_KEY)
-    @SaCheckPermission("system:tenantPackage:list")
-    @GetMapping("/list")
+    @SaCheckRole(value = TenantConstants.SUPER_ADMIN_ROLE_KEY)
+    @SaCheckPermission(value = "system:tenantPackage:list")
+    @GetMapping(value = "/list")
     public TableDataInfo<SysTenantPackageVo> list(SysTenantPackageBo bo, PageQuery pageQuery) {
         return tenantPackageService.queryPageList(bo, pageQuery);
     }
@@ -53,9 +53,9 @@ public class SysTenantPackageController extends BaseController {
     /**
      * 查询租户套餐下拉选列表
      */
-    @SaCheckRole(TenantConstants.SUPER_ADMIN_ROLE_KEY)
-    @SaCheckPermission("system:tenantPackage:list")
-    @GetMapping("/selectList")
+    @SaCheckRole(value = TenantConstants.SUPER_ADMIN_ROLE_KEY)
+    @SaCheckPermission(value = "system:tenantPackage:list")
+    @GetMapping(value = "/selectList")
     public R<List<SysTenantPackageVo>> selectList() {
         return R.ok(tenantPackageService.selectList());
     }
@@ -63,10 +63,10 @@ public class SysTenantPackageController extends BaseController {
     /**
      * 导出租户套餐列表
      */
-    @SaCheckRole(TenantConstants.SUPER_ADMIN_ROLE_KEY)
-    @SaCheckPermission("system:tenantPackage:export")
+    @SaCheckRole(value = TenantConstants.SUPER_ADMIN_ROLE_KEY)
+    @SaCheckPermission(value = "system:tenantPackage:export")
     @Log(title = "租户套餐", businessType = BusinessType.EXPORT)
-    @PostMapping("/export")
+    @PostMapping(value = "/export")
     public void export(SysTenantPackageBo bo, HttpServletResponse response) {
         List<SysTenantPackageVo> list = tenantPackageService.queryList(bo);
         ExcelUtil.exportExcel(list, "租户套餐", SysTenantPackageVo.class, response);
@@ -77,9 +77,9 @@ public class SysTenantPackageController extends BaseController {
      *
      * @param packageId 主键
      */
-    @SaCheckRole(TenantConstants.SUPER_ADMIN_ROLE_KEY)
-    @SaCheckPermission("system:tenantPackage:query")
-    @GetMapping("/{packageId}")
+    @SaCheckRole(value = TenantConstants.SUPER_ADMIN_ROLE_KEY)
+    @SaCheckPermission(value = "system:tenantPackage:query")
+    @GetMapping(value = "/{packageId}")
     public R<SysTenantPackageVo> getInfo(@NotNull(message = "主键不能为空")
                                      @PathVariable Long packageId) {
         return R.ok(tenantPackageService.queryById(packageId));
@@ -88,12 +88,12 @@ public class SysTenantPackageController extends BaseController {
     /**
      * 新增租户套餐
      */
-    @SaCheckRole(TenantConstants.SUPER_ADMIN_ROLE_KEY)
-    @SaCheckPermission("system:tenantPackage:add")
+    @SaCheckRole(value = TenantConstants.SUPER_ADMIN_ROLE_KEY)
+    @SaCheckPermission(value = "system:tenantPackage:add")
     @Log(title = "租户套餐", businessType = BusinessType.INSERT)
     @RepeatSubmit()
     @PostMapping()
-    public R<Void> add(@Validated(AddGroup.class) @RequestBody SysTenantPackageBo bo) {
+    public R<Void> add(@Validated(value = AddGroup.class) @RequestBody SysTenantPackageBo bo) {
         if (!tenantPackageService.checkPackageNameUnique(bo)) {
             return R.fail("新增套餐'" + bo.getPackageName() + "'失败，套餐名称已存在");
         }
@@ -103,12 +103,12 @@ public class SysTenantPackageController extends BaseController {
     /**
      * 修改租户套餐
      */
-    @SaCheckRole(TenantConstants.SUPER_ADMIN_ROLE_KEY)
-    @SaCheckPermission("system:tenantPackage:edit")
+    @SaCheckRole(value = TenantConstants.SUPER_ADMIN_ROLE_KEY)
+    @SaCheckPermission(value = "system:tenantPackage:edit")
     @Log(title = "租户套餐", businessType = BusinessType.UPDATE)
     @RepeatSubmit()
     @PutMapping()
-    public R<Void> edit(@Validated(EditGroup.class) @RequestBody SysTenantPackageBo bo) {
+    public R<Void> edit(@Validated(value = EditGroup.class) @RequestBody SysTenantPackageBo bo) {
         if (!tenantPackageService.checkPackageNameUnique(bo)) {
             return R.fail("修改套餐'" + bo.getPackageName() + "'失败，套餐名称已存在");
         }
@@ -118,11 +118,11 @@ public class SysTenantPackageController extends BaseController {
     /**
      * 状态修改
      */
-    @SaCheckRole(TenantConstants.SUPER_ADMIN_ROLE_KEY)
-    @SaCheckPermission("system:tenantPackage:edit")
+    @SaCheckRole(value = TenantConstants.SUPER_ADMIN_ROLE_KEY)
+    @SaCheckPermission(value = "system:tenantPackage:edit")
     @Log(title = "租户套餐", businessType = BusinessType.UPDATE)
     @RepeatSubmit()
-    @PutMapping("/changeStatus")
+    @PutMapping(value = "/changeStatus")
     public R<Void> changeStatus(@RequestBody SysTenantPackageBo bo) {
         return toAjax(tenantPackageService.updatePackageStatus(bo));
     }
@@ -132,10 +132,10 @@ public class SysTenantPackageController extends BaseController {
      *
      * @param packageIds 主键串
      */
-    @SaCheckRole(TenantConstants.SUPER_ADMIN_ROLE_KEY)
-    @SaCheckPermission("system:tenantPackage:remove")
+    @SaCheckRole(value = TenantConstants.SUPER_ADMIN_ROLE_KEY)
+    @SaCheckPermission(value = "system:tenantPackage:remove")
     @Log(title = "租户套餐", businessType = BusinessType.DELETE)
-    @DeleteMapping("/{packageIds}")
+    @DeleteMapping(value = "/{packageIds}")
     public R<Void> remove(@NotEmpty(message = "主键不能为空")
                           @PathVariable Long[] packageIds) {
         return toAjax(tenantPackageService.deleteWithValidByIds(List.of(packageIds), true));

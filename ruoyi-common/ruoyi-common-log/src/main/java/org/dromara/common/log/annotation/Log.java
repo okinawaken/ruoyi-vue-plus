@@ -10,8 +10,8 @@ import java.lang.annotation.*;
  *
  * @author ruoyi
  */
-@Target({ElementType.PARAMETER, ElementType.METHOD})
-@Retention(RetentionPolicy.RUNTIME)
+@Target(value = {ElementType.PARAMETER, ElementType.METHOD})
+@Retention(value = RetentionPolicy.RUNTIME)
 @Documented
 public @interface Log {
     /**

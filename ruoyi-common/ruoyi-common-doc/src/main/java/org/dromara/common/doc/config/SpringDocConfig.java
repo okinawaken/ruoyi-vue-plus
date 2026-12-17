@@ -38,14 +38,14 @@ import java.util.Set;
  */
 @RequiredArgsConstructor
 @AutoConfiguration(before = SpringDocConfiguration.class)
-@EnableConfigurationProperties(SpringDocProperties.class)
+@EnableConfigurationProperties(value = SpringDocProperties.class)
 @ConditionalOnProperty(name = "springdoc.api-docs.enabled", havingValue = "true", matchIfMissing = true)
 public class SpringDocConfig {
 
     private final ServerProperties serverProperties;
 
     @Bean
-    @ConditionalOnMissingBean(OpenAPI.class)
+    @ConditionalOnMissingBean(value = OpenAPI.class)
     public OpenAPI openApi(SpringDocProperties properties) {
         OpenAPI openApi = new OpenAPI();
         // 文档基本信息

@@ -20,7 +20,7 @@ import java.util.*;
  */
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/monitor/cache")
+@RequestMapping(value = "/monitor/cache")
 public class CacheController {
 
     private final RedissonConnectionFactory connectionFactory;
@@ -28,7 +28,7 @@ public class CacheController {
     /**
      * 获取缓存监控列表
      */
-    @SaCheckPermission("monitor:cache:list")
+    @SaCheckPermission(value = "monitor:cache:list")
     @GetMapping()
     public R<CacheListInfoVo> getInfo() throws Exception {
         RedisConnection connection = connectionFactory.getConnection();

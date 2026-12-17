@@ -12,8 +12,8 @@ import java.lang.annotation.*;
  */
 @Documented
 @Inherited
-@Target({ElementType.FIELD})
-@Retention(RetentionPolicy.RUNTIME)
+@Target(value = {ElementType.FIELD})
+@Retention(value = RetentionPolicy.RUNTIME)
 public @interface EncryptField {
 
     /**

@@ -34,7 +34,7 @@ import java.util.List;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/system/role")
+@RequestMapping(value = "/system/role")
 public class SysRoleController extends BaseController {
 
     private final ISysRoleService roleService;
@@ -44,8 +44,8 @@ public class SysRoleController extends BaseController {
     /**
      * 获取角色信息列表
      */
-    @SaCheckPermission("system:role:list")
-    @GetMapping("/list")
+    @SaCheckPermission(value = "system:role:list")
+    @GetMapping(value = "/list")
     public TableDataInfo<SysRoleVo> list(SysRoleBo role, PageQuery pageQuery) {
         return roleService.selectPageRoleList(role, pageQuery);
     }
@@ -54,8 +54,8 @@ public class SysRoleController extends BaseController {
      * 导出角色信息列表
      */
     @Log(title = "角色管理", businessType = BusinessType.EXPORT)
-    @SaCheckPermission("system:role:export")
-    @PostMapping("/export")
+    @SaCheckPermission(value = "system:role:export")
+    @PostMapping(value = "/export")
     public void export(SysRoleBo role, HttpServletResponse response) {
         List<SysRoleVo> list = roleService.selectRoleList(role);
         ExcelUtil.exportExcel(list, "角色数据", SysRoleVo.class, response);
@@ -66,7 +66,7 @@ public class SysRoleController extends BaseController {
      *
      * @param roleId 角色ID
      */
-    @SaCheckPermission("system:role:query")
+    @SaCheckPermission(value = "system:role:query")
     @GetMapping(value = "/{roleId}")
     public R<SysRoleVo> getInfo(@PathVariable Long roleId) {
         roleService.checkRoleDataScope(roleId);
@@ -76,7 +76,7 @@ public class SysRoleController extends BaseController {
     /**
      * 新增角色
      */
-    @SaCheckPermission("system:role:add")
+    @SaCheckPermission(value = "system:role:add")
     @Log(title = "角色管理", businessType = BusinessType.INSERT)
     @RepeatSubmit()
     @PostMapping
@@ -94,7 +94,7 @@ public class SysRoleController extends BaseController {
     /**
      * 修改保存角色
      */
-    @SaCheckPermission("system:role:edit")
+    @SaCheckPermission(value = "system:role:edit")
     @Log(title = "角色管理", businessType = BusinessType.UPDATE)
     @RepeatSubmit()
     @PutMapping
@@ -117,10 +117,10 @@ public class SysRoleController extends BaseController {
     /**
      * 修改保存数据权限
      */
-    @SaCheckPermission("system:role:edit")
+    @SaCheckPermission(value = "system:role:edit")
     @Log(title = "角色管理", businessType = BusinessType.UPDATE)
     @RepeatSubmit()
-    @PutMapping("/dataScope")
+    @PutMapping(value = "/dataScope")
     public R<Void> dataScope(@RequestBody SysRoleBo role) {
         roleService.checkRoleAllowed(role);
         roleService.checkRoleDataScope(role.getRoleId());
@@ -130,10 +130,10 @@ public class SysRoleController extends BaseController {
     /**
      * 状态修改
      */
-    @SaCheckPermission("system:role:edit")
+    @SaCheckPermission(value = "system:role:edit")
     @Log(title = "角色管理", businessType = BusinessType.UPDATE)
     @RepeatSubmit()
-    @PutMapping("/changeStatus")
+    @PutMapping(value = "/changeStatus")
     public R<Void> changeStatus(@RequestBody SysRoleBo role) {
         roleService.checkRoleAllowed(role);
         roleService.checkRoleDataScope(role.getRoleId());
@@ -145,9 +145,9 @@ public class SysRoleController extends BaseController {
      *
      * @param roleIds 角色ID串
      */
-    @SaCheckPermission("system:role:remove")
+    @SaCheckPermission(value = "system:role:remove")
     @Log(title = "角色管理", businessType = BusinessType.DELETE)
-    @DeleteMapping("/{roleIds}")
+    @DeleteMapping(value = "/{roleIds}")
     public R<Void> remove(@PathVariable Long[] roleIds) {
         return toAjax(roleService.deleteRoleByIds(List.of(roleIds)));
     }
@@ -157,8 +157,8 @@ public class SysRoleController extends BaseController {
      *
      * @param roleIds 角色ID串
      */
-    @SaCheckPermission("system:role:query")
-    @GetMapping("/optionselect")
+    @SaCheckPermission(value = "system:role:query")
+    @GetMapping(value = "/optionselect")
     public R<List<SysRoleVo>> optionselect(@RequestParam(required = false) Long[] roleIds) {
         return R.ok(roleService.selectRoleByIds(roleIds == null ? null : List.of(roleIds)));
     }
@@ -166,8 +166,8 @@ public class SysRoleController extends BaseController {
     /**
      * 查询已分配用户角色列表
      */
-    @SaCheckPermission("system:role:list")
-    @GetMapping("/authUser/allocatedList")
+    @SaCheckPermission(value = "system:role:list")
+    @GetMapping(value = "/authUser/allocatedList")
     public TableDataInfo<SysUserVo> allocatedList(SysUserBo user, PageQuery pageQuery) {
         return userService.selectAllocatedList(user, pageQuery);
     }
@@ -175,8 +175,8 @@ public class SysRoleController extends BaseController {
     /**
      * 查询未分配用户角色列表
      */
-    @SaCheckPermission("system:role:list")
-    @GetMapping("/authUser/unallocatedList")
+    @SaCheckPermission(value = "system:role:list")
+    @GetMapping(value = "/authUser/unallocatedList")
     public TableDataInfo<SysUserVo> unallocatedList(SysUserBo user, PageQuery pageQuery) {
         return userService.selectUnallocatedList(user, pageQuery);
     }
@@ -184,10 +184,10 @@ public class SysRoleController extends BaseController {
     /**
      * 取消授权用户
      */
-    @SaCheckPermission("system:role:edit")
+    @SaCheckPermission(value = "system:role:edit")
     @Log(title = "角色管理", businessType = BusinessType.GRANT)
     @RepeatSubmit()
-    @PutMapping("/authUser/cancel")
+    @PutMapping(value = "/authUser/cancel")
     public R<Void> cancelAuthUser(@RequestBody SysUserRole userRole) {
         return toAjax(roleService.deleteAuthUser(userRole));
     }
@@ -198,10 +198,10 @@ public class SysRoleController extends BaseController {
      * @param roleId  角色ID
      * @param userIds 用户ID串
      */
-    @SaCheckPermission("system:role:edit")
+    @SaCheckPermission(value = "system:role:edit")
     @Log(title = "角色管理", businessType = BusinessType.GRANT)
     @RepeatSubmit()
-    @PutMapping("/authUser/cancelAll")
+    @PutMapping(value = "/authUser/cancelAll")
     public R<Void> cancelAuthUserAll(Long roleId, Long[] userIds) {
         return toAjax(roleService.deleteAuthUsers(roleId, userIds));
     }
@@ -212,10 +212,10 @@ public class SysRoleController extends BaseController {
      * @param roleId  角色ID
      * @param userIds 用户ID串
      */
-    @SaCheckPermission("system:role:edit")
+    @SaCheckPermission(value = "system:role:edit")
     @Log(title = "角色管理", businessType = BusinessType.GRANT)
     @RepeatSubmit()
-    @PutMapping("/authUser/selectAll")
+    @PutMapping(value = "/authUser/selectAll")
     public R<Void> selectAuthUserAll(Long roleId, Long[] userIds) {
         roleService.checkRoleDataScope(roleId);
         return toAjax(roleService.insertAuthUsers(roleId, userIds));
@@ -226,9 +226,9 @@ public class SysRoleController extends BaseController {
      *
      * @param roleId 角色ID
      */
-    @SaCheckPermission("system:role:list")
+    @SaCheckPermission(value = "system:role:list")
     @GetMapping(value = "/deptTree/{roleId}")
-    public R<DeptTreeSelectVo> roleDeptTreeselect(@PathVariable("roleId") Long roleId) {
+    public R<DeptTreeSelectVo> roleDeptTreeselect(@PathVariable(value = "roleId") Long roleId) {
         DeptTreeSelectVo selectVo = new DeptTreeSelectVo(
             deptService.selectDeptListByRoleId(roleId),
             deptService.selectDeptTreeList(new SysDeptBo()));

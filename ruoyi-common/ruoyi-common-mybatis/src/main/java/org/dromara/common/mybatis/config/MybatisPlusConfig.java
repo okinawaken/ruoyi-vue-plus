@@ -29,9 +29,9 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
  *
  * @author Lion Li
  */
-@Role(BeanDefinition.ROLE_INFRASTRUCTURE)
+@Role(value = BeanDefinition.ROLE_INFRASTRUCTURE)
 @EnableTransactionManagement(proxyTargetClass = true)
-@MapperScan("${mybatis-plus.mapperPackage}")
+@MapperScan(value = "${mybatis-plus.mapperPackage}")
 @PropertySource(value = "classpath:common-mybatis.yml", factory = YmlPropertySourceFactory.class)
 public class MybatisPlusConfig {
 
@@ -64,7 +64,7 @@ public class MybatisPlusConfig {
      * 数据权限切面处理器
      */
     @Bean
-    @Role(BeanDefinition.ROLE_INFRASTRUCTURE)
+    @Role(value = BeanDefinition.ROLE_INFRASTRUCTURE)
     public DataPermissionPointcutAdvisor dataPermissionPointcutAdvisor() {
         return new DataPermissionPointcutAdvisor();
     }

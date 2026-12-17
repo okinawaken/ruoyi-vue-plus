@@ -15,7 +15,7 @@ import org.dromara.common.tenant.core.TenantEntity;
 
 @Data
 @EqualsAndHashCode(callSuper = true)
-@TableName("sys_dict_data")
+@TableName(value = "sys_dict_data")
 public class SysDictData extends TenantEntity {
 
     /**

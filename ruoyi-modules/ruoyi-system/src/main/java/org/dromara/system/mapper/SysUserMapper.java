@@ -28,7 +28,7 @@ public interface SysUserMapper extends BaseMapperPlus<SysUser, SysUserVo> {
      * @param queryWrapper 查询条件
      * @return 分页的用户信息
      */
-    @DataPermission({
+    @DataPermission(value = {
         @DataColumn(key = "deptName", value = "dept_id"),
         @DataColumn(key = "userName", value = "create_by")
     })
@@ -42,7 +42,7 @@ public interface SysUserMapper extends BaseMapperPlus<SysUser, SysUserVo> {
      * @param queryWrapper 查询条件
      * @return 用户信息集合
      */
-    @DataPermission({
+    @DataPermission(value = {
         @DataColumn(key = "deptName", value = "dept_id"),
         @DataColumn(key = "userName", value = "create_by")
     })
@@ -56,11 +56,11 @@ public interface SysUserMapper extends BaseMapperPlus<SysUser, SysUserVo> {
      * @param queryWrapper 查询条件
      * @return 用户信息集合信息
      */
-    @DataPermission({
+    @DataPermission(value = {
         @DataColumn(key = "deptName", value = "d.dept_id"),
         @DataColumn(key = "userName", value = "u.create_by")
     })
-    List<SysUserExportVo> selectUserExportList(@Param(Constants.WRAPPER) Wrapper<SysUser> queryWrapper);
+    List<SysUserExportVo> selectUserExportList(@Param(value = Constants.WRAPPER) Wrapper<SysUser> queryWrapper);
 
     /**
      * 根据条件分页查询已配用户角色列表
@@ -69,11 +69,11 @@ public interface SysUserMapper extends BaseMapperPlus<SysUser, SysUserVo> {
      * @param queryWrapper 查询条件
      * @return 用户信息集合信息
      */
-    @DataPermission({
+    @DataPermission(value = {
         @DataColumn(key = "deptName", value = "d.dept_id"),
         @DataColumn(key = "userName", value = "u.create_by")
     })
-    Page<SysUserVo> selectAllocatedList(@Param("page") Page<SysUser> page, @Param(Constants.WRAPPER) Wrapper<SysUser> queryWrapper);
+    Page<SysUserVo> selectAllocatedList(@Param(value = "page") Page<SysUser> page, @Param(value = Constants.WRAPPER) Wrapper<SysUser> queryWrapper);
 
     /**
      * 根据条件分页查询未分配用户角色列表
@@ -81,11 +81,11 @@ public interface SysUserMapper extends BaseMapperPlus<SysUser, SysUserVo> {
      * @param queryWrapper 查询条件
      * @return 用户信息集合信息
      */
-    @DataPermission({
+    @DataPermission(value = {
         @DataColumn(key = "deptName", value = "d.dept_id"),
         @DataColumn(key = "userName", value = "u.create_by")
     })
-    Page<SysUserVo> selectUnallocatedList(@Param("page") Page<SysUser> page, @Param(Constants.WRAPPER) Wrapper<SysUser> queryWrapper);
+    Page<SysUserVo> selectUnallocatedList(@Param(value = "page") Page<SysUser> page, @Param(value = Constants.WRAPPER) Wrapper<SysUser> queryWrapper);
 
     /**
      * 根据用户ID统计用户数量
@@ -93,7 +93,7 @@ public interface SysUserMapper extends BaseMapperPlus<SysUser, SysUserVo> {
      * @param userId 用户ID
      * @return 用户数量
      */
-    @DataPermission({
+    @DataPermission(value = {
         @DataColumn(key = "deptName", value = "dept_id"),
         @DataColumn(key = "userName", value = "create_by")
     })
@@ -109,11 +109,11 @@ public interface SysUserMapper extends BaseMapperPlus<SysUser, SysUserVo> {
      * @return 更新操作影响的行数
      */
     @Override
-    @DataPermission({
+    @DataPermission(value = {
         @DataColumn(key = "deptName", value = "dept_id"),
         @DataColumn(key = "userName", value = "create_by")
     })
-    int update(@Param(Constants.ENTITY) SysUser user, @Param(Constants.WRAPPER) Wrapper<SysUser> updateWrapper);
+    int update(@Param(value = Constants.ENTITY) SysUser user, @Param(value = Constants.WRAPPER) Wrapper<SysUser> updateWrapper);
 
     /**
      * 根据用户ID更新用户数据
@@ -122,10 +122,10 @@ public interface SysUserMapper extends BaseMapperPlus<SysUser, SysUserVo> {
      * @return 更新操作影响的行数
      */
     @Override
-    @DataPermission({
+    @DataPermission(value = {
         @DataColumn(key = "deptName", value = "dept_id"),
         @DataColumn(key = "userName", value = "create_by")
     })
-    int updateById(@Param(Constants.ENTITY) SysUser user);
+    int updateById(@Param(value = Constants.ENTITY) SysUser user);
 
 }

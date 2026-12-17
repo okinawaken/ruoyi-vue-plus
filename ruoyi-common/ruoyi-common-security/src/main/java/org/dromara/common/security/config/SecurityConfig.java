@@ -34,12 +34,12 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Slf4j
 @AutoConfiguration
-@EnableConfigurationProperties(SecurityProperties.class)
+@EnableConfigurationProperties(value = SecurityProperties.class)
 @RequiredArgsConstructor
 public class SecurityConfig implements WebMvcConfigurer {
 
     private final SecurityProperties securityProperties;
-    @Value("${sse.path}")
+    @Value(value = "${sse.path}")
     private String ssePath;
 
     /**

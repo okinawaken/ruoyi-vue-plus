@@ -23,7 +23,7 @@ public class MybatisExceptionHandler {
     /**
      * 主键或UNIQUE索引，数据重复异常
      */
-    @ExceptionHandler(DuplicateKeyException.class)
+    @ExceptionHandler(value = DuplicateKeyException.class)
     public R<Void> handleDuplicateKeyException(DuplicateKeyException e, HttpServletRequest request) {
         String requestURI = request.getRequestURI();
         log.error("请求地址'{}',数据库中已存在记录'{}'", requestURI, e.getMessage());
@@ -33,7 +33,7 @@ public class MybatisExceptionHandler {
     /**
      * Mybatis系统异常 通用处理
      */
-    @ExceptionHandler(MyBatisSystemException.class)
+    @ExceptionHandler(value = MyBatisSystemException.class)
     public R<Void> handleCannotFindDataSourceException(MyBatisSystemException e, HttpServletRequest request) {
         String requestURI = request.getRequestURI();
         Throwable root = getRootCause(e);

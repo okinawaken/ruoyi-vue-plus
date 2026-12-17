@@ -13,7 +13,7 @@ import org.dromara.common.mybatis.core.domain.BaseEntity;
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
-@TableName("sys_oss_config")
+@TableName(value = "sys_oss_config")
 public class SysOssConfig extends BaseEntity {
 
     /**

@@ -22,7 +22,7 @@ import java.util.List;
 
 @Data
 @EqualsAndHashCode(callSuper = true)
-@TableName("gen_table")
+@TableName(value = "gen_table")
 public class GenTable extends BaseEntity {
 
     /**

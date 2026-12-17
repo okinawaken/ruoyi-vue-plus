@@ -34,7 +34,7 @@ import org.dromara.common.mybatis.core.page.TableDataInfo;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/${moduleName}/${businessName}")
+@RequestMapping(value = "/${moduleName}/${businessName}")
 public class ${ClassName}Controller extends BaseController {
 
     private final I${ClassName}Service ${className}Service;
@@ -42,8 +42,8 @@ public class ${ClassName}Controller extends BaseController {
     /**
      * 查询${functionName}列表
      */
-    @SaCheckPermission("${permissionPrefix}:list")
-    @GetMapping("/list")
+    @SaCheckPermission(value = "${permissionPrefix}:list")
+    @GetMapping(value = "/list")
 #if($table.crud)
     public TableDataInfo<${ClassName}Vo> list(${ClassName}Bo bo, PageQuery pageQuery) {
         return ${className}Service.queryPageList(bo, pageQuery);
@@ -58,9 +58,9 @@ public class ${ClassName}Controller extends BaseController {
     /**
      * 导出${functionName}列表
      */
-    @SaCheckPermission("${permissionPrefix}:export")
+    @SaCheckPermission(value = "${permissionPrefix}:export")
     @Log(title = "${functionName}", businessType = BusinessType.EXPORT)
-    @PostMapping("/export")
+    @PostMapping(value = "/export")
     public void export(${ClassName}Bo bo, HttpServletResponse response) {
         List<${ClassName}Vo> list = ${className}Service.queryList(bo);
         ExcelUtil.exportExcel(list, "${functionName}", ${ClassName}Vo.class, response);
@@ -71,8 +71,8 @@ public class ${ClassName}Controller extends BaseController {
      *
      * @param ${pkColumn.javaField} 主键
      */
-    @SaCheckPermission("${permissionPrefix}:query")
-    @GetMapping("/{${pkColumn.javaField}}")
+    @SaCheckPermission(value = "${permissionPrefix}:query")
+    @GetMapping(value = "/{${pkColumn.javaField}}")
     public R<${ClassName}Vo> getInfo(@NotNull(message = "主键不能为空")
                                      @PathVariable ${pkColumn.javaType} ${pkColumn.javaField}) {
         return R.ok(${className}Service.queryById(${pkColumn.javaField}));
@@ -81,22 +81,22 @@ public class ${ClassName}Controller extends BaseController {
     /**
      * 新增${functionName}
      */
-    @SaCheckPermission("${permissionPrefix}:add")
+    @SaCheckPermission(value = "${permissionPrefix}:add")
     @Log(title = "${functionName}", businessType = BusinessType.INSERT)
     @RepeatSubmit()
     @PostMapping()
-    public R<Void> add(@Validated(AddGroup.class) @RequestBody ${ClassName}Bo bo) {
+    public R<Void> add(@Validated(value = AddGroup.class) @RequestBody ${ClassName}Bo bo) {
         return toAjax(${className}Service.insertByBo(bo));
     }
 
     /**
      * 修改${functionName}
      */
-    @SaCheckPermission("${permissionPrefix}:edit")
+    @SaCheckPermission(value = "${permissionPrefix}:edit")
     @Log(title = "${functionName}", businessType = BusinessType.UPDATE)
     @RepeatSubmit()
     @PutMapping()
-    public R<Void> edit(@Validated(EditGroup.class) @RequestBody ${ClassName}Bo bo) {
+    public R<Void> edit(@Validated(value = EditGroup.class) @RequestBody ${ClassName}Bo bo) {
         return toAjax(${className}Service.updateByBo(bo));
     }
 
@@ -105,9 +105,9 @@ public class ${ClassName}Controller extends BaseController {
      *
      * @param ${pkColumn.javaField}s 主键串
      */
-    @SaCheckPermission("${permissionPrefix}:remove")
+    @SaCheckPermission(value = "${permissionPrefix}:remove")
     @Log(title = "${functionName}", businessType = BusinessType.DELETE)
-    @DeleteMapping("/{${pkColumn.javaField}s}")
+    @DeleteMapping(value = "/{${pkColumn.javaField}s}")
     public R<Void> remove(@NotEmpty(message = "主键不能为空")
                           @PathVariable ${pkColumn.javaType}[] ${pkColumn.javaField}s) {
         return toAjax(${className}Service.deleteWithValidByIds(List.of(${pkColumn.javaField}s), true));

@@ -14,7 +14,7 @@ import lombok.EqualsAndHashCode;
 
 @Data
 @EqualsAndHashCode(callSuper = true)
-@TableName("sys_config")
+@TableName(value = "sys_config")
 public class SysConfig extends TenantEntity {
 
     /**

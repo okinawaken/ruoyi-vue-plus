@@ -44,7 +44,7 @@ public class GlobalExceptionHandler {
     /**
      * 请求方式不支持
      */
-    @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+    @ExceptionHandler(value = HttpRequestMethodNotSupportedException.class)
     public R<Void> handleHttpRequestMethodNotSupported(HttpRequestMethodNotSupportedException e,
                                                        HttpServletRequest request) {
         String requestURI = request.getRequestURI();
@@ -55,7 +55,7 @@ public class GlobalExceptionHandler {
     /**
      * 业务异常
      */
-    @ExceptionHandler(ServiceException.class)
+    @ExceptionHandler(value = ServiceException.class)
     public R<Void> handleServiceException(ServiceException e, HttpServletRequest request) {
         log.error(e.getMessage());
         Integer code = e.getCode();
@@ -65,8 +65,8 @@ public class GlobalExceptionHandler {
     /**
      * 认证失败
      */
-    @ResponseStatus(org.springframework.http.HttpStatus.UNAUTHORIZED)
-    @ExceptionHandler(SseException.class)
+    @ResponseStatus(value = org.springframework.http.HttpStatus.UNAUTHORIZED)
+    @ExceptionHandler(value = SseException.class)
     public String handleNotLoginException(SseException e, HttpServletRequest request) {
         String requestURI = request.getRequestURI();
         log.debug("请求地址'{}',认证失败'{}',无法访问系统资源", requestURI, e.getMessage());
@@ -76,7 +76,7 @@ public class GlobalExceptionHandler {
     /**
      * servlet异常
      */
-    @ExceptionHandler(ServletException.class)
+    @ExceptionHandler(value = ServletException.class)
     public R<Void> handleServletException(ServletException e, HttpServletRequest request) {
         String requestURI = request.getRequestURI();
         log.error("请求地址'{}',发生未知异常.", requestURI, e);
@@ -86,7 +86,7 @@ public class GlobalExceptionHandler {
     /**
      * 业务异常
      */
-    @ExceptionHandler(BaseException.class)
+    @ExceptionHandler(value = BaseException.class)
     public R<Void> handleBaseException(BaseException e, HttpServletRequest request) {
         log.error(e.getMessage());
         return R.fail(e.getMessage());
@@ -95,7 +95,7 @@ public class GlobalExceptionHandler {
     /**
      * 请求路径中缺少必需的路径变量
      */
-    @ExceptionHandler(MissingPathVariableException.class)
+    @ExceptionHandler(value = MissingPathVariableException.class)
     public R<Void> handleMissingPathVariableException(MissingPathVariableException e, HttpServletRequest request) {
         String requestURI = request.getRequestURI();
         log.error("请求路径中缺少必需的路径变量'{}',发生系统异常.", requestURI);
@@ -105,7 +105,7 @@ public class GlobalExceptionHandler {
     /**
      * 请求参数类型不匹配
      */
-    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    @ExceptionHandler(value = MethodArgumentTypeMismatchException.class)
     public R<Void> handleMethodArgumentTypeMismatchException(MethodArgumentTypeMismatchException e, HttpServletRequest request) {
         String requestURI = request.getRequestURI();
         log.error("请求参数类型不匹配'{}',发生系统异常.", requestURI);
@@ -115,7 +115,7 @@ public class GlobalExceptionHandler {
     /**
      * 找不到路由
      */
-    @ExceptionHandler(NoHandlerFoundException.class)
+    @ExceptionHandler(value = NoHandlerFoundException.class)
     public R<Void> handleNoHandlerFoundException(NoHandlerFoundException e, HttpServletRequest request) {
         String requestURI = request.getRequestURI();
         log.error("请求地址'{}'不存在.", requestURI);
@@ -125,8 +125,8 @@ public class GlobalExceptionHandler {
     /**
      * 拦截未知的运行时异常
      */
-    @ResponseStatus(org.springframework.http.HttpStatus.INTERNAL_SERVER_ERROR)
-    @ExceptionHandler(IOException.class)
+    @ResponseStatus(value = org.springframework.http.HttpStatus.INTERNAL_SERVER_ERROR)
+    @ExceptionHandler(value = IOException.class)
     public void handleIoException(IOException e, HttpServletRequest request) {
         String requestURI = request.getRequestURI();
         if (requestURI.contains("sse")) {
@@ -139,14 +139,14 @@ public class GlobalExceptionHandler {
     /**
      * sse 连接超时异常 不需要处理
      */
-    @ExceptionHandler(AsyncRequestTimeoutException.class)
+    @ExceptionHandler(value = AsyncRequestTimeoutException.class)
     public void handleRuntimeException(AsyncRequestTimeoutException e) {
     }
 
     /**
      * 拦截未知的运行时异常
      */
-    @ExceptionHandler(RuntimeException.class)
+    @ExceptionHandler(value = RuntimeException.class)
     public R<Void> handleRuntimeException(RuntimeException e, HttpServletRequest request) {
         String requestURI = request.getRequestURI();
         log.error("请求地址'{}',发生未知异常.", requestURI, e);
@@ -156,7 +156,7 @@ public class GlobalExceptionHandler {
     /**
      * 系统异常
      */
-    @ExceptionHandler(Exception.class)
+    @ExceptionHandler(value = Exception.class)
     public R<Void> handleException(Exception e, HttpServletRequest request) {
         String requestURI = request.getRequestURI();
         log.error("请求地址'{}',发生系统异常.", requestURI, e);
@@ -166,7 +166,7 @@ public class GlobalExceptionHandler {
     /**
      * 自定义验证异常
      */
-    @ExceptionHandler(BindException.class)
+    @ExceptionHandler(value = BindException.class)
     public R<Void> handleBindException(BindException e) {
         log.error(e.getMessage());
         String message = StreamUtils.join(e.getAllErrors(), DefaultMessageSourceResolvable::getDefaultMessage, ", ");
@@ -176,7 +176,7 @@ public class GlobalExceptionHandler {
     /**
      * 自定义验证异常
      */
-    @ExceptionHandler(ConstraintViolationException.class)
+    @ExceptionHandler(value = ConstraintViolationException.class)
     public R<Void> constraintViolationException(ConstraintViolationException e) {
         log.error(e.getMessage());
         String message = StreamUtils.join(e.getConstraintViolations(), ConstraintViolation::getMessage, ", ");
@@ -186,7 +186,7 @@ public class GlobalExceptionHandler {
     /**
      * 自定义验证异常
      */
-    @ExceptionHandler(MethodArgumentNotValidException.class)
+    @ExceptionHandler(value = MethodArgumentNotValidException.class)
     public R<Void> handleMethodArgumentNotValidException(MethodArgumentNotValidException e) {
         log.error(e.getMessage());
         String message = StreamUtils.join(e.getBindingResult().getAllErrors(), DefaultMessageSourceResolvable::getDefaultMessage, ", ");
@@ -196,7 +196,7 @@ public class GlobalExceptionHandler {
     /**
      * 方法参数校验异常 用于处理 @Validated 注解
      */
-    @ExceptionHandler(HandlerMethodValidationException.class)
+    @ExceptionHandler(value = HandlerMethodValidationException.class)
     public R<Void> handlerMethodValidationException(HandlerMethodValidationException e) {
         log.error(e.getMessage());
         String message = StreamUtils.join(e.getAllErrors(), MessageSourceResolvable::getDefaultMessage, ", ");
@@ -207,7 +207,7 @@ public class GlobalExceptionHandler {
      * JSON 解析异常（Jackson 在处理 JSON 格式出错时抛出）
      * 可能是请求体格式非法，也可能是服务端反序列化失败
      */
-    @ExceptionHandler(JsonParseException.class)
+    @ExceptionHandler(value = JsonParseException.class)
     public R<Void> handleJsonParseException(JsonParseException e, HttpServletRequest request) {
         String requestURI = request.getRequestURI();
         log.error("请求地址'{}' 发生 JSON 解析异常: {}", requestURI, e.getMessage());
@@ -217,7 +217,7 @@ public class GlobalExceptionHandler {
     /**
      * 请求体读取异常（通常是请求参数格式非法、字段类型不匹配等）
      */
-    @ExceptionHandler(HttpMessageNotReadableException.class)
+    @ExceptionHandler(value = HttpMessageNotReadableException.class)
     public R<Void> handleHttpMessageNotReadableException(HttpMessageNotReadableException e, HttpServletRequest request) {
         log.error("请求地址'{}', 参数解析失败: {}", request.getRequestURI(), e.getMessage());
         return R.fail(HttpStatus.HTTP_BAD_REQUEST, "请求参数格式错误：" + e.getMostSpecificCause().getMessage());
@@ -226,7 +226,7 @@ public class GlobalExceptionHandler {
     /**
      * SpEL 表达式相关异常
      */
-    @ExceptionHandler(ExpressionException.class)
+    @ExceptionHandler(value = ExpressionException.class)
     public R<Void> handleSpelException(ExpressionException e, HttpServletRequest request) {
         log.error("请求地址'{}'，SpEL解析异常: {}", request.getRequestURI(), e.getMessage());
         return R.fail(HttpStatus.HTTP_INTERNAL_ERROR, "SpEL解析失败：" + e.getMessage());

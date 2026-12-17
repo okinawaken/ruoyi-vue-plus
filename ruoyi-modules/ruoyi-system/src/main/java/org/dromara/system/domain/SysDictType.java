@@ -14,7 +14,7 @@ import lombok.EqualsAndHashCode;
 
 @Data
 @EqualsAndHashCode(callSuper = true)
-@TableName("sys_dict_type")
+@TableName(value = "sys_dict_type")
 public class SysDictType extends TenantEntity {
 
     /**

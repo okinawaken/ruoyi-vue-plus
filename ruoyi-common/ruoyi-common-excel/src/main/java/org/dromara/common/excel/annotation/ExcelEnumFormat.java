@@ -7,8 +7,8 @@ import java.lang.annotation.*;
  *
  * @author Liang
  */
-@Target({ElementType.FIELD})
-@Retention(RetentionPolicy.RUNTIME)
+@Target(value = {ElementType.FIELD})
+@Retention(value = RetentionPolicy.RUNTIME)
 @Inherited
 public @interface ExcelEnumFormat {
 

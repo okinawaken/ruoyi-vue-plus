@@ -13,7 +13,7 @@ import java.lang.reflect.Proxy;
  * @author 秋辞未寒
  */
 @Slf4j
-@SuppressWarnings("all")
+@SuppressWarnings(value = "all")
 public class DataPermissionPointcut extends StaticMethodMatcherPointcut {
 
     @Override

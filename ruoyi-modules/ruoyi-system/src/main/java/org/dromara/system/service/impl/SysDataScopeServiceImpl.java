@@ -25,7 +25,7 @@ import java.util.List;
  * @author Lion Li
  */
 @RequiredArgsConstructor
-@Service("sdss")
+@Service(value = "sdss")
 public class SysDataScopeServiceImpl implements ISysDataScopeService {
 
     private final SysRoleDeptMapper roleDeptMapper;

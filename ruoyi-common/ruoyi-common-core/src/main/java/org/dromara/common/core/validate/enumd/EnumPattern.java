@@ -15,9 +15,9 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  * @date 2024-12-09
  */
 @Documented
-@Target({METHOD, FIELD, ANNOTATION_TYPE, CONSTRUCTOR, PARAMETER, TYPE_USE})
-@Retention(RUNTIME)
-@Repeatable(EnumPattern.List.class) // 允许在同一元素上多次使用该注解
+@Target(value = {METHOD, FIELD, ANNOTATION_TYPE, CONSTRUCTOR, PARAMETER, TYPE_USE})
+@Retention(value = RUNTIME)
+@Repeatable(value = EnumPattern.List.class) // 允许在同一元素上多次使用该注解
 @Constraint(validatedBy = {EnumPatternValidator.class})
 public @interface EnumPattern {
 
@@ -39,8 +39,8 @@ public @interface EnumPattern {
     Class<? extends Payload>[] payload() default {};
 
     @Documented
-    @Target({METHOD, FIELD, ANNOTATION_TYPE, CONSTRUCTOR, PARAMETER, TYPE_USE})
-    @Retention(RUNTIME)
+    @Target(value = {METHOD, FIELD, ANNOTATION_TYPE, CONSTRUCTOR, PARAMETER, TYPE_USE})
+    @Retention(value = RUNTIME)
     @interface List {
         EnumPattern[] value();
     }

@@ -9,7 +9,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  * @author Lion Li
  */
 @Data
-@ConfigurationProperties("sse")
+@ConfigurationProperties(value = "sse")
 public class SseProperties {
 
     private Boolean enabled;

@@ -129,7 +129,7 @@ public abstract class AbstractMetadataJavadocResolver<M> implements JavadocResol
      * @param annotationClassName 注解类名称
      * @return 注解的值
      */
-    @SuppressWarnings("unchecked")
+    @SuppressWarnings(value = "unchecked")
     public Map<String, Object> getClassAnnotationValueMap(HandlerMethod handlerMethod, String annotationClassName) {
         Class<? extends Annotation> annotationClass = (Class<? extends Annotation>) ClassLoaderUtil.loadClass(annotationClassName, false);
         return AnnotationUtil.getAnnotationValueMap(handlerMethod.getBeanType(), annotationClass);
@@ -151,7 +151,7 @@ public abstract class AbstractMetadataJavadocResolver<M> implements JavadocResol
      * @param annotationClassName 注解类名称
      * @return 注解的值
      */
-    @SuppressWarnings("unchecked")
+    @SuppressWarnings(value = "unchecked")
     public Map<String, Object> getMethodAnnotationValueMap(HandlerMethod handlerMethod, String annotationClassName) {
         Class<? extends Annotation> annotationClass = (Class<? extends Annotation>) ClassLoaderUtil.loadClass(annotationClassName, false);
         return AnnotationUtil.getAnnotationValueMap(handlerMethod.getMethod(), annotationClass);

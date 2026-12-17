@@ -10,7 +10,7 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
  * @author Lion Li
  */
 @AutoConfiguration
-@EnableConfigurationProperties(CaptchaProperties.class)
+@EnableConfigurationProperties(value = CaptchaProperties.class)
 public class CaptchaConfig {
 
 }

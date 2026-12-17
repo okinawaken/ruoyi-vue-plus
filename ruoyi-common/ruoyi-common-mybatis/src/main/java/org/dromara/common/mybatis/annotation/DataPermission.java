@@ -8,8 +8,8 @@ import java.lang.annotation.*;
  * @author Lion Li
  * @version 3.5.0
  */
-@Target({ElementType.METHOD, ElementType.TYPE})
-@Retention(RetentionPolicy.RUNTIME)
+@Target(value = {ElementType.METHOD, ElementType.TYPE})
+@Retention(value = RetentionPolicy.RUNTIME)
 @Documented
 public @interface DataPermission {
 

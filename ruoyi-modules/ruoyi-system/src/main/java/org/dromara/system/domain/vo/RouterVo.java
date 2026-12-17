@@ -11,7 +11,7 @@ import java.util.List;
  * @author Lion Li
  */
 @Data
-@JsonInclude(JsonInclude.Include.NON_EMPTY)
+@JsonInclude(value = JsonInclude.Include.NON_EMPTY)
 public class RouterVo {
 
     /**

@@ -14,8 +14,8 @@ import java.lang.annotation.Target;
  * @author AprilWind
  */
 @Constraint(validatedBy = DictPatternValidator.class)
-@Target({ElementType.FIELD, ElementType.PARAMETER})
-@Retention(RetentionPolicy.RUNTIME)
+@Target(value = {ElementType.FIELD, ElementType.PARAMETER})
+@Retention(value = RetentionPolicy.RUNTIME)
 public @interface DictPattern {
 
     /**

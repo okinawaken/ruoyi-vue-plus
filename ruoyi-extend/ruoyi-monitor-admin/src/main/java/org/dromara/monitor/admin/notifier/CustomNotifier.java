@@ -25,7 +25,7 @@ public class CustomNotifier extends AbstractEventNotifier {
     }
 
     @Override
-    @SuppressWarnings("all")
+    @SuppressWarnings(value = "all")
     protected Mono<Void> doNotify(InstanceEvent event, Instance instance) {
         return Mono.fromRunnable(() -> {
             // 实例状态改变事件

@@ -11,8 +11,8 @@ import java.lang.annotation.*;
  * @author Lion Li
  * @version 3.5.0
  */
-@Target(ElementType.METHOD)
-@Retention(RetentionPolicy.RUNTIME)
+@Target(value = ElementType.METHOD)
+@Retention(value = RetentionPolicy.RUNTIME)
 @Documented
 public @interface DataColumn {
 

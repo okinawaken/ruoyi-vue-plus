@@ -113,7 +113,7 @@ public class GenTableServiceImpl implements IGenTableService {
      * @param pageQuery 包含分页信息的PageQuery对象
      * @return 包含分页结果的TableDataInfo对象
      */
-    @DS("#genTable.dataName")
+    @DS(value = "#genTable.dataName")
     @Override
     public TableDataInfo<GenTable> selectPageDbTableList(GenTable genTable, PageQuery pageQuery) {
         // 获取查询条件
@@ -173,7 +173,7 @@ public class GenTableServiceImpl implements IGenTableService {
      * @param dataName   数据源名称
      * @return 数据库表集合
      */
-    @DS("#dataName")
+    @DS(value = "#dataName")
     @Override
     public List<GenTable> selectDbTableListByNames(String[] tableNames, String dataName) {
         Set<String> tableNameSet = new HashSet<>(List.of(tableNames));
@@ -284,7 +284,7 @@ public class GenTableServiceImpl implements IGenTableService {
      * @param dataName  数据源名称
      * @return 列信息
      */
-    @DS("#dataName")
+    @DS(value = "#dataName")
     @Override
     public List<GenTableColumn> selectDbTableColumnsByName(String tableName, String dataName) {
         Table<?> table = ServiceProxy.metadata().table(tableName);

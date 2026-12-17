@@ -32,7 +32,7 @@ import java.util.List;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/system/client")
+@RequestMapping(value = "/system/client")
 public class SysClientController extends BaseController {
 
     private final ISysClientService sysClientService;
@@ -40,8 +40,8 @@ public class SysClientController extends BaseController {
     /**
      * 查询客户端管理列表
      */
-    @SaCheckPermission("system:client:list")
-    @GetMapping("/list")
+    @SaCheckPermission(value = "system:client:list")
+    @GetMapping(value = "/list")
     public TableDataInfo<SysClientVo> list(SysClientBo bo, PageQuery pageQuery) {
         return sysClientService.queryPageList(bo, pageQuery);
     }
@@ -49,9 +49,9 @@ public class SysClientController extends BaseController {
     /**
      * 导出客户端管理列表
      */
-    @SaCheckPermission("system:client:export")
+    @SaCheckPermission(value = "system:client:export")
     @Log(title = "客户端管理", businessType = BusinessType.EXPORT)
-    @PostMapping("/export")
+    @PostMapping(value = "/export")
     public void export(SysClientBo bo, HttpServletResponse response) {
         List<SysClientVo> list = sysClientService.queryList(bo);
         ExcelUtil.exportExcel(list, "客户端管理", SysClientVo.class, response);
@@ -62,8 +62,8 @@ public class SysClientController extends BaseController {
      *
      * @param id 主键
      */
-    @SaCheckPermission("system:client:query")
-    @GetMapping("/{id}")
+    @SaCheckPermission(value = "system:client:query")
+    @GetMapping(value = "/{id}")
     public R<SysClientVo> getInfo(@NotNull(message = "主键不能为空")
                                   @PathVariable Long id) {
         return R.ok(sysClientService.queryById(id));
@@ -72,11 +72,11 @@ public class SysClientController extends BaseController {
     /**
      * 新增客户端管理
      */
-    @SaCheckPermission("system:client:add")
+    @SaCheckPermission(value = "system:client:add")
     @Log(title = "客户端管理", businessType = BusinessType.INSERT)
     @RepeatSubmit()
     @PostMapping()
-    public R<Void> add(@Validated(AddGroup.class) @RequestBody SysClientBo bo) {
+    public R<Void> add(@Validated(value = AddGroup.class) @RequestBody SysClientBo bo) {
         if (!sysClientService.checkClickKeyUnique(bo)) {
             return R.fail("新增客户端'" + bo.getClientKey() + "'失败，客户端key已存在");
         }
@@ -86,11 +86,11 @@ public class SysClientController extends BaseController {
     /**
      * 修改客户端管理
      */
-    @SaCheckPermission("system:client:edit")
+    @SaCheckPermission(value = "system:client:edit")
     @Log(title = "客户端管理", businessType = BusinessType.UPDATE)
     @RepeatSubmit()
     @PutMapping()
-    public R<Void> edit(@Validated(EditGroup.class) @RequestBody SysClientBo bo) {
+    public R<Void> edit(@Validated(value = EditGroup.class) @RequestBody SysClientBo bo) {
         if (!sysClientService.checkClickKeyUnique(bo)) {
             return R.fail("修改客户端'" + bo.getClientKey() + "'失败，客户端key已存在");
         }
@@ -100,9 +100,9 @@ public class SysClientController extends BaseController {
     /**
      * 状态修改
      */
-    @SaCheckPermission("system:client:edit")
+    @SaCheckPermission(value = "system:client:edit")
     @Log(title = "客户端管理", businessType = BusinessType.UPDATE)
-    @PutMapping("/changeStatus")
+    @PutMapping(value = "/changeStatus")
     public R<Void> changeStatus(@RequestBody SysClientBo bo) {
         return toAjax(sysClientService.updateClientStatus(bo.getClientId(), bo.getStatus()));
     }
@@ -112,9 +112,9 @@ public class SysClientController extends BaseController {
      *
      * @param ids 主键串
      */
-    @SaCheckPermission("system:client:remove")
+    @SaCheckPermission(value = "system:client:remove")
     @Log(title = "客户端管理", businessType = BusinessType.DELETE)
-    @DeleteMapping("/{ids}")
+    @DeleteMapping(value = "/{ids}")
     public R<Void> remove(@NotEmpty(message = "主键不能为空")
                           @PathVariable Long[] ids) {
         return toAjax(sysClientService.deleteWithValidByIds(List.of(ids), true));

@@ -32,7 +32,7 @@ import java.util.List;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/resource/oss/config")
+@RequestMapping(value = "/resource/oss/config")
 public class SysOssConfigController extends BaseController {
 
     private final ISysOssConfigService ossConfigService;
@@ -40,9 +40,9 @@ public class SysOssConfigController extends BaseController {
     /**
      * 查询对象存储配置列表
      */
-    @SaCheckPermission("system:ossConfig:list")
-    @GetMapping("/list")
-    public TableDataInfo<SysOssConfigVo> list(@Validated(QueryGroup.class) SysOssConfigBo bo, PageQuery pageQuery) {
+    @SaCheckPermission(value = "system:ossConfig:list")
+    @GetMapping(value = "/list")
+    public TableDataInfo<SysOssConfigVo> list(@Validated(value = QueryGroup.class) SysOssConfigBo bo, PageQuery pageQuery) {
         return ossConfigService.queryPageList(bo, pageQuery);
     }
 
@@ -51,8 +51,8 @@ public class SysOssConfigController extends BaseController {
      *
      * @param ossConfigId OSS配置ID
      */
-    @SaCheckPermission("system:ossConfig:list")
-    @GetMapping("/{ossConfigId}")
+    @SaCheckPermission(value = "system:ossConfig:list")
+    @GetMapping(value = "/{ossConfigId}")
     public R<SysOssConfigVo> getInfo(@NotNull(message = "主键不能为空")
                                      @PathVariable Long ossConfigId) {
         return R.ok(ossConfigService.queryById(ossConfigId));
@@ -61,22 +61,22 @@ public class SysOssConfigController extends BaseController {
     /**
      * 新增对象存储配置
      */
-    @SaCheckPermission("system:ossConfig:add")
+    @SaCheckPermission(value = "system:ossConfig:add")
     @Log(title = "对象存储配置", businessType = BusinessType.INSERT)
     @RepeatSubmit()
     @PostMapping()
-    public R<Void> add(@Validated(AddGroup.class) @RequestBody SysOssConfigBo bo) {
+    public R<Void> add(@Validated(value = AddGroup.class) @RequestBody SysOssConfigBo bo) {
         return toAjax(ossConfigService.insertByBo(bo));
     }
 
     /**
      * 修改对象存储配置
      */
-    @SaCheckPermission("system:ossConfig:edit")
+    @SaCheckPermission(value = "system:ossConfig:edit")
     @Log(title = "对象存储配置", businessType = BusinessType.UPDATE)
     @RepeatSubmit()
     @PutMapping()
-    public R<Void> edit(@Validated(EditGroup.class) @RequestBody SysOssConfigBo bo) {
+    public R<Void> edit(@Validated(value = EditGroup.class) @RequestBody SysOssConfigBo bo) {
         return toAjax(ossConfigService.updateByBo(bo));
     }
 
@@ -85,9 +85,9 @@ public class SysOssConfigController extends BaseController {
      *
      * @param ossConfigIds OSS配置ID串
      */
-    @SaCheckPermission("system:ossConfig:remove")
+    @SaCheckPermission(value = "system:ossConfig:remove")
     @Log(title = "对象存储配置", businessType = BusinessType.DELETE)
-    @DeleteMapping("/{ossConfigIds}")
+    @DeleteMapping(value = "/{ossConfigIds}")
     public R<Void> remove(@NotEmpty(message = "主键不能为空")
                           @PathVariable Long[] ossConfigIds) {
         return toAjax(ossConfigService.deleteWithValidByIds(List.of(ossConfigIds), true));
@@ -96,10 +96,10 @@ public class SysOssConfigController extends BaseController {
     /**
      * 状态修改
      */
-    @SaCheckPermission("system:ossConfig:edit")
+    @SaCheckPermission(value = "system:ossConfig:edit")
     @Log(title = "对象存储状态修改", businessType = BusinessType.UPDATE)
     @RepeatSubmit()
-    @PutMapping("/changeStatus")
+    @PutMapping(value = "/changeStatus")
     public R<Void> changeStatus(@RequestBody SysOssConfigBo bo) {
         return toAjax(ossConfigService.updateOssConfigStatus(bo));
     }

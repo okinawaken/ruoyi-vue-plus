@@ -34,7 +34,7 @@ import java.util.List;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/system/post")
+@RequestMapping(value = "/system/post")
 public class SysPostController extends BaseController {
 
     private final ISysPostService postService;
@@ -43,8 +43,8 @@ public class SysPostController extends BaseController {
     /**
      * 获取岗位列表
      */
-    @SaCheckPermission("system:post:list")
-    @GetMapping("/list")
+    @SaCheckPermission(value = "system:post:list")
+    @GetMapping(value = "/list")
     public TableDataInfo<SysPostVo> list(SysPostBo post, PageQuery pageQuery) {
         return postService.selectPagePostList(post, pageQuery);
     }
@@ -53,8 +53,8 @@ public class SysPostController extends BaseController {
      * 导出岗位列表
      */
     @Log(title = "岗位管理", businessType = BusinessType.EXPORT)
-    @SaCheckPermission("system:post:export")
-    @PostMapping("/export")
+    @SaCheckPermission(value = "system:post:export")
+    @PostMapping(value = "/export")
     public void export(SysPostBo post, HttpServletResponse response) {
         List<SysPostVo> list = postService.selectPostList(post);
         ExcelUtil.exportExcel(list, "岗位数据", SysPostVo.class, response);
@@ -65,7 +65,7 @@ public class SysPostController extends BaseController {
      *
      * @param postId 岗位ID
      */
-    @SaCheckPermission("system:post:query")
+    @SaCheckPermission(value = "system:post:query")
     @GetMapping(value = "/{postId}")
     public R<SysPostVo> getInfo(@PathVariable Long postId) {
         return R.ok(postService.selectPostById(postId));
@@ -74,7 +74,7 @@ public class SysPostController extends BaseController {
     /**
      * 新增岗位
      */
-    @SaCheckPermission("system:post:add")
+    @SaCheckPermission(value = "system:post:add")
     @Log(title = "岗位管理", businessType = BusinessType.INSERT)
     @RepeatSubmit()
     @PostMapping
@@ -90,7 +90,7 @@ public class SysPostController extends BaseController {
     /**
      * 修改岗位
      */
-    @SaCheckPermission("system:post:edit")
+    @SaCheckPermission(value = "system:post:edit")
     @Log(title = "岗位管理", businessType = BusinessType.UPDATE)
     @RepeatSubmit()
     @PutMapping
@@ -111,9 +111,9 @@ public class SysPostController extends BaseController {
      *
      * @param postIds 岗位ID串
      */
-    @SaCheckPermission("system:post:remove")
+    @SaCheckPermission(value = "system:post:remove")
     @Log(title = "岗位管理", businessType = BusinessType.DELETE)
-    @DeleteMapping("/{postIds}")
+    @DeleteMapping(value = "/{postIds}")
     public R<Void> remove(@PathVariable Long[] postIds) {
         return toAjax(postService.deletePostByIds(Arrays.asList(postIds)));
     }
@@ -124,8 +124,8 @@ public class SysPostController extends BaseController {
      * @param postIds 岗位ID串
      * @param deptId  部门id
      */
-    @SaCheckPermission("system:post:query")
-    @GetMapping("/optionselect")
+    @SaCheckPermission(value = "system:post:query")
+    @GetMapping(value = "/optionselect")
     public R<List<SysPostVo>> optionselect(@RequestParam(required = false) Long[] postIds, @RequestParam(required = false) Long deptId) {
         List<SysPostVo> list = new ArrayList<>();
         if (ObjectUtil.isNotNull(deptId)) {
@@ -141,8 +141,8 @@ public class SysPostController extends BaseController {
     /**
      * 获取部门树列表
      */
-    @SaCheckPermission("system:post:list")
-    @GetMapping("/deptTree")
+    @SaCheckPermission(value = "system:post:list")
+    @GetMapping(value = "/deptTree")
     public R<List<Tree<Long>>> deptTree(SysDeptBo dept) {
         return R.ok(deptService.selectDeptTreeList(dept));
     }

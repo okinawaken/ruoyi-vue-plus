@@ -62,7 +62,7 @@ public interface SysDeptMapper extends BaseMapperPlus<SysDept, SysDeptVo> {
      * @param queryWrapper 查询条件
      * @return 部门信息集合
      */
-    @DataPermission({
+    @DataPermission(value = {
         @DataColumn(key = "deptName", value = "dept_id")
     })
     default List<SysDeptVo> selectDeptList(Wrapper<SysDept> queryWrapper) {
@@ -76,7 +76,7 @@ public interface SysDeptMapper extends BaseMapperPlus<SysDept, SysDeptVo> {
      * @param queryWrapper 查询条件
      * @return 部门信息集合
      */
-    @DataPermission({
+    @DataPermission(value = {
         @DataColumn(key = "deptName", value = "dept_id"),
     })
     default Page<SysDeptVo> selectPageDeptList(Page<SysDept> page, Wrapper<SysDept> queryWrapper) {
@@ -89,7 +89,7 @@ public interface SysDeptMapper extends BaseMapperPlus<SysDept, SysDeptVo> {
      * @param deptId 部门ID
      * @return 该部门ID的部门数量
      */
-    @DataPermission({
+    @DataPermission(value = {
         @DataColumn(key = "deptName", value = "dept_id")
     })
     default long countDeptById(Long deptId) {

@@ -18,7 +18,7 @@ import java.util.Map;
  */
 
 @Data
-@AutoMappers({
+@AutoMappers(value = {
     @AutoMapper(target = SysOperLog.class, reverseConvertGenerate = false),
     @AutoMapper(target = OperLogEvent.class)
 })

@@ -9,8 +9,8 @@ import java.lang.annotation.*;
  *
  * @author Angus
  */
-@Target({ElementType.FIELD})
-@Retention(RetentionPolicy.RUNTIME)
+@Target(value = {ElementType.FIELD})
+@Retention(value = RetentionPolicy.RUNTIME)
 @Inherited
 public @interface ExcelDynamicOptions {
 

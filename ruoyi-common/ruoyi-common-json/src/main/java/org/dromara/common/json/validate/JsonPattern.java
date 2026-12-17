@@ -11,8 +11,8 @@ import java.lang.annotation.*;
  * @author AprilWind
  */
 @Documented
-@Target({ElementType.METHOD, ElementType.FIELD})
-@Retention(RetentionPolicy.RUNTIME)
+@Target(value = {ElementType.METHOD, ElementType.FIELD})
+@Retention(value = RetentionPolicy.RUNTIME)
 @Constraint(validatedBy = JsonPatternValidator.class)
 public @interface JsonPattern {
 

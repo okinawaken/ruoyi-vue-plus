@@ -21,7 +21,7 @@ import org.springframework.web.socket.server.HandshakeInterceptor;
  */
 @AutoConfiguration
 @ConditionalOnProperty(value = "websocket.enabled", havingValue = "true")
-@EnableConfigurationProperties(WebSocketProperties.class)
+@EnableConfigurationProperties(value = WebSocketProperties.class)
 @EnableWebSocket
 public class WebSocketConfig {
 

@@ -39,7 +39,7 @@ public class GenConfig {
         return author;
     }
 
-    @Value("${author}")
+    @Value(value = "${author}")
     public void setAuthor(String author) {
         GenConfig.author = author;
     }
@@ -48,7 +48,7 @@ public class GenConfig {
         return packageName;
     }
 
-    @Value("${packageName}")
+    @Value(value = "${packageName}")
     public void setPackageName(String packageName) {
         GenConfig.packageName = packageName;
     }
@@ -57,7 +57,7 @@ public class GenConfig {
         return autoRemovePre;
     }
 
-    @Value("${autoRemovePre}")
+    @Value(value = "${autoRemovePre}")
     public void setAutoRemovePre(boolean autoRemovePre) {
         GenConfig.autoRemovePre = autoRemovePre;
     }
@@ -66,7 +66,7 @@ public class GenConfig {
         return tablePrefix;
     }
 
-    @Value("${tablePrefix}")
+    @Value(value = "${tablePrefix}")
     public void setTablePrefix(String tablePrefix) {
         GenConfig.tablePrefix = tablePrefix;
     }

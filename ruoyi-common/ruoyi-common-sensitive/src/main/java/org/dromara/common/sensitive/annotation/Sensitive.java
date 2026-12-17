@@ -15,8 +15,8 @@ import java.lang.annotation.Target;
  *
  * @author zhujie
  */
-@Retention(RetentionPolicy.RUNTIME)
-@Target(ElementType.FIELD)
+@Retention(value = RetentionPolicy.RUNTIME)
+@Target(value = ElementType.FIELD)
 @JacksonAnnotationsInside
 @JsonSerialize(using = SensitiveHandler.class)
 public @interface Sensitive {

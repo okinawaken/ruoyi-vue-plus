@@ -20,7 +20,7 @@ public class SmsExceptionHandler {
     /**
      * sms异常
      */
-    @ExceptionHandler(SmsBlendException.class)
+    @ExceptionHandler(value = SmsBlendException.class)
     public R<Void> handleSmsBlendException(SmsBlendException e, HttpServletRequest request) {
         String requestURI = request.getRequestURI();
         log.error("请求地址'{}',发生sms短信异常.", requestURI, e);

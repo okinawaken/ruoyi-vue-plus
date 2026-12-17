@@ -12,8 +12,8 @@ import java.lang.annotation.*;
  * @author Lion Li
  */
 @Inherited
-@Retention(RetentionPolicy.RUNTIME)
-@Target({ElementType.FIELD, ElementType.METHOD})
+@Retention(value = RetentionPolicy.RUNTIME)
+@Target(value = {ElementType.FIELD, ElementType.METHOD})
 @Documented
 @JacksonAnnotationsInside
 @JsonSerialize(using = TranslationHandler.class)

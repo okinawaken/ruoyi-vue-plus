@@ -18,7 +18,7 @@ import java.util.function.Supplier;
  * @author echo
  * @author 秋辞未寒
  */
-@SuppressWarnings("unchecked")
+@SuppressWarnings(value = "unchecked")
 @Slf4j
 public class SaTokenAnnotationMetadataJavadocResolver extends AbstractMetadataJavadocResolver<SaTokenSecurityMetadata> {
 

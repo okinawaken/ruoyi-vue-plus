@@ -9,8 +9,8 @@ import java.util.concurrent.TimeUnit;
  * @author Lion Li
  */
 @Inherited
-@Target(ElementType.METHOD)
-@Retention(RetentionPolicy.RUNTIME)
+@Target(value = ElementType.METHOD)
+@Retention(value = RetentionPolicy.RUNTIME)
 @Documented
 public @interface RepeatSubmit {
 

@@ -26,7 +26,7 @@ import java.util.*;
  * @version 4.6.0
  */
 @Slf4j
-@Intercepts({@Signature(
+@Intercepts(value = {@Signature(
     type = ParameterHandler.class,
     method = "setParameters",
     args = {PreparedStatement.class})

@@ -14,7 +14,7 @@ import lombok.EqualsAndHashCode;
 
 @Data
 @EqualsAndHashCode(callSuper = true)
-@TableName("sys_post")
+@TableName(value = "sys_post")
 public class SysPost extends TenantEntity {
 
     /**

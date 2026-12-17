@@ -39,11 +39,11 @@ public interface SysRoleMapper extends BaseMapperPlus<SysRole, SysRoleVo> {
      * @param queryWrapper 查询条件
      * @return 包含角色信息的分页结果
      */
-    @DataPermission({
+    @DataPermission(value = {
         @DataColumn(key = "deptName", value = "create_dept"),
         @DataColumn(key = "userName", value = "create_by")
     })
-    default Page<SysRoleVo> selectPageRoleList(@Param("page") Page<SysRole> page, @Param(Constants.WRAPPER) Wrapper<SysRole> queryWrapper) {
+    default Page<SysRoleVo> selectPageRoleList(@Param(value = "page") Page<SysRole> page, @Param(value = Constants.WRAPPER) Wrapper<SysRole> queryWrapper) {
         return this.selectVoPage(page, queryWrapper);
     }
 
@@ -53,11 +53,11 @@ public interface SysRoleMapper extends BaseMapperPlus<SysRole, SysRoleVo> {
      * @param queryWrapper 查询条件
      * @return 角色数据集合信息
      */
-    @DataPermission({
+    @DataPermission(value = {
         @DataColumn(key = "deptName", value = "create_dept"),
         @DataColumn(key = "userName", value = "create_by")
     })
-    default List<SysRoleVo> selectRoleList(@Param(Constants.WRAPPER) Wrapper<SysRole> queryWrapper) {
+    default List<SysRoleVo> selectRoleList(@Param(value = Constants.WRAPPER) Wrapper<SysRole> queryWrapper) {
         return this.selectVoList(queryWrapper);
     }
 
@@ -67,7 +67,7 @@ public interface SysRoleMapper extends BaseMapperPlus<SysRole, SysRoleVo> {
      * @param roleIds 角色ID列表
      * @return 匹配的角色数量
      */
-    @DataPermission({
+    @DataPermission(value = {
         @DataColumn(key = "deptName", value = "create_dept"),
         @DataColumn(key = "userName", value = "create_by")
     })
@@ -81,7 +81,7 @@ public interface SysRoleMapper extends BaseMapperPlus<SysRole, SysRoleVo> {
      * @param roleId 角色ID
      * @return 对应的角色信息
      */
-    @DataPermission({
+    @DataPermission(value = {
         @DataColumn(key = "deptName", value = "create_dept"),
         @DataColumn(key = "userName", value = "create_by")
     })

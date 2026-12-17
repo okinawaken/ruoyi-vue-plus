@@ -50,10 +50,10 @@ import java.util.function.Supplier;
 @Service
 public class SysLoginService {
 
-    @Value("${user.password.maxRetryCount}")
+    @Value(value = "${user.password.maxRetryCount}")
     private Integer maxRetryCount;
 
-    @Value("${user.password.lockTime}")
+    @Value(value = "${user.password.lockTime}")
     private Integer lockTime;
 
     private final ISysTenantService tenantService;

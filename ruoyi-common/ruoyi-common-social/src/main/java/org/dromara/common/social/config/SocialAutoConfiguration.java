@@ -12,7 +12,7 @@ import org.springframework.context.annotation.Bean;
  * @author thiszhc
  */
 @AutoConfiguration
-@EnableConfigurationProperties(SocialProperties.class)
+@EnableConfigurationProperties(value = SocialProperties.class)
 public class SocialAutoConfiguration {
 
     @Bean

@@ -16,7 +16,7 @@ import org.springframework.context.annotation.Bean;
  * @author wdhcr
  */
 @AutoConfiguration
-@EnableConfigurationProperties(ApiDecryptProperties.class)
+@EnableConfigurationProperties(value = ApiDecryptProperties.class)
 @ConditionalOnProperty(value = "api-decrypt.enabled", havingValue = "true")
 public class ApiDecryptAutoConfiguration {
 

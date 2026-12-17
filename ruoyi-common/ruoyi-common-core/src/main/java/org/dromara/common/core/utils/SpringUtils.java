@@ -47,7 +47,7 @@ public final class SpringUtils extends SpringUtil {
     /**
      * 获取aop代理对象
      */
-    @SuppressWarnings("unchecked")
+    @SuppressWarnings(value = "unchecked")
     public static <T> T getAopProxy(T invoker) {
         return (T) getBean(invoker.getClass());
     }

@@ -38,7 +38,7 @@ import java.util.Arrays;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/system/user/profile")
+@RequestMapping(value = "/system/user/profile")
 public class SysProfileController extends BaseController {
 
     private final ISysUserService userService;
@@ -89,7 +89,7 @@ public class SysProfileController extends BaseController {
     @RepeatSubmit
     @ApiEncrypt
     @Log(title = "个人信息", businessType = BusinessType.UPDATE)
-    @PutMapping("/updatePwd")
+    @PutMapping(value = "/updatePwd")
     public R<Void> updatePwd(@Validated @RequestBody SysUserPasswordBo bo) {
         SysUserVo user = userService.selectUserById(LoginHelper.getUserId());
         String password = user.getPassword();
@@ -114,7 +114,7 @@ public class SysProfileController extends BaseController {
     @RepeatSubmit
     @Log(title = "用户头像", businessType = BusinessType.UPDATE)
     @PostMapping(value = "/avatar", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public R<AvatarVo> avatar(@RequestPart("avatarfile") MultipartFile avatarfile) {
+    public R<AvatarVo> avatar(@RequestPart(value = "avatarfile") MultipartFile avatarfile) {
         if (ObjectUtil.isNotNull(avatarfile) && !avatarfile.isEmpty()) {
             String extension = FileUtil.extName(avatarfile.getOriginalFilename());
             if (!StringUtils.equalsAnyIgnoreCase(extension, MimeTypeUtils.IMAGE_EXTENSION)) {

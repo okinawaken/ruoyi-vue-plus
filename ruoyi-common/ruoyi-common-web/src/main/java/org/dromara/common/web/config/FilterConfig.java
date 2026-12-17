@@ -17,7 +17,7 @@ import org.springframework.context.annotation.Bean;
  * @author Lion Li
  */
 @AutoConfiguration
-@EnableConfigurationProperties(XssProperties.class)
+@EnableConfigurationProperties(value = XssProperties.class)
 public class FilterConfig {
 
     @Bean

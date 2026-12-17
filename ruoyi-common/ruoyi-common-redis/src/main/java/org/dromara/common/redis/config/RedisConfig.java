@@ -32,7 +32,7 @@ import java.util.TimeZone;
  */
 @Slf4j
 @AutoConfiguration
-@EnableConfigurationProperties(RedissonProperties.class)
+@EnableConfigurationProperties(value = RedissonProperties.class)
 public class RedisConfig {
 
     @Autowired

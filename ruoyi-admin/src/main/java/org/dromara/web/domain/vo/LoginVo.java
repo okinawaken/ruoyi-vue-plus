@@ -14,31 +14,31 @@ public class LoginVo {
     /**
      * 授权令牌
      */
-    @JsonProperty("access_token")
+    @JsonProperty(value = "access_token")
     private String accessToken;
 
     /**
      * 刷新令牌
      */
-    @JsonProperty("refresh_token")
+    @JsonProperty(value = "refresh_token")
     private String refreshToken;
 
     /**
      * 授权令牌 access_token 的有效期
      */
-    @JsonProperty("expire_in")
+    @JsonProperty(value = "expire_in")
     private Long expireIn;
 
     /**
      * 刷新令牌 refresh_token 的有效期
      */
-    @JsonProperty("refresh_expire_in")
+    @JsonProperty(value = "refresh_expire_in")
     private Long refreshExpireIn;
 
     /**
      * 应用id
      */
-    @JsonProperty("client_id")
+    @JsonProperty(value = "client_id")
     private String clientId;
 
     /**

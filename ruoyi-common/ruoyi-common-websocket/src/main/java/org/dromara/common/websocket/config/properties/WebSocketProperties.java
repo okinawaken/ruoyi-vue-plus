@@ -8,7 +8,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  *
  * @author zendwang
  */
-@ConfigurationProperties("websocket")
+@ConfigurationProperties(value = "websocket")
 @Data
 public class WebSocketProperties {
 

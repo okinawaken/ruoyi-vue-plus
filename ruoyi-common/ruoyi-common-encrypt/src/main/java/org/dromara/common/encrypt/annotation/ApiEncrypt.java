@@ -8,8 +8,8 @@ import java.lang.annotation.*;
  * @author Michelle.Chung
  */
 @Documented
-@Target({ElementType.METHOD})
-@Retention(RetentionPolicy.RUNTIME)
+@Target(value = {ElementType.METHOD})
+@Retention(value = RetentionPolicy.RUNTIME)
 public @interface ApiEncrypt {
 
     /**

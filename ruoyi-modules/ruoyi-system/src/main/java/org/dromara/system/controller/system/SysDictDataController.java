@@ -31,7 +31,7 @@ import java.util.List;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/system/dict/data")
+@RequestMapping(value = "/system/dict/data")
 public class SysDictDataController extends BaseController {
 
     private final ISysDictDataService dictDataService;
@@ -40,8 +40,8 @@ public class SysDictDataController extends BaseController {
     /**
      * 查询字典数据列表
      */
-    @SaCheckPermission("system:dict:list")
-    @GetMapping("/list")
+    @SaCheckPermission(value = "system:dict:list")
+    @GetMapping(value = "/list")
     public TableDataInfo<SysDictDataVo> list(SysDictDataBo dictData, PageQuery pageQuery) {
         return dictDataService.selectPageDictDataList(dictData, pageQuery);
     }
@@ -50,8 +50,8 @@ public class SysDictDataController extends BaseController {
      * 导出字典数据列表
      */
     @Log(title = "字典数据", businessType = BusinessType.EXPORT)
-    @SaCheckPermission("system:dict:export")
-    @PostMapping("/export")
+    @SaCheckPermission(value = "system:dict:export")
+    @PostMapping(value = "/export")
     public void export(SysDictDataBo dictData, HttpServletResponse response) {
         List<SysDictDataVo> list = dictDataService.selectDictDataList(dictData);
         ExcelUtil.exportExcel(list, "字典数据", SysDictDataVo.class, response);
@@ -62,7 +62,7 @@ public class SysDictDataController extends BaseController {
      *
      * @param dictCode 字典code
      */
-    @SaCheckPermission("system:dict:query")
+    @SaCheckPermission(value = "system:dict:query")
     @GetMapping(value = "/{dictCode}")
     public R<SysDictDataVo> getInfo(@PathVariable Long dictCode) {
         return R.ok(dictDataService.selectDictDataById(dictCode));
@@ -85,7 +85,7 @@ public class SysDictDataController extends BaseController {
     /**
      * 新增字典数据
      */
-    @SaCheckPermission("system:dict:add")
+    @SaCheckPermission(value = "system:dict:add")
     @Log(title = "字典数据", businessType = BusinessType.INSERT)
     @RepeatSubmit()
     @PostMapping
@@ -100,7 +100,7 @@ public class SysDictDataController extends BaseController {
     /**
      * 修改保存字典数据
      */
-    @SaCheckPermission("system:dict:edit")
+    @SaCheckPermission(value = "system:dict:edit")
     @Log(title = "字典数据", businessType = BusinessType.UPDATE)
     @RepeatSubmit()
     @PutMapping
@@ -117,9 +117,9 @@ public class SysDictDataController extends BaseController {
      *
      * @param dictCodes 字典code串
      */
-    @SaCheckPermission("system:dict:remove")
+    @SaCheckPermission(value = "system:dict:remove")
     @Log(title = "字典数据", businessType = BusinessType.DELETE)
-    @DeleteMapping("/{dictCodes}")
+    @DeleteMapping(value = "/{dictCodes}")
     public R<Void> remove(@PathVariable Long[] dictCodes) {
         dictDataService.deleteDictDataByIds(Arrays.asList(dictCodes));
         return R.ok();

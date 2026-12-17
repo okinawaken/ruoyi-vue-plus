@@ -39,7 +39,7 @@ import java.util.Optional;
  * @author thiszhc is 三三
  */
 @Slf4j
-@Service("social" + IAuthStrategy.BASE_NAME)
+@Service(value = "social" + IAuthStrategy.BASE_NAME)
 @RequiredArgsConstructor
 public class SocialAuthStrategy implements IAuthStrategy {
 

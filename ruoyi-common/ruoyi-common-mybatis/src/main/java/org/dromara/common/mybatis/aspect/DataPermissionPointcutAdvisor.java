@@ -9,7 +9,7 @@ import org.springframework.aop.support.AbstractPointcutAdvisor;
  *
  * @author 秋辞未寒
  */
-@SuppressWarnings("all")
+@SuppressWarnings(value = "all")
 public class DataPermissionPointcutAdvisor extends AbstractPointcutAdvisor {
 
     private final Advice advice;

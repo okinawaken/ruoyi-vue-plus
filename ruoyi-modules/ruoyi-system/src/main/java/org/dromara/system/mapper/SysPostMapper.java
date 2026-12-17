@@ -25,7 +25,7 @@ public interface SysPostMapper extends BaseMapperPlus<SysPost, SysPostVo> {
      * @param queryWrapper 查询条件
      * @return 包含岗位信息的分页结果
      */
-    @DataPermission({
+    @DataPermission(value = {
         @DataColumn(key = "deptName", value = "dept_id"),
         @DataColumn(key = "userName", value = "create_by")
     })
@@ -39,7 +39,7 @@ public interface SysPostMapper extends BaseMapperPlus<SysPost, SysPostVo> {
      * @param queryWrapper 查询条件
      * @return 岗位信息列表
      */
-    @DataPermission({
+    @DataPermission(value = {
         @DataColumn(key = "deptName", value = "dept_id"),
         @DataColumn(key = "userName", value = "create_by")
     })
@@ -53,7 +53,7 @@ public interface SysPostMapper extends BaseMapperPlus<SysPost, SysPostVo> {
      * @param postIds 岗位ID列表
      * @return 匹配的岗位数量
      */
-    @DataPermission({
+    @DataPermission(value = {
         @DataColumn(key = "deptName", value = "dept_id"),
         @DataColumn(key = "userName", value = "create_by")
     })

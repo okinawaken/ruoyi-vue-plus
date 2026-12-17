@@ -10,8 +10,8 @@ import java.lang.annotation.*;
  * @author Lion Li
  */
 @Inherited
-@Retention(RetentionPolicy.RUNTIME)
-@Target({ElementType.TYPE})
+@Retention(value = RetentionPolicy.RUNTIME)
+@Target(value = {ElementType.TYPE})
 @Documented
 public @interface TranslationType {
 

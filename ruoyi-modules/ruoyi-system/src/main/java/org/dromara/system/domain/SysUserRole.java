@@ -12,7 +12,7 @@ import lombok.Data;
  */
 
 @Data
-@TableName("sys_user_role")
+@TableName(value = "sys_user_role")
 public class SysUserRole {
 
     /**

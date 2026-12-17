@@ -42,7 +42,7 @@ import java.util.concurrent.ConcurrentMap;
  * @author Nikita Koksharov
  *
  */
-@SuppressWarnings("unchecked")
+@SuppressWarnings(value = "unchecked")
 public class PlusSpringCacheManager implements CacheManager {
 
     private boolean dynamic = true;

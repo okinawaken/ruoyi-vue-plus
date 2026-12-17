@@ -28,7 +28,7 @@ import java.util.function.Function;
  * @author Lion Li
  * @since 2021-05-13
  */
-@SuppressWarnings("unchecked")
+@SuppressWarnings(value = "unchecked")
 public interface BaseMapperPlus<T, V> extends BaseMapper<T> {
 
     Log log = LogFactory.getLog(BaseMapperPlus.class);

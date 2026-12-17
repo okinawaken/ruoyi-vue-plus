@@ -12,7 +12,7 @@ import lombok.Data;
  */
 
 @Data
-@TableName("sys_user_post")
+@TableName(value = "sys_user_post")
 public class SysUserPost {
 
     /**

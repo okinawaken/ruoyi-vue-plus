@@ -17,7 +17,7 @@ import java.util.Date;
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
-@TableName("sys_tenant")
+@TableName(value = "sys_tenant")
 public class SysTenant extends BaseEntity {
 
     @Serial

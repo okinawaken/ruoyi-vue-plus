@@ -27,12 +27,12 @@ import org.springframework.context.annotation.Primary;
  *
  * @author Lion Li
  */
-@EnableConfigurationProperties(TenantProperties.class)
+@EnableConfigurationProperties(value = TenantProperties.class)
 @AutoConfiguration(after = {RedisConfig.class})
 @ConditionalOnProperty(value = "tenant.enable", havingValue = "true")
 public class TenantConfig {
 
-    @ConditionalOnClass(TenantLineInnerInterceptor.class)
+    @ConditionalOnClass(value = TenantLineInnerInterceptor.class)
     @AutoConfiguration
     static class MybatisPlusConfiguration {
 
