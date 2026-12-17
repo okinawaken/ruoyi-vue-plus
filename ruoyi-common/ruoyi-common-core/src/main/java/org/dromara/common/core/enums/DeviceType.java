@@ -23,11 +23,6 @@ public enum DeviceType {
     APP("app"),
 
     /**
-     * 小程序端
-     */
-    XCX("xcx"),
-
-    /**
      * 第三方社交登录平台
      */
     SOCIAL("social");

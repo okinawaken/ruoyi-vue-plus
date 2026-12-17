@@ -15,7 +15,6 @@ CREATE TABLE `sj_namespace`
 ) ENGINE = InnoDB
   DEFAULT CHARSET = utf8mb4 COMMENT ='命名空间';
 
-INSERT INTO `sj_namespace` VALUES (1, 'Development', 'dev', '', 0, NOW(), NOW());
 INSERT INTO `sj_namespace` VALUES (2, 'Production', 'prod', '', 0, NOW(), NOW());
 
 CREATE TABLE `sj_group_config`
@@ -38,7 +37,6 @@ CREATE TABLE `sj_group_config`
   AUTO_INCREMENT = 0
   DEFAULT CHARSET = utf8mb4 COMMENT ='组配置';
 
-INSERT INTO `sj_group_config` VALUES (1, 'dev', 'ruoyi_group', '', 'SJ_cKqBTPzCsWA3VyuCfFoccmuIEGXjr5KT', 1, 1, 0, 1, 1,  NOW(), NOW());
 INSERT INTO `sj_group_config` VALUES (2, 'prod', 'ruoyi_group', '', 'SJ_cKqBTPzCsWA3VyuCfFoccmuIEGXjr5KT', 1, 1, 0, 1, 1,  NOW(), NOW());
 
 CREATE TABLE `sj_notify_config`

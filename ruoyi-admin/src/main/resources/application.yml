@@ -189,7 +189,7 @@ springdoc:
     description: '描述：用于管理集团旗下公司的人员信息,具体包括XXX,XXX模块...'
     # 版本
     version: '版本号: ${project.version}'
-  #这里定义了两个分组，可定义多个，也可以不定义
+  # 这里定义了多个分组，可定义多个，也可以不定义
   group-configs:
     - group: 1.通用模块
       packages-to-scan: org.dromara.web

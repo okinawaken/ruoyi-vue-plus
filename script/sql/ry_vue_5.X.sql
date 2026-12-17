@@ -69,7 +69,7 @@ CREATE TABLE sys_tenant
 -- 初始化-租户表数据
 -- ----------------------------
 
-INSERT INTO sys_tenant VALUES(1, '000000', '管理组', '15888888888', 'XXX有限公司', NULL, NULL, '多租户通用后台管理管理系统', NULL, NULL, NULL, NULL, -1, '0', '0', 103, 1, SYSDATE(), NULL, NULL);
+INSERT INTO sys_tenant VALUES(1, '000000', '管理组', '', '', NULL, NULL, '', NULL, NULL, NULL, NULL, -1, '0', '0', 100, 1, SYSDATE(), NULL, NULL);
 
 
 -- ----------------------------
@@ -121,16 +121,7 @@ CREATE TABLE sys_dept (
 -- ----------------------------
 
 
-INSERT INTO sys_dept VALUES(100, '000000', 0,   '0',          'XXX科技',   NULL,0, NULL, '15888888888', 'xxx@qq.com', '0', '0', 103, 1, SYSDATE(), NULL, NULL);
-INSERT INTO sys_dept VALUES(101, '000000', 100, '0,100',      '深圳总公司', NULL,1, NULL, '15888888888', 'xxx@qq.com', '0', '0', 103, 1, SYSDATE(), NULL, NULL);
-INSERT INTO sys_dept VALUES(102, '000000', 100, '0,100',      '长沙分公司', NULL,2, NULL, '15888888888', 'xxx@qq.com', '0', '0', 103, 1, SYSDATE(), NULL, NULL);
-INSERT INTO sys_dept VALUES(103, '000000', 101, '0,100,101',  '研发部门',   NULL,1, 1, '15888888888', 'xxx@qq.com', '0', '0', 103, 1, SYSDATE(), NULL, NULL);
-INSERT INTO sys_dept VALUES(104, '000000', 101, '0,100,101',  '市场部门',   NULL,2, NULL, '15888888888', 'xxx@qq.com', '0', '0', 103, 1, SYSDATE(), NULL, NULL);
-INSERT INTO sys_dept VALUES(105, '000000', 101, '0,100,101',  '测试部门',   NULL,3, NULL, '15888888888', 'xxx@qq.com', '0', '0', 103, 1, SYSDATE(), NULL, NULL);
-INSERT INTO sys_dept VALUES(106, '000000', 101, '0,100,101',  '财务部门',   NULL,4, NULL, '15888888888', 'xxx@qq.com', '0', '0', 103, 1, SYSDATE(), NULL, NULL);
-INSERT INTO sys_dept VALUES(107, '000000', 101, '0,100,101',  '运维部门',   NULL,5, NULL, '15888888888', 'xxx@qq.com', '0', '0', 103, 1, SYSDATE(), NULL, NULL);
-INSERT INTO sys_dept VALUES(108, '000000', 102, '0,100,102',  '市场部门',   NULL,1, NULL, '15888888888', 'xxx@qq.com', '0', '0', 103, 1, SYSDATE(), NULL, NULL);
-INSERT INTO sys_dept VALUES(109, '000000', 102, '0,100,102',  '财务部门',   NULL,2, NULL, '15888888888', 'xxx@qq.com', '0', '0', 103, 1, SYSDATE(), NULL, NULL);
+INSERT INTO sys_dept VALUES(100, '000000', 0, '0', '默认部门', NULL, 0, NULL, '', '', '0', '0', 100, 1, SYSDATE(), NULL, NULL);
 
 
 -- ----------------------------
@@ -164,7 +155,7 @@ CREATE TABLE sys_user (
 -- ----------------------------
 -- 初始化-用户信息表数据
 -- ----------------------------
-INSERT INTO sys_user VALUES(1, '000000', 103, 'admin', '疯狂的狮子Li', 'sys_user', 'crazyLionLi@163.com', '15888888888', '1', NULL, '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', SYSDATE(), 103, 1, SYSDATE(), NULL, NULL, '管理员');
+INSERT INTO sys_user VALUES(1, '000000', 100, 'admin', '管理员', 'sys_user', '', '', '1', NULL, '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '', SYSDATE(), 100, 1, SYSDATE(), NULL, NULL, '管理员');
 
 -- ----------------------------
 -- 3、岗位信息表
@@ -191,10 +182,6 @@ CREATE TABLE sys_post
 -- ----------------------------
 -- 初始化-岗位信息表数据
 -- ----------------------------
-INSERT INTO sys_post VALUES(1, '000000', 103, 'ceo',  NULL, '董事长',    1, '0', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_post VALUES(2, '000000', 100, 'se',   NULL, '项目经理',  2, '0', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_post VALUES(3, '000000', 100, 'hr',   NULL, '人力资源',  3, '0', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_post VALUES(4, '000000', 100, 'user', NULL, '普通员工',  4, '0', 103, 1, SYSDATE(), NULL, NULL, '');
 
 
 -- ----------------------------
@@ -223,7 +210,7 @@ CREATE TABLE sys_role (
 -- ----------------------------
 -- 初始化-角色信息表数据
 -- ----------------------------
-INSERT INTO sys_role VALUES(1, '000000', '超级管理员',  'superadmin',  1, 1, 1, 1, '0', '0', 103, 1, SYSDATE(), NULL, NULL, '超级管理员');
+INSERT INTO sys_role VALUES(1, '000000', '超级管理员',  'superadmin',  1, 1, 1, 1, '0', '0', 100, 1, SYSDATE(), NULL, NULL, '超级管理员');
 
 -- ----------------------------
 -- 5、菜单权限表
@@ -256,137 +243,137 @@ CREATE TABLE sys_menu (
 -- 初始化-菜单信息表数据
 -- ----------------------------
 -- 一级菜单
-INSERT INTO sys_menu VALUES('1', '系统管理', '0', '1', 'system',           NULL, '', 1, 0, 'M', '0', '0', '', 'system',   103, 1, SYSDATE(), NULL, NULL, '系统管理目录');
-INSERT INTO sys_menu VALUES('6', '租户管理', '0', '2', 'tenant',           NULL, '', 1, 0, 'M', '0', '0', '', 'chart',    103, 1, SYSDATE(), NULL, NULL, '租户管理目录');
-INSERT INTO sys_menu VALUES('2', '系统监控', '0', '3', 'monitor',          NULL, '', 1, 0, 'M', '0', '0', '', 'monitor',  103, 1, SYSDATE(), NULL, NULL, '系统监控目录');
-INSERT INTO sys_menu VALUES('3', '系统工具', '0', '4', 'tool',             NULL, '', 1, 0, 'M', '0', '0', '', 'tool',     103, 1, SYSDATE(), NULL, NULL, '系统工具目录');
+INSERT INTO sys_menu VALUES('1', '系统管理', '0', '1', 'system',           NULL, '', 1, 0, 'M', '0', '0', '', 'system',   100, 1, SYSDATE(), NULL, NULL, '系统管理目录');
+INSERT INTO sys_menu VALUES('6', '租户管理', '0', '2', 'tenant',           NULL, '', 1, 0, 'M', '0', '0', '', 'chart',    100, 1, SYSDATE(), NULL, NULL, '租户管理目录');
+INSERT INTO sys_menu VALUES('2', '系统监控', '0', '3', 'monitor',          NULL, '', 1, 0, 'M', '0', '0', '', 'monitor',  100, 1, SYSDATE(), NULL, NULL, '系统监控目录');
+INSERT INTO sys_menu VALUES('3', '系统工具', '0', '4', 'tool',             NULL, '', 1, 0, 'M', '0', '0', '', 'tool',     100, 1, SYSDATE(), NULL, NULL, '系统工具目录');
 -- 二级菜单
-INSERT INTO sys_menu VALUES('100',  '用户管理',     '1',   '1', 'user',             'system/user/index',            '', 1, 0, 'C', '0', '0', 'system:user:list',            'user',          103, 1, SYSDATE(), NULL, NULL, '用户管理菜单');
-INSERT INTO sys_menu VALUES('101',  '角色管理',     '1',   '2', 'role',             'system/role/index',            '', 1, 0, 'C', '0', '0', 'system:role:list',            'peoples',       103, 1, SYSDATE(), NULL, NULL, '角色管理菜单');
-INSERT INTO sys_menu VALUES('102',  '菜单管理',     '1',   '3', 'menu',             'system/menu/index',            '', 1, 0, 'C', '0', '0', 'system:menu:list',            'tree-table',    103, 1, SYSDATE(), NULL, NULL, '菜单管理菜单');
-INSERT INTO sys_menu VALUES('103',  '部门管理',     '1',   '4', 'dept',             'system/dept/index',            '', 1, 0, 'C', '0', '0', 'system:dept:list',            'tree',          103, 1, SYSDATE(), NULL, NULL, '部门管理菜单');
-INSERT INTO sys_menu VALUES('104',  '岗位管理',     '1',   '5', 'post',             'system/post/index',            '', 1, 0, 'C', '0', '0', 'system:post:list',            'post',          103, 1, SYSDATE(), NULL, NULL, '岗位管理菜单');
-INSERT INTO sys_menu VALUES('105',  '字典管理',     '1',   '6', 'dict',             'system/dict/index',            '', 1, 0, 'C', '0', '0', 'system:dict:list',            'dict',          103, 1, SYSDATE(), NULL, NULL, '字典管理菜单');
-INSERT INTO sys_menu VALUES('106',  '参数设置',     '1',   '7', 'config',           'system/config/index',          '', 1, 0, 'C', '0', '0', 'system:config:list',          'edit',          103, 1, SYSDATE(), NULL, NULL, '参数设置菜单');
-INSERT INTO sys_menu VALUES('107',  '通知公告',     '1',   '8', 'notice',           'system/notice/index',          '', 1, 0, 'C', '0', '0', 'system:notice:list',          'message',       103, 1, SYSDATE(), NULL, NULL, '通知公告菜单');
-INSERT INTO sys_menu VALUES('108',  '日志管理',     '1',   '9', 'log',              '',                             '', 1, 0, 'M', '0', '0', '',                            'log',           103, 1, SYSDATE(), NULL, NULL, '日志管理菜单');
-INSERT INTO sys_menu VALUES('109',  '在线用户',     '2',   '1', 'online',           'monitor/online/index',         '', 1, 0, 'C', '0', '0', 'monitor:online:list',         'online',        103, 1, SYSDATE(), NULL, NULL, '在线用户菜单');
-INSERT INTO sys_menu VALUES('113',  '缓存监控',     '2',   '5', 'cache',            'monitor/cache/index',          '', 1, 0, 'C', '0', '0', 'monitor:cache:list',          'redis',         103, 1, SYSDATE(), NULL, NULL, '缓存监控菜单');
-INSERT INTO sys_menu VALUES('115',  '代码生成',     '3',   '2', 'gen',              'tool/gen/index',               '', 1, 0, 'C', '0', '0', 'tool:gen:list',               'code',          103, 1, SYSDATE(), NULL, NULL, '代码生成菜单');
-INSERT INTO sys_menu VALUES('121',  '租户管理',     '6',   '1', 'tenant',           'system/tenant/index',          '', 1, 0, 'C', '0', '0', 'system:tenant:list',          'list',          103, 1, SYSDATE(), NULL, NULL, '租户管理菜单');
-INSERT INTO sys_menu VALUES('122',  '租户套餐管理',  '6',   '2', 'tenantPackage',    'system/tenantPackage/index',   '', 1, 0, 'C', '0', '0', 'system:tenantPackage:list',   'form',          103, 1, SYSDATE(), NULL, NULL, '租户套餐管理菜单');
-INSERT INTO sys_menu VALUES('123',  '客户端管理',   '1',   '11', 'client',           'system/client/index',          '', 1, 0, 'C', '0', '0', 'system:client:list',          'international', 103, 1, SYSDATE(), NULL, NULL, '客户端管理菜单');
-INSERT INTO sys_menu VALUES('116', '修改生成配置',  '3',   '2', 'gen-edit/index/:tableId', 'tool/gen/editTable', '', 1, 1, 'C', '1', '0', 'tool:gen:edit',           '#',               103, 1, SYSDATE(), NULL, NULL, '/tool/gen');
-INSERT INTO sys_menu VALUES('130', '分配用户',     '1',   '2', 'role-auth/user/:roleId', 'system/role/authUser', '', 1, 1, 'C', '1', '0', 'system:role:edit',      '#',               103, 1, SYSDATE(), NULL, NULL, '/system/role');
-INSERT INTO sys_menu VALUES('131', '分配角色',     '1',   '1', 'user-auth/role/:userId', 'system/user/authRole', '', 1, 1, 'C', '1', '0', 'system:user:edit',      '#',               103, 1, SYSDATE(), NULL, NULL, '/system/user');
-INSERT INTO sys_menu VALUES('132', '字典数据',     '1',   '6', 'dict-data/index/:dictId', 'system/dict/data', '', 1, 1, 'C', '1', '0', 'system:dict:list',         '#',               103, 1, SYSDATE(), NULL, NULL, '/system/dict');
-INSERT INTO sys_menu VALUES('133', '文件配置管理',  '1',   '10', 'oss-config/index',              'system/oss/config', '', 1, 1, 'C', '1', '0', 'system:ossConfig:list',  '#',                103, 1, SYSDATE(), NULL, NULL, '/system/oss');
+INSERT INTO sys_menu VALUES('100',  '用户管理',     '1',   '1', 'user',             'system/user/index',            '', 1, 0, 'C', '0', '0', 'system:user:list',            'user',          100, 1, SYSDATE(), NULL, NULL, '用户管理菜单');
+INSERT INTO sys_menu VALUES('101',  '角色管理',     '1',   '2', 'role',             'system/role/index',            '', 1, 0, 'C', '0', '0', 'system:role:list',            'peoples',       100, 1, SYSDATE(), NULL, NULL, '角色管理菜单');
+INSERT INTO sys_menu VALUES('102',  '菜单管理',     '1',   '3', 'menu',             'system/menu/index',            '', 1, 0, 'C', '0', '0', 'system:menu:list',            'tree-table',    100, 1, SYSDATE(), NULL, NULL, '菜单管理菜单');
+INSERT INTO sys_menu VALUES('103',  '部门管理',     '1',   '4', 'dept',             'system/dept/index',            '', 1, 0, 'C', '0', '0', 'system:dept:list',            'tree',          100, 1, SYSDATE(), NULL, NULL, '部门管理菜单');
+INSERT INTO sys_menu VALUES('104',  '岗位管理',     '1',   '5', 'post',             'system/post/index',            '', 1, 0, 'C', '0', '0', 'system:post:list',            'post',          100, 1, SYSDATE(), NULL, NULL, '岗位管理菜单');
+INSERT INTO sys_menu VALUES('105',  '字典管理',     '1',   '6', 'dict',             'system/dict/index',            '', 1, 0, 'C', '0', '0', 'system:dict:list',            'dict',          100, 1, SYSDATE(), NULL, NULL, '字典管理菜单');
+INSERT INTO sys_menu VALUES('106',  '参数设置',     '1',   '7', 'config',           'system/config/index',          '', 1, 0, 'C', '0', '0', 'system:config:list',          'edit',          100, 1, SYSDATE(), NULL, NULL, '参数设置菜单');
+INSERT INTO sys_menu VALUES('107',  '通知公告',     '1',   '8', 'notice',           'system/notice/index',          '', 1, 0, 'C', '0', '0', 'system:notice:list',          'message',       100, 1, SYSDATE(), NULL, NULL, '通知公告菜单');
+INSERT INTO sys_menu VALUES('108',  '日志管理',     '1',   '9', 'log',              '',                             '', 1, 0, 'M', '0', '0', '',                            'log',           100, 1, SYSDATE(), NULL, NULL, '日志管理菜单');
+INSERT INTO sys_menu VALUES('109',  '在线用户',     '2',   '1', 'online',           'monitor/online/index',         '', 1, 0, 'C', '0', '0', 'monitor:online:list',         'online',        100, 1, SYSDATE(), NULL, NULL, '在线用户菜单');
+INSERT INTO sys_menu VALUES('113',  '缓存监控',     '2',   '5', 'cache',            'monitor/cache/index',          '', 1, 0, 'C', '0', '0', 'monitor:cache:list',          'redis',         100, 1, SYSDATE(), NULL, NULL, '缓存监控菜单');
+INSERT INTO sys_menu VALUES('115',  '代码生成',     '3',   '2', 'gen',              'tool/gen/index',               '', 1, 0, 'C', '0', '0', 'tool:gen:list',               'code',          100, 1, SYSDATE(), NULL, NULL, '代码生成菜单');
+INSERT INTO sys_menu VALUES('121',  '租户管理',     '6',   '1', 'tenant',           'system/tenant/index',          '', 1, 0, 'C', '0', '0', 'system:tenant:list',          'list',          100, 1, SYSDATE(), NULL, NULL, '租户管理菜单');
+INSERT INTO sys_menu VALUES('122',  '租户套餐管理',  '6',   '2', 'tenantPackage',    'system/tenantPackage/index',   '', 1, 0, 'C', '0', '0', 'system:tenantPackage:list',   'form',          100, 1, SYSDATE(), NULL, NULL, '租户套餐管理菜单');
+INSERT INTO sys_menu VALUES('123',  '客户端管理',   '1',   '11', 'client',           'system/client/index',          '', 1, 0, 'C', '0', '0', 'system:client:list',          'international', 100, 1, SYSDATE(), NULL, NULL, '客户端管理菜单');
+INSERT INTO sys_menu VALUES('116', '修改生成配置',  '3',   '2', 'gen-edit/index/:tableId', 'tool/gen/editTable', '', 1, 1, 'C', '1', '0', 'tool:gen:edit',           '#',               100, 1, SYSDATE(), NULL, NULL, '/tool/gen');
+INSERT INTO sys_menu VALUES('130', '分配用户',     '1',   '2', 'role-auth/user/:roleId', 'system/role/authUser', '', 1, 1, 'C', '1', '0', 'system:role:edit',      '#',               100, 1, SYSDATE(), NULL, NULL, '/system/role');
+INSERT INTO sys_menu VALUES('131', '分配角色',     '1',   '1', 'user-auth/role/:userId', 'system/user/authRole', '', 1, 1, 'C', '1', '0', 'system:user:edit',      '#',               100, 1, SYSDATE(), NULL, NULL, '/system/user');
+INSERT INTO sys_menu VALUES('132', '字典数据',     '1',   '6', 'dict-data/index/:dictId', 'system/dict/data', '', 1, 1, 'C', '1', '0', 'system:dict:list',         '#',               100, 1, SYSDATE(), NULL, NULL, '/system/dict');
+INSERT INTO sys_menu VALUES('133', '文件配置管理',  '1',   '10', 'oss-config/index',              'system/oss/config', '', 1, 1, 'C', '1', '0', 'system:ossConfig:list',  '#',                100, 1, SYSDATE(), NULL, NULL, '/system/oss');
 
 -- springboot-admin监控
-INSERT INTO sys_menu VALUES('117',  'Admin监控',   '2',   '5',  'Admin',            'monitor/admin/index',         '', 1, 0, 'C', '0', '0', 'monitor:admin:list',           'dashboard',     103, 1, SYSDATE(), NULL, NULL, 'Admin监控菜单');
+INSERT INTO sys_menu VALUES('117',  'Admin监控',   '2',   '5',  'Admin',            'monitor/admin/index',         '', 1, 0, 'C', '0', '0', 'monitor:admin:list',           'dashboard',     100, 1, SYSDATE(), NULL, NULL, 'Admin监控菜单');
 -- oss菜单
-INSERT INTO sys_menu VALUES('118',  '文件管理',     '1',   '10', 'oss',              'system/oss/index',            '', 1, 0, 'C', '0', '0', 'system:oss:list',              'upload',        103, 1, SYSDATE(), NULL, NULL, '文件管理菜单');
+INSERT INTO sys_menu VALUES('118',  '文件管理',     '1',   '10', 'oss',              'system/oss/index',            '', 1, 0, 'C', '0', '0', 'system:oss:list',              'upload',        100, 1, SYSDATE(), NULL, NULL, '文件管理菜单');
 -- snail-job server控制台
-INSERT INTO sys_menu VALUES('120',  '任务调度中心',  '2',   '6',  'snailjob',     'monitor/snailjob/index',    '', 1, 0, 'C', '0', '0', 'monitor:snailjob:list',          'job',           103, 1, SYSDATE(), NULL, NULL, 'SnailJob控制台菜单');
+INSERT INTO sys_menu VALUES('120',  '任务调度中心',  '2',   '6',  'snailjob',     'monitor/snailjob/index',    '', 1, 0, 'C', '0', '0', 'monitor:snailjob:list',          'job',           100, 1, SYSDATE(), NULL, NULL, 'SnailJob控制台菜单');
 
 -- 三级菜单
-INSERT INTO sys_menu VALUES('500',  '操作日志', '108', '1', 'operlog',    'monitor/operlog/index',    '', 1, 0, 'C', '0', '0', 'monitor:operlog:list',    'form',          103, 1, SYSDATE(), NULL, NULL, '操作日志菜单');
-INSERT INTO sys_menu VALUES('501',  '登录日志', '108', '2', 'logininfor', 'monitor/logininfor/index', '', 1, 0, 'C', '0', '0', 'monitor:logininfor:list', 'logininfor',    103, 1, SYSDATE(), NULL, NULL, '登录日志菜单');
+INSERT INTO sys_menu VALUES('500',  '操作日志', '108', '1', 'operlog',    'monitor/operlog/index',    '', 1, 0, 'C', '0', '0', 'monitor:operlog:list',    'form',          100, 1, SYSDATE(), NULL, NULL, '操作日志菜单');
+INSERT INTO sys_menu VALUES('501',  '登录日志', '108', '2', 'logininfor', 'monitor/logininfor/index', '', 1, 0, 'C', '0', '0', 'monitor:logininfor:list', 'logininfor',    100, 1, SYSDATE(), NULL, NULL, '登录日志菜单');
 -- 用户管理按钮
-INSERT INTO sys_menu VALUES('1001', '用户查询', '100', '1',  '', '', '', 1, 0, 'F', '0', '0', 'system:user:query',          '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1002', '用户新增', '100', '2',  '', '', '', 1, 0, 'F', '0', '0', 'system:user:add',            '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1003', '用户修改', '100', '3',  '', '', '', 1, 0, 'F', '0', '0', 'system:user:edit',           '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1004', '用户删除', '100', '4',  '', '', '', 1, 0, 'F', '0', '0', 'system:user:remove',         '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1005', '用户导出', '100', '5',  '', '', '', 1, 0, 'F', '0', '0', 'system:user:export',         '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1006', '用户导入', '100', '6',  '', '', '', 1, 0, 'F', '0', '0', 'system:user:import',         '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1007', '重置密码', '100', '7',  '', '', '', 1, 0, 'F', '0', '0', 'system:user:resetPwd',       '#', 103, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1001', '用户查询', '100', '1',  '', '', '', 1, 0, 'F', '0', '0', 'system:user:query',          '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1002', '用户新增', '100', '2',  '', '', '', 1, 0, 'F', '0', '0', 'system:user:add',            '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1003', '用户修改', '100', '3',  '', '', '', 1, 0, 'F', '0', '0', 'system:user:edit',           '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1004', '用户删除', '100', '4',  '', '', '', 1, 0, 'F', '0', '0', 'system:user:remove',         '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1005', '用户导出', '100', '5',  '', '', '', 1, 0, 'F', '0', '0', 'system:user:export',         '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1006', '用户导入', '100', '6',  '', '', '', 1, 0, 'F', '0', '0', 'system:user:import',         '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1007', '重置密码', '100', '7',  '', '', '', 1, 0, 'F', '0', '0', 'system:user:resetPwd',       '#', 100, 1, SYSDATE(), NULL, NULL, '');
 -- 角色管理按钮
-INSERT INTO sys_menu VALUES('1008', '角色查询', '101', '1',  '', '', '', 1, 0, 'F', '0', '0', 'system:role:query',          '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1009', '角色新增', '101', '2',  '', '', '', 1, 0, 'F', '0', '0', 'system:role:add',            '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1010', '角色修改', '101', '3',  '', '', '', 1, 0, 'F', '0', '0', 'system:role:edit',           '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1011', '角色删除', '101', '4',  '', '', '', 1, 0, 'F', '0', '0', 'system:role:remove',         '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1012', '角色导出', '101', '5',  '', '', '', 1, 0, 'F', '0', '0', 'system:role:export',         '#', 103, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1008', '角色查询', '101', '1',  '', '', '', 1, 0, 'F', '0', '0', 'system:role:query',          '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1009', '角色新增', '101', '2',  '', '', '', 1, 0, 'F', '0', '0', 'system:role:add',            '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1010', '角色修改', '101', '3',  '', '', '', 1, 0, 'F', '0', '0', 'system:role:edit',           '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1011', '角色删除', '101', '4',  '', '', '', 1, 0, 'F', '0', '0', 'system:role:remove',         '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1012', '角色导出', '101', '5',  '', '', '', 1, 0, 'F', '0', '0', 'system:role:export',         '#', 100, 1, SYSDATE(), NULL, NULL, '');
 -- 菜单管理按钮
-INSERT INTO sys_menu VALUES('1013', '菜单查询', '102', '1',  '', '', '', 1, 0, 'F', '0', '0', 'system:menu:query',          '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1014', '菜单新增', '102', '2',  '', '', '', 1, 0, 'F', '0', '0', 'system:menu:add',            '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1015', '菜单修改', '102', '3',  '', '', '', 1, 0, 'F', '0', '0', 'system:menu:edit',           '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1016', '菜单删除', '102', '4',  '', '', '', 1, 0, 'F', '0', '0', 'system:menu:remove',         '#', 103, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1013', '菜单查询', '102', '1',  '', '', '', 1, 0, 'F', '0', '0', 'system:menu:query',          '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1014', '菜单新增', '102', '2',  '', '', '', 1, 0, 'F', '0', '0', 'system:menu:add',            '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1015', '菜单修改', '102', '3',  '', '', '', 1, 0, 'F', '0', '0', 'system:menu:edit',           '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1016', '菜单删除', '102', '4',  '', '', '', 1, 0, 'F', '0', '0', 'system:menu:remove',         '#', 100, 1, SYSDATE(), NULL, NULL, '');
 -- 部门管理按钮
-INSERT INTO sys_menu VALUES('1017', '部门查询', '103', '1',  '', '', '', 1, 0, 'F', '0', '0', 'system:dept:query',          '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1018', '部门新增', '103', '2',  '', '', '', 1, 0, 'F', '0', '0', 'system:dept:add',            '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1019', '部门修改', '103', '3',  '', '', '', 1, 0, 'F', '0', '0', 'system:dept:edit',           '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1020', '部门删除', '103', '4',  '', '', '', 1, 0, 'F', '0', '0', 'system:dept:remove',         '#', 103, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1017', '部门查询', '103', '1',  '', '', '', 1, 0, 'F', '0', '0', 'system:dept:query',          '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1018', '部门新增', '103', '2',  '', '', '', 1, 0, 'F', '0', '0', 'system:dept:add',            '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1019', '部门修改', '103', '3',  '', '', '', 1, 0, 'F', '0', '0', 'system:dept:edit',           '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1020', '部门删除', '103', '4',  '', '', '', 1, 0, 'F', '0', '0', 'system:dept:remove',         '#', 100, 1, SYSDATE(), NULL, NULL, '');
 -- 岗位管理按钮
-INSERT INTO sys_menu VALUES('1021', '岗位查询', '104', '1',  '', '', '', 1, 0, 'F', '0', '0', 'system:post:query',          '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1022', '岗位新增', '104', '2',  '', '', '', 1, 0, 'F', '0', '0', 'system:post:add',            '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1023', '岗位修改', '104', '3',  '', '', '', 1, 0, 'F', '0', '0', 'system:post:edit',           '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1024', '岗位删除', '104', '4',  '', '', '', 1, 0, 'F', '0', '0', 'system:post:remove',         '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1025', '岗位导出', '104', '5',  '', '', '', 1, 0, 'F', '0', '0', 'system:post:export',         '#', 103, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1021', '岗位查询', '104', '1',  '', '', '', 1, 0, 'F', '0', '0', 'system:post:query',          '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1022', '岗位新增', '104', '2',  '', '', '', 1, 0, 'F', '0', '0', 'system:post:add',            '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1023', '岗位修改', '104', '3',  '', '', '', 1, 0, 'F', '0', '0', 'system:post:edit',           '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1024', '岗位删除', '104', '4',  '', '', '', 1, 0, 'F', '0', '0', 'system:post:remove',         '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1025', '岗位导出', '104', '5',  '', '', '', 1, 0, 'F', '0', '0', 'system:post:export',         '#', 100, 1, SYSDATE(), NULL, NULL, '');
 -- 字典管理按钮
-INSERT INTO sys_menu VALUES('1026', '字典查询', '105', '1', '#', '', '', 1, 0, 'F', '0', '0', 'system:dict:query',          '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1027', '字典新增', '105', '2', '#', '', '', 1, 0, 'F', '0', '0', 'system:dict:add',            '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1028', '字典修改', '105', '3', '#', '', '', 1, 0, 'F', '0', '0', 'system:dict:edit',           '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1029', '字典删除', '105', '4', '#', '', '', 1, 0, 'F', '0', '0', 'system:dict:remove',         '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1030', '字典导出', '105', '5', '#', '', '', 1, 0, 'F', '0', '0', 'system:dict:export',         '#', 103, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1026', '字典查询', '105', '1', '#', '', '', 1, 0, 'F', '0', '0', 'system:dict:query',          '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1027', '字典新增', '105', '2', '#', '', '', 1, 0, 'F', '0', '0', 'system:dict:add',            '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1028', '字典修改', '105', '3', '#', '', '', 1, 0, 'F', '0', '0', 'system:dict:edit',           '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1029', '字典删除', '105', '4', '#', '', '', 1, 0, 'F', '0', '0', 'system:dict:remove',         '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1030', '字典导出', '105', '5', '#', '', '', 1, 0, 'F', '0', '0', 'system:dict:export',         '#', 100, 1, SYSDATE(), NULL, NULL, '');
 -- 参数设置按钮
-INSERT INTO sys_menu VALUES('1031', '参数查询', '106', '1', '#', '', '', 1, 0, 'F', '0', '0', 'system:config:query',        '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1032', '参数新增', '106', '2', '#', '', '', 1, 0, 'F', '0', '0', 'system:config:add',          '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1033', '参数修改', '106', '3', '#', '', '', 1, 0, 'F', '0', '0', 'system:config:edit',         '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1034', '参数删除', '106', '4', '#', '', '', 1, 0, 'F', '0', '0', 'system:config:remove',       '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1035', '参数导出', '106', '5', '#', '', '', 1, 0, 'F', '0', '0', 'system:config:export',       '#', 103, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1031', '参数查询', '106', '1', '#', '', '', 1, 0, 'F', '0', '0', 'system:config:query',        '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1032', '参数新增', '106', '2', '#', '', '', 1, 0, 'F', '0', '0', 'system:config:add',          '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1033', '参数修改', '106', '3', '#', '', '', 1, 0, 'F', '0', '0', 'system:config:edit',         '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1034', '参数删除', '106', '4', '#', '', '', 1, 0, 'F', '0', '0', 'system:config:remove',       '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1035', '参数导出', '106', '5', '#', '', '', 1, 0, 'F', '0', '0', 'system:config:export',       '#', 100, 1, SYSDATE(), NULL, NULL, '');
 -- 通知公告按钮
-INSERT INTO sys_menu VALUES('1036', '公告查询', '107', '1', '#', '', '', 1, 0, 'F', '0', '0', 'system:notice:query',        '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1037', '公告新增', '107', '2', '#', '', '', 1, 0, 'F', '0', '0', 'system:notice:add',          '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1038', '公告修改', '107', '3', '#', '', '', 1, 0, 'F', '0', '0', 'system:notice:edit',         '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1039', '公告删除', '107', '4', '#', '', '', 1, 0, 'F', '0', '0', 'system:notice:remove',       '#', 103, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1036', '公告查询', '107', '1', '#', '', '', 1, 0, 'F', '0', '0', 'system:notice:query',        '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1037', '公告新增', '107', '2', '#', '', '', 1, 0, 'F', '0', '0', 'system:notice:add',          '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1038', '公告修改', '107', '3', '#', '', '', 1, 0, 'F', '0', '0', 'system:notice:edit',         '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1039', '公告删除', '107', '4', '#', '', '', 1, 0, 'F', '0', '0', 'system:notice:remove',       '#', 100, 1, SYSDATE(), NULL, NULL, '');
 -- 操作日志按钮
-INSERT INTO sys_menu VALUES('1040', '操作查询', '500', '1', '#', '', '', 1, 0, 'F', '0', '0', 'monitor:operlog:query',      '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1041', '操作删除', '500', '2', '#', '', '', 1, 0, 'F', '0', '0', 'monitor:operlog:remove',     '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1042', '日志导出', '500', '4', '#', '', '', 1, 0, 'F', '0', '0', 'monitor:operlog:export',     '#', 103, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1040', '操作查询', '500', '1', '#', '', '', 1, 0, 'F', '0', '0', 'monitor:operlog:query',      '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1041', '操作删除', '500', '2', '#', '', '', 1, 0, 'F', '0', '0', 'monitor:operlog:remove',     '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1042', '日志导出', '500', '4', '#', '', '', 1, 0, 'F', '0', '0', 'monitor:operlog:export',     '#', 100, 1, SYSDATE(), NULL, NULL, '');
 -- 登录日志按钮
-INSERT INTO sys_menu VALUES('1043', '登录查询', '501', '1', '#', '', '', 1, 0, 'F', '0', '0', 'monitor:logininfor:query',   '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1044', '登录删除', '501', '2', '#', '', '', 1, 0, 'F', '0', '0', 'monitor:logininfor:remove',  '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1045', '日志导出', '501', '3', '#', '', '', 1, 0, 'F', '0', '0', 'monitor:logininfor:export',  '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1050', '账户解锁', '501', '4', '#', '', '', 1, 0, 'F', '0', '0', 'monitor:logininfor:unlock',  '#', 103, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1043', '登录查询', '501', '1', '#', '', '', 1, 0, 'F', '0', '0', 'monitor:logininfor:query',   '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1044', '登录删除', '501', '2', '#', '', '', 1, 0, 'F', '0', '0', 'monitor:logininfor:remove',  '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1045', '日志导出', '501', '3', '#', '', '', 1, 0, 'F', '0', '0', 'monitor:logininfor:export',  '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1050', '账户解锁', '501', '4', '#', '', '', 1, 0, 'F', '0', '0', 'monitor:logininfor:unlock',  '#', 100, 1, SYSDATE(), NULL, NULL, '');
 -- 在线用户按钮
-INSERT INTO sys_menu VALUES('1046', '在线查询', '109', '1', '#', '', '', 1, 0, 'F', '0', '0', 'monitor:online:query',       '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1047', '批量强退', '109', '2', '#', '', '', 1, 0, 'F', '0', '0', 'monitor:online:batchLogout', '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1048', '单条强退', '109', '3', '#', '', '', 1, 0, 'F', '0', '0', 'monitor:online:forceLogout', '#', 103, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1046', '在线查询', '109', '1', '#', '', '', 1, 0, 'F', '0', '0', 'monitor:online:query',       '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1047', '批量强退', '109', '2', '#', '', '', 1, 0, 'F', '0', '0', 'monitor:online:batchLogout', '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1048', '单条强退', '109', '3', '#', '', '', 1, 0, 'F', '0', '0', 'monitor:online:forceLogout', '#', 100, 1, SYSDATE(), NULL, NULL, '');
 -- 代码生成按钮
-INSERT INTO sys_menu VALUES('1055', '生成查询', '115', '1', '#', '', '', 1, 0, 'F', '0', '0', 'tool:gen:query',             '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1056', '生成修改', '115', '2', '#', '', '', 1, 0, 'F', '0', '0', 'tool:gen:edit',              '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1057', '生成删除', '115', '3', '#', '', '', 1, 0, 'F', '0', '0', 'tool:gen:remove',            '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1058', '导入代码', '115', '2', '#', '', '', 1, 0, 'F', '0', '0', 'tool:gen:import',            '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1059', '预览代码', '115', '4', '#', '', '', 1, 0, 'F', '0', '0', 'tool:gen:preview',           '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1060', '生成代码', '115', '5', '#', '', '', 1, 0, 'F', '0', '0', 'tool:gen:code',              '#', 103, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1055', '生成查询', '115', '1', '#', '', '', 1, 0, 'F', '0', '0', 'tool:gen:query',             '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1056', '生成修改', '115', '2', '#', '', '', 1, 0, 'F', '0', '0', 'tool:gen:edit',              '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1057', '生成删除', '115', '3', '#', '', '', 1, 0, 'F', '0', '0', 'tool:gen:remove',            '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1058', '导入代码', '115', '2', '#', '', '', 1, 0, 'F', '0', '0', 'tool:gen:import',            '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1059', '预览代码', '115', '4', '#', '', '', 1, 0, 'F', '0', '0', 'tool:gen:preview',           '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1060', '生成代码', '115', '5', '#', '', '', 1, 0, 'F', '0', '0', 'tool:gen:code',              '#', 100, 1, SYSDATE(), NULL, NULL, '');
 -- oss相关按钮
-INSERT INTO sys_menu VALUES('1600', '文件查询', '118', '1', '#', '', '', 1, 0, 'F', '0', '0', 'system:oss:query',        '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1601', '文件上传', '118', '2', '#', '', '', 1, 0, 'F', '0', '0', 'system:oss:upload',       '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1602', '文件下载', '118', '3', '#', '', '', 1, 0, 'F', '0', '0', 'system:oss:download',     '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1603', '文件删除', '118', '4', '#', '', '', 1, 0, 'F', '0', '0', 'system:oss:remove',       '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1620', '配置列表', '118', '5', '#', '', '', 1, 0, 'F', '0', '0', 'system:ossConfig:list',        '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1621', '配置添加', '118', '6', '#', '', '', 1, 0, 'F', '0', '0', 'system:ossConfig:add',         '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1622', '配置编辑', '118', '6', '#', '', '', 1, 0, 'F', '0', '0', 'system:ossConfig:edit',        '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1623', '配置删除', '118', '6', '#', '', '', 1, 0, 'F', '0', '0', 'system:ossConfig:remove',      '#', 103, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1600', '文件查询', '118', '1', '#', '', '', 1, 0, 'F', '0', '0', 'system:oss:query',        '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1601', '文件上传', '118', '2', '#', '', '', 1, 0, 'F', '0', '0', 'system:oss:upload',       '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1602', '文件下载', '118', '3', '#', '', '', 1, 0, 'F', '0', '0', 'system:oss:download',     '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1603', '文件删除', '118', '4', '#', '', '', 1, 0, 'F', '0', '0', 'system:oss:remove',       '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1620', '配置列表', '118', '5', '#', '', '', 1, 0, 'F', '0', '0', 'system:ossConfig:list',        '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1621', '配置添加', '118', '6', '#', '', '', 1, 0, 'F', '0', '0', 'system:ossConfig:add',         '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1622', '配置编辑', '118', '6', '#', '', '', 1, 0, 'F', '0', '0', 'system:ossConfig:edit',        '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1623', '配置删除', '118', '6', '#', '', '', 1, 0, 'F', '0', '0', 'system:ossConfig:remove',      '#', 100, 1, SYSDATE(), NULL, NULL, '');
 
 -- 租户管理相关按钮
-INSERT INTO sys_menu VALUES ('1606', '租户查询', '121', '1', '#', '', '', 1, 0, 'F', '0', '0', 'system:tenant:query',   '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES ('1607', '租户新增', '121', '2', '#', '', '', 1, 0, 'F', '0', '0', 'system:tenant:add',     '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES ('1608', '租户修改', '121', '3', '#', '', '', 1, 0, 'F', '0', '0', 'system:tenant:edit',    '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES ('1609', '租户删除', '121', '4', '#', '', '', 1, 0, 'F', '0', '0', 'system:tenant:remove',  '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES ('1610', '租户导出', '121', '5', '#', '', '', 1, 0, 'F', '0', '0', 'system:tenant:export',  '#', 103, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES ('1606', '租户查询', '121', '1', '#', '', '', 1, 0, 'F', '0', '0', 'system:tenant:query',   '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES ('1607', '租户新增', '121', '2', '#', '', '', 1, 0, 'F', '0', '0', 'system:tenant:add',     '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES ('1608', '租户修改', '121', '3', '#', '', '', 1, 0, 'F', '0', '0', 'system:tenant:edit',    '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES ('1609', '租户删除', '121', '4', '#', '', '', 1, 0, 'F', '0', '0', 'system:tenant:remove',  '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES ('1610', '租户导出', '121', '5', '#', '', '', 1, 0, 'F', '0', '0', 'system:tenant:export',  '#', 100, 1, SYSDATE(), NULL, NULL, '');
 -- 租户套餐管理相关按钮
-INSERT INTO sys_menu VALUES ('1611', '租户套餐查询', '122', '1', '#', '', '', 1, 0, 'F', '0', '0', 'system:tenantPackage:query',   '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES ('1612', '租户套餐新增', '122', '2', '#', '', '', 1, 0, 'F', '0', '0', 'system:tenantPackage:add',     '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES ('1613', '租户套餐修改', '122', '3', '#', '', '', 1, 0, 'F', '0', '0', 'system:tenantPackage:edit',    '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES ('1614', '租户套餐删除', '122', '4', '#', '', '', 1, 0, 'F', '0', '0', 'system:tenantPackage:remove',  '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES ('1615', '租户套餐导出', '122', '5', '#', '', '', 1, 0, 'F', '0', '0', 'system:tenantPackage:export',  '#', 103, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES ('1611', '租户套餐查询', '122', '1', '#', '', '', 1, 0, 'F', '0', '0', 'system:tenantPackage:query',   '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES ('1612', '租户套餐新增', '122', '2', '#', '', '', 1, 0, 'F', '0', '0', 'system:tenantPackage:add',     '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES ('1613', '租户套餐修改', '122', '3', '#', '', '', 1, 0, 'F', '0', '0', 'system:tenantPackage:edit',    '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES ('1614', '租户套餐删除', '122', '4', '#', '', '', 1, 0, 'F', '0', '0', 'system:tenantPackage:remove',  '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES ('1615', '租户套餐导出', '122', '5', '#', '', '', 1, 0, 'F', '0', '0', 'system:tenantPackage:export',  '#', 100, 1, SYSDATE(), NULL, NULL, '');
 -- 客户端管理按钮
-INSERT INTO sys_menu VALUES('1061', '客户端管理查询', '123', '1',  '#', '', '', 1, 0, 'F', '0', '0', 'system:client:query',        '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1062', '客户端管理新增', '123', '2',  '#', '', '', 1, 0, 'F', '0', '0', 'system:client:add',          '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1063', '客户端管理修改', '123', '3',  '#', '', '', 1, 0, 'F', '0', '0', 'system:client:edit',         '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1064', '客户端管理删除', '123', '4',  '#', '', '', 1, 0, 'F', '0', '0', 'system:client:remove',       '#', 103, 1, SYSDATE(), NULL, NULL, '');
-INSERT INTO sys_menu VALUES('1065', '客户端管理导出', '123', '5',  '#', '', '', 1, 0, 'F', '0', '0', 'system:client:export',       '#', 103, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1061', '客户端管理查询', '123', '1',  '#', '', '', 1, 0, 'F', '0', '0', 'system:client:query',        '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1062', '客户端管理新增', '123', '2',  '#', '', '', 1, 0, 'F', '0', '0', 'system:client:add',          '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1063', '客户端管理修改', '123', '3',  '#', '', '', 1, 0, 'F', '0', '0', 'system:client:edit',         '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1064', '客户端管理删除', '123', '4',  '#', '', '', 1, 0, 'F', '0', '0', 'system:client:remove',       '#', 100, 1, SYSDATE(), NULL, NULL, '');
+INSERT INTO sys_menu VALUES('1065', '客户端管理导出', '123', '5',  '#', '', '', 1, 0, 'F', '0', '0', 'system:client:export',       '#', 100, 1, SYSDATE(), NULL, NULL, '');
 
 -- ----------------------------
 -- 6、用户和角色关联表  用户N-1角色
@@ -437,7 +424,6 @@ CREATE TABLE sys_user_post
 -- ----------------------------
 -- 初始化-用户与岗位关联表数据
 -- ----------------------------
-INSERT INTO sys_user_post VALUES ('1', '1');
 
 -- ----------------------------
 -- 10、操作日志记录
@@ -487,16 +473,16 @@ CREATE TABLE sys_dict_type
     UNIQUE (tenant_id, dict_type)
 ) ENGINE=InnoDB COMMENT = '字典类型表';
 
-INSERT INTO sys_dict_type VALUES(1, '000000', '用户性别', 'sys_user_sex',        103, 1, SYSDATE(), NULL, NULL, '用户性别列表');
-INSERT INTO sys_dict_type VALUES(2, '000000', '菜单状态', 'sys_show_hide',       103, 1, SYSDATE(), NULL, NULL, '菜单状态列表');
-INSERT INTO sys_dict_type VALUES(3, '000000', '系统开关', 'sys_normal_disable',  103, 1, SYSDATE(), NULL, NULL, '系统开关列表');
-INSERT INTO sys_dict_type VALUES(6, '000000', '系统是否', 'sys_yes_no',          103, 1, SYSDATE(), NULL, NULL, '系统是否列表');
-INSERT INTO sys_dict_type VALUES(7, '000000', '通知类型', 'sys_notice_type',     103, 1, SYSDATE(), NULL, NULL, '通知类型列表');
-INSERT INTO sys_dict_type VALUES(8, '000000', '通知状态', 'sys_notice_status',   103, 1, SYSDATE(), NULL, NULL, '通知状态列表');
-INSERT INTO sys_dict_type VALUES(9, '000000', '操作类型', 'sys_oper_type',       103, 1, SYSDATE(), NULL, NULL, '操作类型列表');
-INSERT INTO sys_dict_type VALUES(10, '000000', '系统状态', 'sys_common_status',  103, 1, SYSDATE(), NULL, NULL, '登录状态列表');
-INSERT INTO sys_dict_type VALUES(11, '000000', '授权类型', 'sys_grant_type',     103, 1, SYSDATE(), NULL, NULL, '认证授权类型');
-INSERT INTO sys_dict_type VALUES(12, '000000', '设备类型', 'sys_device_type',    103, 1, SYSDATE(), NULL, NULL, '客户端设备类型');
+INSERT INTO sys_dict_type VALUES(1, '000000', '用户性别', 'sys_user_sex',        100, 1, SYSDATE(), NULL, NULL, '用户性别列表');
+INSERT INTO sys_dict_type VALUES(2, '000000', '菜单状态', 'sys_show_hide',       100, 1, SYSDATE(), NULL, NULL, '菜单状态列表');
+INSERT INTO sys_dict_type VALUES(3, '000000', '系统开关', 'sys_normal_disable',  100, 1, SYSDATE(), NULL, NULL, '系统开关列表');
+INSERT INTO sys_dict_type VALUES(6, '000000', '系统是否', 'sys_yes_no',          100, 1, SYSDATE(), NULL, NULL, '系统是否列表');
+INSERT INTO sys_dict_type VALUES(7, '000000', '通知类型', 'sys_notice_type',     100, 1, SYSDATE(), NULL, NULL, '通知类型列表');
+INSERT INTO sys_dict_type VALUES(8, '000000', '通知状态', 'sys_notice_status',   100, 1, SYSDATE(), NULL, NULL, '通知状态列表');
+INSERT INTO sys_dict_type VALUES(9, '000000', '操作类型', 'sys_oper_type',       100, 1, SYSDATE(), NULL, NULL, '操作类型列表');
+INSERT INTO sys_dict_type VALUES(10, '000000', '系统状态', 'sys_common_status',  100, 1, SYSDATE(), NULL, NULL, '登录状态列表');
+INSERT INTO sys_dict_type VALUES(11, '000000', '授权类型', 'sys_grant_type',     100, 1, SYSDATE(), NULL, NULL, '认证授权类型');
+INSERT INTO sys_dict_type VALUES(12, '000000', '设备类型', 'sys_device_type',    100, 1, SYSDATE(), NULL, NULL, '客户端设备类型');
 
 
 -- ----------------------------
@@ -522,40 +508,38 @@ CREATE TABLE sys_dict_data
     PRIMARY KEY (dict_code)
 ) ENGINE=InnoDB COMMENT = '字典数据表';
 
-INSERT INTO sys_dict_data VALUES(1, '000000', 1,  '男',       '0',       'sys_user_sex',        '',   '',        'Y', 103, 1, SYSDATE(), NULL, NULL, '性别男');
-INSERT INTO sys_dict_data VALUES(2, '000000', 2,  '女',       '1',       'sys_user_sex',        '',   '',        'N', 103, 1, SYSDATE(), NULL, NULL, '性别女');
-INSERT INTO sys_dict_data VALUES(3, '000000', 3,  '未知',     '2',       'sys_user_sex',        '',   '',        'N', 103, 1, SYSDATE(), NULL, NULL, '性别未知');
-INSERT INTO sys_dict_data VALUES(4, '000000', 1,  '显示',     '0',       'sys_show_hide',       '',   'primary', 'Y', 103, 1, SYSDATE(), NULL, NULL, '显示菜单');
-INSERT INTO sys_dict_data VALUES(5, '000000', 2,  '隐藏',     '1',       'sys_show_hide',       '',   'danger',  'N', 103, 1, SYSDATE(), NULL, NULL, '隐藏菜单');
-INSERT INTO sys_dict_data VALUES(6, '000000', 1,  '正常',     '0',       'sys_normal_disable',  '',   'primary', 'Y', 103, 1, SYSDATE(), NULL, NULL, '正常状态');
-INSERT INTO sys_dict_data VALUES(7, '000000', 2,  '停用',     '1',       'sys_normal_disable',  '',   'danger',  'N', 103, 1, SYSDATE(), NULL, NULL, '停用状态');
-INSERT INTO sys_dict_data VALUES(12, '000000', 1,  '是',       'Y',       'sys_yes_no',          '',   'primary', 'Y', 103, 1, SYSDATE(), NULL, NULL, '系统默认是');
-INSERT INTO sys_dict_data VALUES(13, '000000', 2,  '否',       'N',       'sys_yes_no',          '',   'danger',  'N', 103, 1, SYSDATE(), NULL, NULL, '系统默认否');
-INSERT INTO sys_dict_data VALUES(14, '000000', 1,  '通知',     '1',       'sys_notice_type',     '',   'warning', 'Y', 103, 1, SYSDATE(), NULL, NULL, '通知');
-INSERT INTO sys_dict_data VALUES(15, '000000', 2,  '公告',     '2',       'sys_notice_type',     '',   'success', 'N', 103, 1, SYSDATE(), NULL, NULL, '公告');
-INSERT INTO sys_dict_data VALUES(16, '000000', 1,  '正常',     '0',       'sys_notice_status',   '',   'primary', 'Y', 103, 1, SYSDATE(), NULL, NULL, '正常状态');
-INSERT INTO sys_dict_data VALUES(17, '000000', 2,  '关闭',     '1',       'sys_notice_status',   '',   'danger',  'N', 103, 1, SYSDATE(), NULL, NULL, '关闭状态');
-INSERT INTO sys_dict_data VALUES(29, '000000', 99, '其他',     '0',       'sys_oper_type',       '',   'info',    'N', 103, 1, SYSDATE(), NULL, NULL, '其他操作');
-INSERT INTO sys_dict_data VALUES(18, '000000', 1,  '新增',     '1',       'sys_oper_type',       '',   'info',    'N', 103, 1, SYSDATE(), NULL, NULL, '新增操作');
-INSERT INTO sys_dict_data VALUES(19, '000000', 2,  '修改',     '2',       'sys_oper_type',       '',   'info',    'N', 103, 1, SYSDATE(), NULL, NULL, '修改操作');
-INSERT INTO sys_dict_data VALUES(20, '000000', 3,  '删除',     '3',       'sys_oper_type',       '',   'danger',  'N', 103, 1, SYSDATE(), NULL, NULL, '删除操作');
-INSERT INTO sys_dict_data VALUES(21, '000000', 4,  '授权',     '4',       'sys_oper_type',       '',   'primary', 'N', 103, 1, SYSDATE(), NULL, NULL, '授权操作');
-INSERT INTO sys_dict_data VALUES(22, '000000', 5,  '导出',     '5',       'sys_oper_type',       '',   'warning', 'N', 103, 1, SYSDATE(), NULL, NULL, '导出操作');
-INSERT INTO sys_dict_data VALUES(23, '000000', 6,  '导入',     '6',       'sys_oper_type',       '',   'warning', 'N', 103, 1, SYSDATE(), NULL, NULL, '导入操作');
-INSERT INTO sys_dict_data VALUES(24, '000000', 7,  '强退',     '7',       'sys_oper_type',       '',   'danger',  'N', 103, 1, SYSDATE(), NULL, NULL, '强退操作');
-INSERT INTO sys_dict_data VALUES(25, '000000', 8,  '生成代码', '8',       'sys_oper_type',       '',   'warning', 'N', 103, 1, SYSDATE(), NULL, NULL, '生成操作');
-INSERT INTO sys_dict_data VALUES(26, '000000', 9,  '清空数据', '9',       'sys_oper_type',       '',   'danger',  'N', 103, 1, SYSDATE(), NULL, NULL, '清空操作');
-INSERT INTO sys_dict_data VALUES(27, '000000', 1,  '成功',     '0',       'sys_common_status',   '',   'primary', 'N', 103, 1, SYSDATE(), NULL, NULL, '正常状态');
-INSERT INTO sys_dict_data VALUES(28, '000000', 2,  '失败',     '1',       'sys_common_status',   '',   'danger',  'N', 103, 1, SYSDATE(), NULL, NULL, '停用状态');
-INSERT INTO sys_dict_data VALUES(30, '000000', 0,  '密码认证', 'password',   'sys_grant_type',   'el-check-tag',   'default', 'N', 103, 1, SYSDATE(), NULL, NULL, '密码认证');
-INSERT INTO sys_dict_data VALUES(31, '000000', 0,  '短信认证', 'sms',        'sys_grant_type',   'el-check-tag',   'default', 'N', 103, 1, SYSDATE(), NULL, NULL, '短信认证');
-INSERT INTO sys_dict_data VALUES(32, '000000', 0,  '邮件认证', 'email',      'sys_grant_type',   'el-check-tag',   'default', 'N', 103, 1, SYSDATE(), NULL, NULL, '邮件认证');
-INSERT INTO sys_dict_data VALUES(33, '000000', 0,  '小程序认证', 'xcx',      'sys_grant_type',   'el-check-tag',   'default', 'N', 103, 1, SYSDATE(), NULL, NULL, '小程序认证');
-INSERT INTO sys_dict_data VALUES(34, '000000', 0,  '三方登录认证', 'social', 'sys_grant_type',   'el-check-tag',   'default', 'N', 103, 1, SYSDATE(), NULL, NULL, '三方登录认证');
-INSERT INTO sys_dict_data VALUES(35, '000000', 0,  'PC',    'pc',         'sys_device_type',     '',   'default', 'N', 103, 1, SYSDATE(), NULL, NULL, 'PC');
-INSERT INTO sys_dict_data VALUES(36, '000000', 0,  '安卓', 'android',     'sys_device_type',     '',   'default', 'N', 103, 1, SYSDATE(), NULL, NULL, '安卓');
-INSERT INTO sys_dict_data VALUES(37, '000000', 0,  'iOS', 'ios',          'sys_device_type',     '',   'default', 'N', 103, 1, SYSDATE(), NULL, NULL, 'iOS');
-INSERT INTO sys_dict_data VALUES(38, '000000', 0,  '小程序', 'xcx',       'sys_device_type',     '',   'default', 'N', 103, 1, SYSDATE(), NULL, NULL, '小程序');
+INSERT INTO sys_dict_data VALUES(1, '000000', 1,  '男',       '0',       'sys_user_sex',        '',   '',        'Y', 100, 1, SYSDATE(), NULL, NULL, '性别男');
+INSERT INTO sys_dict_data VALUES(2, '000000', 2,  '女',       '1',       'sys_user_sex',        '',   '',        'N', 100, 1, SYSDATE(), NULL, NULL, '性别女');
+INSERT INTO sys_dict_data VALUES(3, '000000', 3,  '未知',     '2',       'sys_user_sex',        '',   '',        'N', 100, 1, SYSDATE(), NULL, NULL, '性别未知');
+INSERT INTO sys_dict_data VALUES(4, '000000', 1,  '显示',     '0',       'sys_show_hide',       '',   'primary', 'Y', 100, 1, SYSDATE(), NULL, NULL, '显示菜单');
+INSERT INTO sys_dict_data VALUES(5, '000000', 2,  '隐藏',     '1',       'sys_show_hide',       '',   'danger',  'N', 100, 1, SYSDATE(), NULL, NULL, '隐藏菜单');
+INSERT INTO sys_dict_data VALUES(6, '000000', 1,  '正常',     '0',       'sys_normal_disable',  '',   'primary', 'Y', 100, 1, SYSDATE(), NULL, NULL, '正常状态');
+INSERT INTO sys_dict_data VALUES(7, '000000', 2,  '停用',     '1',       'sys_normal_disable',  '',   'danger',  'N', 100, 1, SYSDATE(), NULL, NULL, '停用状态');
+INSERT INTO sys_dict_data VALUES(12, '000000', 1,  '是',       'Y',       'sys_yes_no',          '',   'primary', 'Y', 100, 1, SYSDATE(), NULL, NULL, '系统默认是');
+INSERT INTO sys_dict_data VALUES(13, '000000', 2,  '否',       'N',       'sys_yes_no',          '',   'danger',  'N', 100, 1, SYSDATE(), NULL, NULL, '系统默认否');
+INSERT INTO sys_dict_data VALUES(14, '000000', 1,  '通知',     '1',       'sys_notice_type',     '',   'warning', 'Y', 100, 1, SYSDATE(), NULL, NULL, '通知');
+INSERT INTO sys_dict_data VALUES(15, '000000', 2,  '公告',     '2',       'sys_notice_type',     '',   'success', 'N', 100, 1, SYSDATE(), NULL, NULL, '公告');
+INSERT INTO sys_dict_data VALUES(16, '000000', 1,  '正常',     '0',       'sys_notice_status',   '',   'primary', 'Y', 100, 1, SYSDATE(), NULL, NULL, '正常状态');
+INSERT INTO sys_dict_data VALUES(17, '000000', 2,  '关闭',     '1',       'sys_notice_status',   '',   'danger',  'N', 100, 1, SYSDATE(), NULL, NULL, '关闭状态');
+INSERT INTO sys_dict_data VALUES(29, '000000', 99, '其他',     '0',       'sys_oper_type',       '',   'info',    'N', 100, 1, SYSDATE(), NULL, NULL, '其他操作');
+INSERT INTO sys_dict_data VALUES(18, '000000', 1,  '新增',     '1',       'sys_oper_type',       '',   'info',    'N', 100, 1, SYSDATE(), NULL, NULL, '新增操作');
+INSERT INTO sys_dict_data VALUES(19, '000000', 2,  '修改',     '2',       'sys_oper_type',       '',   'info',    'N', 100, 1, SYSDATE(), NULL, NULL, '修改操作');
+INSERT INTO sys_dict_data VALUES(20, '000000', 3,  '删除',     '3',       'sys_oper_type',       '',   'danger',  'N', 100, 1, SYSDATE(), NULL, NULL, '删除操作');
+INSERT INTO sys_dict_data VALUES(21, '000000', 4,  '授权',     '4',       'sys_oper_type',       '',   'primary', 'N', 100, 1, SYSDATE(), NULL, NULL, '授权操作');
+INSERT INTO sys_dict_data VALUES(22, '000000', 5,  '导出',     '5',       'sys_oper_type',       '',   'warning', 'N', 100, 1, SYSDATE(), NULL, NULL, '导出操作');
+INSERT INTO sys_dict_data VALUES(23, '000000', 6,  '导入',     '6',       'sys_oper_type',       '',   'warning', 'N', 100, 1, SYSDATE(), NULL, NULL, '导入操作');
+INSERT INTO sys_dict_data VALUES(24, '000000', 7,  '强退',     '7',       'sys_oper_type',       '',   'danger',  'N', 100, 1, SYSDATE(), NULL, NULL, '强退操作');
+INSERT INTO sys_dict_data VALUES(25, '000000', 8,  '生成代码', '8',       'sys_oper_type',       '',   'warning', 'N', 100, 1, SYSDATE(), NULL, NULL, '生成操作');
+INSERT INTO sys_dict_data VALUES(26, '000000', 9,  '清空数据', '9',       'sys_oper_type',       '',   'danger',  'N', 100, 1, SYSDATE(), NULL, NULL, '清空操作');
+INSERT INTO sys_dict_data VALUES(27, '000000', 1,  '成功',     '0',       'sys_common_status',   '',   'primary', 'N', 100, 1, SYSDATE(), NULL, NULL, '正常状态');
+INSERT INTO sys_dict_data VALUES(28, '000000', 2,  '失败',     '1',       'sys_common_status',   '',   'danger',  'N', 100, 1, SYSDATE(), NULL, NULL, '停用状态');
+INSERT INTO sys_dict_data VALUES(30, '000000', 0,  '密码认证', 'password',   'sys_grant_type',   'el-check-tag',   'default', 'N', 100, 1, SYSDATE(), NULL, NULL, '密码认证');
+INSERT INTO sys_dict_data VALUES(31, '000000', 0,  '短信认证', 'sms',        'sys_grant_type',   'el-check-tag',   'default', 'N', 100, 1, SYSDATE(), NULL, NULL, '短信认证');
+INSERT INTO sys_dict_data VALUES(32, '000000', 0,  '邮件认证', 'email',      'sys_grant_type',   'el-check-tag',   'default', 'N', 100, 1, SYSDATE(), NULL, NULL, '邮件认证');
+INSERT INTO sys_dict_data VALUES(34, '000000', 0,  '三方登录认证', 'social', 'sys_grant_type',   'el-check-tag',   'default', 'N', 100, 1, SYSDATE(), NULL, NULL, '三方登录认证');
+INSERT INTO sys_dict_data VALUES(35, '000000', 0,  'PC',    'pc',         'sys_device_type',     '',   'default', 'N', 100, 1, SYSDATE(), NULL, NULL, 'PC');
+INSERT INTO sys_dict_data VALUES(36, '000000', 0,  '安卓', 'android',     'sys_device_type',     '',   'default', 'N', 100, 1, SYSDATE(), NULL, NULL, '安卓');
+INSERT INTO sys_dict_data VALUES(37, '000000', 0,  'iOS', 'ios',          'sys_device_type',     '',   'default', 'N', 100, 1, SYSDATE(), NULL, NULL, 'iOS');
 
 
 -- ----------------------------
@@ -577,11 +561,11 @@ CREATE TABLE sys_config (
     PRIMARY KEY (config_id)
 ) ENGINE=InnoDB COMMENT = '参数配置表';
 
-INSERT INTO sys_config VALUES(1, '000000', '主框架页-默认皮肤样式名称',     'sys.index.skinName',            'skin-blue',     'Y', 103, 1, SYSDATE(), NULL, NULL, '蓝色 skin-blue、绿色 skin-green、紫色 skin-purple、红色 skin-red、黄色 skin-yellow' );
-INSERT INTO sys_config VALUES(2, '000000', '用户管理-账号初始密码',        'sys.user.initPassword',         '123456',        'Y', 103, 1, SYSDATE(), NULL, NULL, '初始化密码 123456' );
-INSERT INTO sys_config VALUES(3, '000000', '主框架页-侧边栏主题',          'sys.index.sideTheme',           'theme-dark',    'Y', 103, 1, SYSDATE(), NULL, NULL, '深色主题theme-dark，浅色主题theme-light' );
-INSERT INTO sys_config VALUES(5, '000000', '账号自助-是否开启用户注册功能',  'sys.account.registerUser',      'false',         'Y', 103, 1, SYSDATE(), NULL, NULL, '是否开启注册用户功能（true开启，false关闭）');
-INSERT INTO sys_config VALUES(11, '000000', 'OSS预览列表资源开关',         'sys.oss.previewListResource',   'true',          'Y', 103, 1, SYSDATE(), NULL, NULL, 'true:开启, false:关闭');
+INSERT INTO sys_config VALUES(1, '000000', '主框架页-默认皮肤样式名称',     'sys.index.skinName',            'skin-blue',     'Y', 100, 1, SYSDATE(), NULL, NULL, '蓝色 skin-blue、绿色 skin-green、紫色 skin-purple、红色 skin-red、黄色 skin-yellow' );
+INSERT INTO sys_config VALUES(2, '000000', '用户管理-账号初始密码',        'sys.user.initPassword',         '123456',        'Y', 100, 1, SYSDATE(), NULL, NULL, '初始化密码 123456' );
+INSERT INTO sys_config VALUES(3, '000000', '主框架页-侧边栏主题',          'sys.index.sideTheme',           'theme-dark',    'Y', 100, 1, SYSDATE(), NULL, NULL, '深色主题theme-dark，浅色主题theme-light' );
+INSERT INTO sys_config VALUES(5, '000000', '账号自助-是否开启用户注册功能',  'sys.account.registerUser',      'false',         'Y', 100, 1, SYSDATE(), NULL, NULL, '是否开启注册用户功能（true开启，false关闭）');
+INSERT INTO sys_config VALUES(11, '000000', 'OSS预览列表资源开关',         'sys.oss.previewListResource',   'true',          'Y', 100, 1, SYSDATE(), NULL, NULL, 'true:开启, false:关闭');
 
 
 -- ----------------------------
@@ -628,8 +612,6 @@ CREATE TABLE sys_notice (
 -- ----------------------------
 -- 初始化-公告信息表数据
 -- ----------------------------
-INSERT INTO sys_notice VALUES('1', '000000', '温馨提醒：2018-07-01 新版本发布啦', '2', '新版本内容', '0', 103, 1, SYSDATE(), NULL, NULL, '管理员');
-INSERT INTO sys_notice VALUES('2', '000000', '维护通知：2018-07-01 系统凌晨维护', '1', '维护内容',   '0', 103, 1, SYSDATE(), NULL, NULL, '管理员');
 
 
 -- ----------------------------
@@ -739,11 +721,8 @@ CREATE TABLE sys_oss_config (
     PRIMARY KEY (oss_config_id)
 ) ENGINE=InnoDB COMMENT='对象存储配置表';
 
-INSERT INTO sys_oss_config VALUES (1, '000000', 'minio',  'ruoyi',            'ruoyi123',        'ruoyi',             '', '127.0.0.1:9000',                '','N', '',             '1' ,'0', '', 103, 1, SYSDATE(), 1, SYSDATE(), NULL);
-INSERT INTO sys_oss_config VALUES (2, '000000', 'qiniu',  'XXXXXXXXXXXXXXX',  'XXXXXXXXXXXXXXX', 'ruoyi',             '', 's3-cn-north-1.qiniucs.com',     '','N', '',             '1' ,'1', '', 103, 1, SYSDATE(), 1, SYSDATE(), NULL);
-INSERT INTO sys_oss_config VALUES (3, '000000', 'aliyun', 'XXXXXXXXXXXXXXX',  'XXXXXXXXXXXXXXX', 'ruoyi',             '', 'oss-cn-beijing.aliyuncs.com',   '','N', '',             '1' ,'1', '', 103, 1, SYSDATE(), 1, SYSDATE(), NULL);
-INSERT INTO sys_oss_config VALUES (4, '000000', 'qcloud', 'XXXXXXXXXXXXXXX',  'XXXXXXXXXXXXXXX', 'ruoyi-1240000000',  '', 'cos.ap-beijing.myqcloud.com',   '','N', 'ap-beijing',   '1' ,'1', '', 103, 1, SYSDATE(), 1, SYSDATE(), NULL);
-INSERT INTO sys_oss_config VALUES (5, '000000', 'image',  'ruoyi',            'ruoyi123',        'ruoyi',             'image', '127.0.0.1:9000',           '','N', '',             '1' ,'1', '', 103, 1, SYSDATE(), 1, SYSDATE(), NULL);
+INSERT INTO sys_oss_config VALUES (1, '000000', 'minio',  'ruoyi',            'ruoyi123',        'ruoyi',             '', '127.0.0.1:9000',                '','N', '',             '1' ,'0', '', 100, 1, SYSDATE(), 1, SYSDATE(), NULL);
+INSERT INTO sys_oss_config VALUES (5, '000000', 'image',  'ruoyi',            'ruoyi123',        'ruoyi',             'image', '127.0.0.1:9000',           '','N', '',             '1' ,'1', '', 100, 1, SYSDATE(), 1, SYSDATE(), NULL);
 
 -- ----------------------------
 -- 系统授权表
@@ -767,5 +746,5 @@ CREATE TABLE sys_client (
     PRIMARY KEY (id)
 ) ENGINE=InnoDB COMMENT='系统授权表';
 
-INSERT INTO sys_client VALUES (1, 'e5cd7e4891bf95d1d19206ce24a7b32e', 'pc', 'pc123', 'password,social', 'pc', 1800, 604800, 0, 0, 103, 1, SYSDATE(), 1, SYSDATE());
-INSERT INTO sys_client VALUES (2, '428a8310cd442757ae699df5d894f051', 'app', 'app123', 'password,sms,social', 'android', 1800, 604800, 0, 0, 103, 1, SYSDATE(), 1, SYSDATE());
+INSERT INTO sys_client VALUES (1, 'e5cd7e4891bf95d1d19206ce24a7b32e', 'pc', 'pc123', 'password,social', 'pc', 1800, 604800, 0, 0, 100, 1, SYSDATE(), 1, SYSDATE());
+INSERT INTO sys_client VALUES (2, '428a8310cd442757ae699df5d894f051', 'app', 'app123', 'password,sms,social', 'android', 1800, 604800, 0, 0, 100, 1, SYSDATE(), 1, SYSDATE());
