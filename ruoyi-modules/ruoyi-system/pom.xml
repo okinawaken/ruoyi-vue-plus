@@ -16,7 +16,6 @@
     </description>
 
     <dependencies>
-        <!-- 通用工具-->
         <dependency>
             <groupId>org.dromara</groupId>
             <artifactId>ruoyi-common-core</artifactId>
@@ -37,7 +36,6 @@
             <artifactId>ruoyi-common-translation</artifactId>
         </dependency>
 
-        <!-- OSS功能模块 -->
         <dependency>
             <groupId>org.dromara</groupId>
             <artifactId>ruoyi-common-oss</artifactId>
@@ -48,13 +46,11 @@
             <artifactId>ruoyi-common-log</artifactId>
         </dependency>
 
-        <!-- excel-->
         <dependency>
             <groupId>org.dromara</groupId>
             <artifactId>ruoyi-common-excel</artifactId>
         </dependency>
 
-        <!-- SMS功能模块 -->
         <dependency>
             <groupId>org.dromara</groupId>
             <artifactId>ruoyi-common-sms</artifactId>

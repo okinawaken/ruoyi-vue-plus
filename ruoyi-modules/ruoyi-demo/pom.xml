@@ -17,7 +17,6 @@
 
     <dependencies>
 
-        <!-- 通用工具-->
         <dependency>
             <groupId>org.dromara</groupId>
             <artifactId>ruoyi-common-core</artifactId>

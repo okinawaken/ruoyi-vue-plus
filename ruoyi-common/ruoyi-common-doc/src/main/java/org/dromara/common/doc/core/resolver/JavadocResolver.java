@@ -1,8 +1,8 @@
 package org.dromara.common.doc.core.resolver;
 
 import io.swagger.v3.oas.models.Operation;
-import org.jetbrains.annotations.NotNull;
 import org.springframework.core.Ordered;
+import org.springframework.lang.NonNull;
 import org.springframework.web.method.HandlerMethod;
 
 /**
@@ -45,7 +45,7 @@ public interface JavadocResolver extends Comparable<JavadocResolver>, Ordered {
     }
 
     @Override
-    default int compareTo(@NotNull JavadocResolver o) {
+    default int compareTo(@NonNull JavadocResolver o) {
         return Integer.compare(getOrder(), o.getOrder());
     }
 }
