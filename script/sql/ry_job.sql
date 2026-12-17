@@ -20,7 +20,7 @@ INSERT INTO `sj_namespace` VALUES (1, 'Production', 'prod', '', 0, NOW(), NOW())
 CREATE TABLE `sj_group_config`
 (
     `id`                BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
-    `namespace_id`      VARCHAR(64)         NOT NULL DEFAULT '764d604ec6fc45f68cd92514c40e9e1a' COMMENT '命名空间id',
+    `namespace_id`      VARCHAR(64)         NOT NULL DEFAULT '' COMMENT '命名空间id',
     `group_name`        VARCHAR(64)         NOT NULL DEFAULT '' COMMENT '组名称',
     `description`       VARCHAR(256)        NOT NULL DEFAULT '' COMMENT '组描述',
     `token`             VARCHAR(64)         NOT NULL DEFAULT 'SJ_cKqBTPzCsWA3VyuCfFoccmuIEGXjr5KT' COMMENT 'token',
@@ -42,7 +42,7 @@ INSERT INTO `sj_group_config` VALUES (1, 'prod', 'ruoyi_group', '', 'SJ_cKqBTPzC
 CREATE TABLE `sj_notify_config`
 (
     `id`                     BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
-    `namespace_id`           VARCHAR(64)         NOT NULL DEFAULT '764d604ec6fc45f68cd92514c40e9e1a' COMMENT '命名空间id',
+    `namespace_id`           VARCHAR(64)         NOT NULL DEFAULT '' COMMENT '命名空间id',
     `group_name`             VARCHAR(64)         NOT NULL COMMENT '组名称',
     `notify_name`            VARCHAR(64)         NOT NULL DEFAULT '' COMMENT '通知名称',
     `system_task_type`       TINYINT(4)          NOT NULL DEFAULT 3 COMMENT '任务类型 1. 重试任务 2. 重试回调 3、JOB任务 4、WORKFLOW任务',
@@ -64,7 +64,7 @@ CREATE TABLE `sj_notify_config`
 CREATE TABLE `sj_notify_recipient`
 (
     `id`               BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
-    `namespace_id`     VARCHAR(64)         NOT NULL DEFAULT '764d604ec6fc45f68cd92514c40e9e1a' COMMENT '命名空间id',
+    `namespace_id`     VARCHAR(64)         NOT NULL DEFAULT '' COMMENT '命名空间id',
     `recipient_name`   VARCHAR(64)         NOT NULL COMMENT '接收人名称',
     `notify_type`      TINYINT(4)          NOT NULL DEFAULT 0 COMMENT '通知类型 1、钉钉 2、邮件 3、企业微信 4 飞书 5 webhook',
     `notify_attribute` VARCHAR(512)        NOT NULL COMMENT '配置属性',
@@ -80,7 +80,7 @@ CREATE TABLE `sj_notify_recipient`
 CREATE TABLE `sj_retry_dead_letter`
 (
     `id`              BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
-    `namespace_id`    VARCHAR(64)         NOT NULL DEFAULT '764d604ec6fc45f68cd92514c40e9e1a' COMMENT '命名空间id',
+    `namespace_id`    VARCHAR(64)         NOT NULL DEFAULT '' COMMENT '命名空间id',
     `group_name`      VARCHAR(64)         NOT NULL COMMENT '组名称',
     `group_id`        BIGINT(20)          NOT NULL COMMENT '组Id',
     `scene_name`      VARCHAR(64)         NOT NULL COMMENT '场景名称',
@@ -105,7 +105,7 @@ CREATE TABLE `sj_retry_dead_letter`
 CREATE TABLE `sj_retry`
 (
     `id`              BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
-    `namespace_id`    VARCHAR(64)         NOT NULL DEFAULT '764d604ec6fc45f68cd92514c40e9e1a' COMMENT '命名空间id',
+    `namespace_id`    VARCHAR(64)         NOT NULL DEFAULT '' COMMENT '命名空间id',
     `group_name`      VARCHAR(64)         NOT NULL COMMENT '组名称',
     `group_id`        BIGINT(20)          NOT NULL COMMENT '组Id',
     `scene_name`      VARCHAR(64)         NOT NULL COMMENT '场景名称',
@@ -140,7 +140,7 @@ CREATE TABLE `sj_retry`
 CREATE TABLE `sj_retry_task`
 (
     `id`               BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
-    `namespace_id`     VARCHAR(64)         NOT NULL DEFAULT '764d604ec6fc45f68cd92514c40e9e1a' COMMENT '命名空间id',
+    `namespace_id`     VARCHAR(64)         NOT NULL DEFAULT '' COMMENT '命名空间id',
     `group_name`       VARCHAR(64)         NOT NULL COMMENT '组名称',
     `scene_name`       VARCHAR(64)         NOT NULL COMMENT '场景名称',
     `retry_id`         BIGINT(20)          NOT NULL COMMENT '重试信息Id',
@@ -163,7 +163,7 @@ CREATE TABLE `sj_retry_task`
 CREATE TABLE `sj_retry_task_log_message`
 (
     `id`            BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
-    `namespace_id`  VARCHAR(64)         NOT NULL DEFAULT '764d604ec6fc45f68cd92514c40e9e1a' COMMENT '命名空间id',
+    `namespace_id`  VARCHAR(64)         NOT NULL DEFAULT '' COMMENT '命名空间id',
     `group_name`    VARCHAR(64)         NOT NULL COMMENT '组名称',
     `retry_id`      BIGINT(20)          NOT NULL COMMENT '重试信息Id',
     `retry_task_id` BIGINT(20)          NOT NULL COMMENT '重试任务Id',
@@ -181,7 +181,7 @@ CREATE TABLE `sj_retry_task_log_message`
 CREATE TABLE `sj_retry_scene_config`
 (
     `id`                  BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
-    `namespace_id`        VARCHAR(64)         NOT NULL DEFAULT '764d604ec6fc45f68cd92514c40e9e1a' COMMENT '命名空间id',
+    `namespace_id`        VARCHAR(64)         NOT NULL DEFAULT '' COMMENT '命名空间id',
     `scene_name`          VARCHAR(64)         NOT NULL COMMENT '场景名称',
     `group_name`          VARCHAR(64)         NOT NULL COMMENT '组名称',
     `scene_status`        TINYINT(4)          NOT NULL DEFAULT 0 COMMENT '组状态 0、未启用 1、启用',
@@ -211,7 +211,7 @@ CREATE TABLE `sj_retry_scene_config`
 CREATE TABLE `sj_server_node`
 (
     `id`           BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
-    `namespace_id` VARCHAR(64)         NOT NULL DEFAULT '764d604ec6fc45f68cd92514c40e9e1a' COMMENT '命名空间id',
+    `namespace_id` VARCHAR(64)         NOT NULL DEFAULT '' COMMENT '命名空间id',
     `group_name`   VARCHAR(64)         NOT NULL COMMENT '组名称',
     `host_id`      VARCHAR(64)         NOT NULL COMMENT '主机id',
     `host_ip`      VARCHAR(64)         NOT NULL COMMENT '机器ip',
@@ -264,7 +264,7 @@ CREATE TABLE `sj_system_user_permission`
 (
     `id`             BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
     `group_name`     VARCHAR(64)         NOT NULL COMMENT '组名称',
-    `namespace_id`   VARCHAR(64)         NOT NULL DEFAULT '764d604ec6fc45f68cd92514c40e9e1a' COMMENT '命名空间id',
+    `namespace_id`   VARCHAR(64)         NOT NULL DEFAULT '' COMMENT '命名空间id',
     `system_user_id` BIGINT(20)          NOT NULL COMMENT '系统用户id',
     `create_dt`      DATETIME            NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     `update_dt`      DATETIME            NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间',
@@ -277,7 +277,7 @@ CREATE TABLE `sj_system_user_permission`
 CREATE TABLE `sj_job`
 (
     `id`               BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
-    `namespace_id`     VARCHAR(64)         NOT NULL DEFAULT '764d604ec6fc45f68cd92514c40e9e1a' COMMENT '命名空间id',
+    `namespace_id`     VARCHAR(64)         NOT NULL DEFAULT '' COMMENT '命名空间id',
     `biz_id`           VARCHAR(64)         NOT NULL COMMENT '业务ID',
     `group_name`       VARCHAR(64)         NOT NULL COMMENT '组名称',
     `job_name`         VARCHAR(64)         NOT NULL COMMENT '名称',
@@ -319,7 +319,7 @@ CREATE TABLE `sj_job`
 CREATE TABLE `sj_job_log_message`
 (
     `id`            BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
-    `namespace_id`  VARCHAR(64)         NOT NULL DEFAULT '764d604ec6fc45f68cd92514c40e9e1a' COMMENT '命名空间id',
+    `namespace_id`  VARCHAR(64)         NOT NULL DEFAULT '' COMMENT '命名空间id',
     `group_name`    VARCHAR(64)         NOT NULL COMMENT '组名称',
     `job_id`        BIGINT(20)          NOT NULL COMMENT '任务信息id',
     `task_batch_id` BIGINT(20)          NOT NULL COMMENT '任务批次id',
@@ -340,7 +340,7 @@ CREATE TABLE `sj_job_log_message`
 CREATE TABLE `sj_job_task`
 (
     `id`             BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
-    `namespace_id`   VARCHAR(64)         NOT NULL DEFAULT '764d604ec6fc45f68cd92514c40e9e1a' COMMENT '命名空间id',
+    `namespace_id`   VARCHAR(64)         NOT NULL DEFAULT '' COMMENT '命名空间id',
     `group_name`     VARCHAR(64)         NOT NULL COMMENT '组名称',
     `job_id`         BIGINT(20)          NOT NULL COMMENT '任务信息id',
     `task_batch_id`  BIGINT(20)          NOT NULL COMMENT '调度任务id',
@@ -369,7 +369,7 @@ CREATE TABLE `sj_job_task`
 CREATE TABLE `sj_job_task_batch`
 (
     `id`                      BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
-    `namespace_id`            VARCHAR(64)         NOT NULL DEFAULT '764d604ec6fc45f68cd92514c40e9e1a' COMMENT '命名空间id',
+    `namespace_id`            VARCHAR(64)         NOT NULL DEFAULT '' COMMENT '命名空间id',
     `group_name`              VARCHAR(64)         NOT NULL COMMENT '组名称',
     `job_id`                  BIGINT(20)          NOT NULL COMMENT '任务id',
     `workflow_node_id`        BIGINT(20)          NOT NULL DEFAULT 0 COMMENT '工作流节点id',
@@ -396,7 +396,7 @@ CREATE TABLE `sj_job_task_batch`
 CREATE TABLE `sj_job_summary`
 (
     `id`               BIGINT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
-    `namespace_id`     VARCHAR(64)     NOT NULL DEFAULT '764d604ec6fc45f68cd92514c40e9e1a' COMMENT '命名空间id',
+    `namespace_id`     VARCHAR(64)     NOT NULL DEFAULT '' COMMENT '命名空间id',
     `group_name`       VARCHAR(64)     NOT NULL DEFAULT '' COMMENT '组名称',
     `business_id`      BIGINT          NOT NULL COMMENT '业务id (job_id或workflow_id)',
     `system_task_type` TINYINT(4)      NOT NULL DEFAULT 3 COMMENT '任务类型 3、JOB任务 4、WORKFLOW任务',
@@ -420,7 +420,7 @@ CREATE TABLE `sj_job_summary`
 CREATE TABLE `sj_retry_summary`
 (
     `id`            BIGINT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
-    `namespace_id`  VARCHAR(64)     NOT NULL DEFAULT '764d604ec6fc45f68cd92514c40e9e1a' COMMENT '命名空间id',
+    `namespace_id`  VARCHAR(64)     NOT NULL DEFAULT '' COMMENT '命名空间id',
     `group_name`    VARCHAR(64)     NOT NULL DEFAULT '' COMMENT '组名称',
     `scene_name`    VARCHAR(64)     NOT NULL DEFAULT '' COMMENT '场景名称',
     `trigger_at`    DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '统计时间',
@@ -441,7 +441,7 @@ CREATE TABLE `sj_workflow`
 (
     `id`               BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
     `workflow_name`    VARCHAR(64)         NOT NULL COMMENT '工作流名称',
-    `namespace_id`     VARCHAR(64)         NOT NULL DEFAULT '764d604ec6fc45f68cd92514c40e9e1a' COMMENT '命名空间id',
+    `namespace_id`     VARCHAR(64)         NOT NULL DEFAULT '' COMMENT '命名空间id',
     `biz_id`           VARCHAR(64)         NOT NULL COMMENT '业务ID',
     `group_name`       VARCHAR(64)         NOT NULL COMMENT '组名称',
     `workflow_status`  TINYINT(4)          NOT NULL DEFAULT 1 COMMENT '工作流状态 0、关闭、1、开启',
@@ -472,7 +472,7 @@ CREATE TABLE `sj_workflow`
 CREATE TABLE `sj_workflow_node`
 (
     `id`                   BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
-    `namespace_id`         VARCHAR(64)         NOT NULL DEFAULT '764d604ec6fc45f68cd92514c40e9e1a' COMMENT '命名空间id',
+    `namespace_id`         VARCHAR(64)         NOT NULL DEFAULT '' COMMENT '命名空间id',
     `node_name`            VARCHAR(64)         NOT NULL COMMENT '节点名称',
     `group_name`           VARCHAR(64)         NOT NULL COMMENT '组名称',
     `job_id`               BIGINT(20)          NOT NULL COMMENT '任务信息id',
@@ -498,7 +498,7 @@ CREATE TABLE `sj_workflow_node`
 CREATE TABLE `sj_workflow_task_batch`
 (
     `id`                BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
-    `namespace_id`      VARCHAR(64)         NOT NULL DEFAULT '764d604ec6fc45f68cd92514c40e9e1a' COMMENT '命名空间id',
+    `namespace_id`      VARCHAR(64)         NOT NULL DEFAULT '' COMMENT '命名空间id',
     `group_name`        VARCHAR(64)         NOT NULL COMMENT '组名称',
     `workflow_id`       BIGINT(20)          NOT NULL COMMENT '工作流任务id',
     `task_batch_status` TINYINT(4)          NOT NULL DEFAULT 0 COMMENT '任务批次状态 0、失败 1、成功',
@@ -522,7 +522,7 @@ CREATE TABLE `sj_workflow_task_batch`
 CREATE TABLE `sj_job_executor`
 (
     `id`            BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
-    `namespace_id`  VARCHAR(64)         NOT NULL DEFAULT '764d604ec6fc45f68cd92514c40e9e1a' COMMENT '命名空间id',
+    `namespace_id`  VARCHAR(64)         NOT NULL DEFAULT '' COMMENT '命名空间id',
     `group_name`    VARCHAR(64)         NOT NULL COMMENT '组名称',
     `executor_info` VARCHAR(256)        NOT NULL COMMENT '任务执行器名称',
     `executor_type` VARCHAR(3)          NOT NULL COMMENT '1:java 2:python 3:go',
