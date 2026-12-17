@@ -15,7 +15,7 @@ CREATE TABLE `sj_namespace`
 ) ENGINE = InnoDB
   DEFAULT CHARSET = utf8mb4 COMMENT ='命名空间';
 
-INSERT INTO `sj_namespace` VALUES (2, 'Production', 'prod', '', 0, NOW(), NOW());
+INSERT INTO `sj_namespace` VALUES (1, 'Production', 'prod', '', 0, NOW(), NOW());
 
 CREATE TABLE `sj_group_config`
 (
